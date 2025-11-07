@@ -1,1 +1,24 @@
 # fcchernigiv
+
+1. How to install
+    cd docker
+    docker compose -p fcchernigiv up -d
+
+    # Установка WP (однократно)
+    docker compose run --rm wpcli core install \
+        --url="${WP_URL}" \
+        --title="FC Chernigiv" \
+        --admin_user=admin --admin_password=adminFC26 --admin_email=admin@example.com
+
+    # Пермалинк-структура (нужна для нормальных урлов)
+    docker compose run --rm wpcli rewrite structure '/%postname%/'
+    docker compose run --rm wpcli rewrite flush --hard
+
+    # WPGraphQL + ACF + ACF to GraphQL
+    docker compose run --rm wpcli plugin install wp-graphql --activate
+    docker compose run --rm wpcli plugin install advanced-custom-fields --activate
+    docker compose run --rm wpcli plugin install wpgraphql-acf --activate
+
+    # Установим и активируем дефолтную тему
+    docker compose run --rm wpcli theme install twentytwentyfive --activate || \
+    docker compose run --rm wpcli theme install twentytwentyfour --activate

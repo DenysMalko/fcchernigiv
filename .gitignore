@@ -1,48 +1,32 @@
-# Wordpress - ignore core, configuration, examples, uploads and logs.
-# https://github.com/github/gitignore/blob/main/WordPress.gitignore
+# macOS
+.DS_Store
 
-# Core
-#
-# Note: if you want to stage/commit WP core files
-# you can delete this whole section/until Configuration.
-/wp-admin/
-/wp-content/index.php
-/wp-content/languages
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
-/wp-includes/
-/index.php
-/license.txt
-/readme.html
-/wp-*.php
-/xmlrpc.php
+# Env
+.env
+docker/.env
+web/.env*
+!web/.env.example
 
-# Configuration
-wp-config.php
+# Node / Nuxt
+web/node_modules/
+web/.nuxt/
+web/.output/
+web/.vercel/
+web/.cache/
 
-# Example themes
-/wp-content/themes/twenty*/
+# WordPress content (храним только своё)
+docker/wp-content/uploads/**
+docker/wp-content/upgrade/**
+docker/wp-content/cache/**
 
-# Example plugin
-/wp-content/plugins/hello.php
+docker/wp-content/plugins/*
+!docker/wp-content/plugins/fc-*/**
 
-# Uploads
-/wp-content/uploads/
+docker/wp-content/themes/*
+!docker/wp-content/themes/fc-*/**
 
-# Log files
-*.log
-
-# htaccess
-/.htaccess
-
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
-
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
+# DB dumps
+*.sql
+*.sql.gz
+*.tar
+*.zip
