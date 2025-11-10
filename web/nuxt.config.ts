@@ -2,7 +2,6 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
   modules: [
-    '@nuxtjs/tailwindcss',
     '@bicou/nuxt-urql',
     '@vueuse/nuxt',
   ],
@@ -10,7 +9,14 @@ export default defineNuxtConfig({
     strict: true,
     typeCheck: true
   },
-  css: ['@/assets/css/tailwind.css'],
+  postcss: {
+    plugins: {
+      'postcss-import': {},
+      '@tailwindcss/postcss': {},
+      autoprefixer: {}
+    }
+  },
+  css: ['@/assets/css/main.css'],
   runtimeConfig: {
     public: {
       graphql: process.env.GRAPHQL_URL || 'http://localhost:8090/graphql',
@@ -20,4 +26,14 @@ export default defineNuxtConfig({
     endpoint: process.env.GRAPHQL_URL || 'http://localhost:8090/graphql'
   },
   devtools: { enabled: true },
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap' }
+      ]
+    }
+  }
 })

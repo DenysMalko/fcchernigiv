@@ -4,7 +4,7 @@
 </script>
 
 <template>
-  <div class="min-h-dvh bg-gray-50 text-gray-900 flex flex-col">
+  <div class="min-h-dvh text-gray-900 flex flex-col">
     <Header />
     <main class="mx-auto max-w-6xl w-full px-4 py-8 flex-1">
       <slot />
