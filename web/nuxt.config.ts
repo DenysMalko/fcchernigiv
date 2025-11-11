@@ -2,6 +2,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
   modules: [
+    '@nuxt/icon',
     '@bicou/nuxt-urql',
     '@vueuse/nuxt',
   ],
