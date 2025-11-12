@@ -17,18 +17,20 @@
 </script>
 
 <template>
-  <button
-    type="button"
-    @click="toggle"
-    class="inline-flex items-center gap-2 rounded-lg px-3 py-2 
-           bg-[var(--card)] text-[var(--fg)] hover:bg-[var(--muted)] transition cursor-pointer"
-    aria-label="Toggle color theme"
-  >
-    <span v-if="isDark">
-        <Icon name="ri:sun-fill" class="w-5 h-5 text-yellow-500" />
-    </span>
-    <span v-else>
-        <Icon name="ri:moon-fill" class="w-5 h-5 text-zinc-800" />
-    </span>
-  </button>
+    <ClientOnly>
+        <button
+            type="button"
+            @click="toggle"
+            class="inline-flex items-center gap-2 px-3 py-2 text-[var(--fg)] transition cursor-pointer"
+            aria-label="Toggle color theme"
+        >
+            <span class="inline-flex" v-if="isDark">
+                <Icon name="ri:sun-fill" class="w-6 h-6 text-yellow-500" />
+            </span>
+            <span class="inline-flex" v-else>
+                <Icon name="ri:moon-fill" class="w-6 h-6 text-zinc-800" />
+            </span>
+        </button>
+    </ClientOnly>
+  
 </template>
