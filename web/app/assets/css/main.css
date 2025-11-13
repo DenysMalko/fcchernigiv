@@ -29,6 +29,7 @@
     --muted: #f3f4f6;
     --card: #ffffff;
     --border: #71717b;
+    --header-bg: #717171;
 }
 
 /* Тёмная тема — переопределяем токены */
@@ -42,6 +43,7 @@ html[data-theme="dark"] {
     --muted: #0f172a;
     --card: #111827;
     --border: #ffd100;
+    --header-bg: #ffd100;
 }
 
 html,

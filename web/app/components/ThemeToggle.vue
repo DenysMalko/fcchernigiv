@@ -21,7 +21,7 @@
         <button
             type="button"
             @click="toggle"
-            class="inline-flex items-center gap-2 px-3 py-2 text-[var(--fg)] transition cursor-pointer"
+            class="inline-flex items-center gap-2 pr-0 pl-3 sm:px-3 py-2 text-[var(--fg)] transition cursor-pointer"
             aria-label="Toggle color theme"
         >
             <span class="inline-flex" v-if="isDark">

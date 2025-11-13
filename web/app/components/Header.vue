@@ -1,7 +1,7 @@
 <template>
   <div id="header-sentinel" aria-hidden="true" class="h-px"></div>
   
-  <header id="site-header" class="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--bg)]">
+  <header id="site-header" class="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--header-bg)]">
     <nav class="max-w-[96rem] w-full mx-auto md:px-6 lg:px-8 sm:py-6 [.is-sticky_&]:sm:py-2 transition-[padding] duration-300 ease-out">
       <div class="relative px-4 py-4 sm:px-0 sm:py-0 sm:flex sm:items-center [&:has(.hs-dropdown.open)]:shadow-xl transition-[box-shadow] duration-300 ease-out
          sm:[&:has(.hs-dropdown:hover)]:shadow-xl
@@ -12,7 +12,7 @@
           <div class="flex items-center justify-between w-full">
             <NuxtLink 
               to="/" 
-              class="flex-none font-bold text-lg text-[var(--primary)] p-2"
+              class="flex-none font-bold text-lg text-[var(--primary)] sm:p-2"
               aria-label="FC Chernigiv"
               >
               <img
@@ -246,7 +246,7 @@
             </div>
           </div>
           <!-- Partners -->
-          <div class="partners hidden sm:inline-flex items-center gap-3 px-4 border-x border-[var(--border)] flex-none whitespace-nowrap">
+          <div class="partners hidden xl:inline-flex items-center gap-3 px-4 border-x border-[var(--border)] flex-none whitespace-nowrap">
             <!-- StarLife logo -->
             <img
                 src="assets/images/logo_star_life_black.svg"
