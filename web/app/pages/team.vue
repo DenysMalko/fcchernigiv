@@ -1,7 +1,5 @@
 <template>
-    <section class="space-y-6">
-        Team
-    </section>
+    Team
 </template>
 
 <script setup lang="ts"></script>
