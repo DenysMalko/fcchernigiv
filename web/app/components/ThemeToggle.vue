@@ -25,10 +25,10 @@
             aria-label="Toggle color theme"
         >
             <span class="inline-flex" v-if="isDark">
-                <Icon name="ri:sun-fill" class="w-6 h-6 text-yellow-500" />
+                <Icon name="ri:sun-fill" class="w-6 h-6 text-black" />
             </span>
             <span class="inline-flex" v-else>
-                <Icon name="ri:moon-fill" class="w-6 h-6 text-zinc-800" />
+                <Icon name="ri:moon-fill" class="w-6 h-6 text-black" />
             </span>
         </button>
     </ClientOnly>

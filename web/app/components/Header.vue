@@ -2,11 +2,11 @@
   <div id="header-sentinel" aria-hidden="true" class="h-px"></div>
   
   <header id="site-header" class="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--header-bg)]">
-    <nav class="max-w-[96rem] w-full mx-auto md:px-6 lg:px-8 sm:py-6 [.is-sticky_&]:sm:py-2 transition-[padding] duration-300 ease-out">
+    <nav class="max-w-[96rem] w-full mx-auto md:px-6 lg:px-8 sm:py-0 [.is-sticky_&]:sm:py-0 transition-[padding] duration-300 ease-out">
       <div class="relative px-4 py-4 sm:px-0 sm:py-0 sm:flex sm:items-center [&:has(.hs-dropdown.open)]:shadow-xl transition-[box-shadow] duration-300 ease-out
          sm:[&:has(.hs-dropdown:hover)]:shadow-xl
-         sm:[&:has(.hs-dropdown:hover)]:shadow-zinc-500/50
-         sm:dark:[&:has(.hs-dropdown:hover)]:shadow-yellow-500/50">
+         sm:[&:has(.hs-dropdown:hover)]:shadow-zinc-800/50
+         sm:dark:[&:has(.hs-dropdown:hover)]:shadow-yellow-800/50">
         <!-- LEFT cluster -->
         <div class="flex items-center gap-2 flex-none">
           <div class="flex items-center justify-between w-full">
@@ -18,13 +18,7 @@
               <img
                 src="assets/images/logo_black.svg"
                 alt="FC Chernigiv"
-                class="w-[48px] sm:w-[96px] h-auto block dark:hidden [.is-sticky_&]:sm:w-[42px] transition-[width] duration-300 ease-out"
-              />
-              <img
-                src="assets/images/logo_yellow.svg"
-                alt="FC Chernigiv"
-                class="w-[48px] sm:w-[96px] h-auto hidden dark:block [.is-sticky_&]:sm:w-[42px] transition-[width] duration-300 ease-out"
-                
+                class="w-[48px] sm:w-[96px] h-auto [.is-sticky_&]:sm:w-[42px] transition-[width] duration-300 ease-out"
               />
             </NuxtLink>
             <div class="sm:hidden flex">
@@ -42,14 +36,23 @@
         <div class="ml-auto flex items-center gap-2 pr-2">
           <div id="hs-navbar-basic-usage" class="px-2 hidden hs-collapse overflow-hidden transition-all duration-300 basis-full sm:basis-auto sm:block sm:grow-0" aria-labelledby="hs-navbar-basic-usage-collapse">
             <div class="flex flex-col gap-y-3 sm:gap-y-0 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:ps-5">
-              <NuxtLink to="/" class="text-base sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 font-medium text-[var(--primary)] transition-[padding,opacity] duration-300 ease-out hover:opacity-75" aria-current="page">Новини</NuxtLink>
+              <NuxtLink to="/" class="text-base sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75" aria-current="page">Новини</NuxtLink>
 
               <div class="hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer">
-                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-[var(--primary)] transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
+                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                   Команда
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu sm:transition-[opacity,margin] sm:ease-in-out sm:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 w-full hidden z-10 sm:mt-3 top-full start-0 min-w-60 bg-white py-2 sm:px-2 dark:bg-transparent sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)] sm:dark:border sm:dark:border-[var(--primary)] dark:divide-neutral-700 shadow-xl shadow-zinc-500/20 dark:shadow-yellow-500/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                <div class="rounded-none hs-dropdown-menu
+                  sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                  hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
+                  opacity-0 -translate-y-2
+                  w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
+                  bg-white py-2 sm:px-2 dark:bg-transparent
+                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
+                  sm:dark:border sm:dark:border-[var(--primary)]
+                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
+                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-3">
                     <div class="flex flex-col">
                       <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
@@ -67,11 +70,20 @@
               </div>
 
               <div class="hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer">
-                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-[var(--primary)] transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
+                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                   Клуб
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu sm:transition-[opacity,margin] sm:ease-in-out sm:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 w-full hidden z-10 sm:mt-3 top-full start-0 min-w-60 bg-white py-2 sm:px-2 dark:bg-transparent sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)] sm:dark:border sm:dark:border-[var(--primary)] dark:divide-neutral-700 shadow-xl shadow-zinc-500/20 dark:shadow-yellow-500/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                <div class="rounded-none hs-dropdown-menu
+                  sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                  hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
+                  opacity-0 -translate-y-2
+                  w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
+                  bg-white py-2 sm:px-2 dark:bg-transparent
+                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
+                  sm:dark:border sm:dark:border-[var(--primary)]
+                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
+                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-3">
                     <div class="flex flex-col">
                       <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
@@ -98,11 +110,20 @@
               </div>
 
               <div class="hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer">
-                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-[var(--primary)] transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
+                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                   Сезон
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu sm:transition-[opacity,margin] sm:ease-in-out sm:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 w-full hidden z-10 sm:mt-3 top-full start-0 min-w-60 bg-white py-2 sm:px-2 dark:bg-transparent sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)] sm:dark:border sm:dark:border-[var(--primary)] dark:divide-neutral-700 shadow-xl shadow-zinc-500/20 dark:shadow-yellow-500/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                <div class="rounded-none hs-dropdown-menu
+                  sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                  hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
+                  opacity-0 -translate-y-2
+                  w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
+                  bg-white py-2 sm:px-2 dark:bg-transparent
+                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
+                  sm:dark:border sm:dark:border-[var(--primary)]
+                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
+                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-3">
                     <div class="flex flex-col">
                       <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
@@ -123,11 +144,20 @@
               </div>
 
               <div class="hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer">
-                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-[var(--primary)] transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
+                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                   ДЮСШ
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu sm:transition-[opacity,margin] sm:ease-in-out sm:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 w-full hidden z-10 sm:mt-3 top-full start-0 min-w-60 bg-white py-2 sm:px-2 dark:bg-transparent sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)] sm:dark:border sm:dark:border-[var(--primary)] dark:divide-neutral-700 shadow-xl shadow-zinc-500/20 dark:shadow-yellow-500/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                <div class="rounded-none hs-dropdown-menu
+                  sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                  hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
+                  opacity-0 -translate-y-2
+                  w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
+                  bg-white py-2 sm:px-2 dark:bg-transparent
+                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
+                  sm:dark:border sm:dark:border-[var(--primary)]
+                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
+                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-4">
                     <div class="flex flex-col">
                       <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
@@ -187,11 +217,20 @@
               </div>
 
               <div class="hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer">
-                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-[var(--primary)] transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
+                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                   Уболiвальникам
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu sm:transition-[opacity,margin] sm:ease-in-out sm:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 w-full hidden z-10 sm:mt-3 top-full start-0 min-w-60 bg-white py-2 sm:px-2 dark:bg-transparent sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)] sm:dark:border sm:dark:border-[var(--primary)] dark:divide-neutral-700 shadow-xl shadow-zinc-500/20 dark:shadow-yellow-500/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                <div class="rounded-none hs-dropdown-menu
+                  sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                  hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
+                  opacity-0 -translate-y-2
+                  w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
+                  bg-white py-2 sm:px-2 dark:bg-transparent
+                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
+                  sm:dark:border sm:dark:border-[var(--primary)]
+                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
+                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-2">
                     <div class="flex flex-col">
                       <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
@@ -223,11 +262,20 @@
               </div>
 
               <div class="hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer">
-                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-[var(--primary)] transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
+                <button id="hs-mega-menu" type="button" class="text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden" aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                   Партнерам
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu sm:transition-[opacity,margin] sm:ease-in-out sm:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 w-full hidden z-10 sm:mt-3 top-full start-0 min-w-60 bg-white py-2 sm:px-2 dark:bg-transparent sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)] sm:dark:border sm:dark:border-[var(--primary)] dark:divide-neutral-700 shadow-xl shadow-zinc-500/20 dark:shadow-yellow-500/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                <div class="rounded-none hs-dropdown-menu
+                  sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                  hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
+                  opacity-0 -translate-y-2
+                  w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
+                  bg-white py-2 sm:px-2 dark:bg-transparent
+                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
+                  sm:dark:border sm:dark:border-[var(--primary)]
+                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
+                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-2">
                     <div class="flex flex-col">
                       <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
@@ -246,28 +294,18 @@
             </div>
           </div>
           <!-- Partners -->
-          <div class="partners hidden xl:inline-flex items-center gap-3 px-4 border-x border-[var(--border)] flex-none whitespace-nowrap">
+          <div class="partners hidden xl:inline-flex items-center gap-3 px-4 border-x border-black flex-none whitespace-nowrap">
             <!-- StarLife logo -->
             <img
                 src="assets/images/logo_star_life_black.svg"
                 alt="Star Life"
-                class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0 dark:hidden"
-              />
-            <img
-                src="assets/images/logo_star_life_yellow.svg"
-                alt="Star Life"
-                class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0 hidden dark:block"
+                class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0"
               />
             <!-- Collar logo -->
             <img
                 src="assets/images/logo_collar_black.svg"
                 alt="Star Life"
-                class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0 dark:hidden"
-              />
-            <img
-                src="assets/images/logo_collar_yellow.svg"
-                alt="Star Life"
-                class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0 hidden dark:block"
+                class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0"
               />
           </div>
           <!-- Theme Switcher -->
