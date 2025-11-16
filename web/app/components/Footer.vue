@@ -5,7 +5,7 @@
 <template>
   <!-- Sponsors -->
   <section class="w-full mx-auto bg-[var(--header-bg)]">
-    <div class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
+    <div class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 md:p-6 lg:p-8">
       <span class="flex items-center">
         <a href="#">
           <img
@@ -53,9 +53,10 @@
       </span>
     </div>
   </section>
+  
   <!-- Footer -->
   <footer class="w-full mx-auto border-t border-[var(--border)] bg-[var(--bg)">
-    <div class="max-w-[96rem] w-full mx-auto p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8">
+    <div class="max-w-[96rem] w-full mx-auto p-4 md:p-6 lg:p-8">
       <!-- Grid -->
       <div class="block xl:grid grid-cols-1 xl:grid-cols-3 items-center gap-5 p-4 sm:p-0">
         <div class="text-center xl:text-left mb-4 xl:mb-0">

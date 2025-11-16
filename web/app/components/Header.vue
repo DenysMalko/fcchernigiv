@@ -2,8 +2,8 @@
   <div id="header-sentinel" aria-hidden="true" class="h-px"></div>
   
   <header id="site-header" class="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--header-bg)]">
-    <nav class="max-w-[96rem] w-full mx-auto md:px-6 lg:px-8 sm:py-0 [.is-sticky_&]:sm:py-0 transition-[padding] duration-300 ease-out">
-      <div class="relative px-4 py-4 sm:px-0 sm:py-0 sm:flex sm:items-center [&:has(.hs-dropdown:hover)]:shadow-xl transition-[box-shadow] duration-300 ease-out
+    <nav class="max-w-[96rem] w-full mx-auto px-4 md:px-6 lg:px-8 [.is-sticky_&]:sm:py-0 transition-[padding] duration-300 ease-out">
+      <div class="relative sm:flex sm:items-center [&:has(.hs-dropdown:hover)]:shadow-xl transition-[box-shadow] duration-300 ease-out
          sm:[&:has(.hs-dropdown:hover)]:shadow-xl
          sm:[&:has(.hs-dropdown:hover)]:shadow-zinc-800/50
          sm:dark:[&:has(.hs-dropdown:hover)]:shadow-yellow-800/50">
@@ -12,7 +12,7 @@
           <div class="flex items-center justify-between w-full">
             <NuxtLink 
               to="/" 
-              class="flex-none font-bold text-lg text-[var(--primary)] sm:p-2"
+              class="flex-none font-bold text-lg text-[var(--primary)] py-2 sm:p-2"
               aria-label="FC Chernigiv"
               >
               <img
@@ -35,7 +35,7 @@
         <!-- RIGHT cluster -->
         <div class="ml-auto flex items-center gap-2 pr-2">
           <div id="hs-navbar-basic-usage" class="px-2 hidden hs-collapse overflow-hidden transition-all duration-300 basis-full sm:basis-auto sm:block sm:grow-0" aria-labelledby="hs-navbar-basic-usage-collapse">
-            <div class="flex flex-col gap-y-3 sm:gap-y-0 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:ps-5">
+            <div class="flex flex-col gap-y-3 sm:gap-y-0 my-5 sm:flex-row sm:items-center sm:justify-end sm:my-0 sm:ps-5">
               <NuxtLink to="/news" class="text-base sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75" aria-current="page">Новини</NuxtLink>
 
               <div class="hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer">
