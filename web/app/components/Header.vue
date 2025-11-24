@@ -3,10 +3,10 @@
   
   <header id="site-header" class="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--header-bg)]">
     <nav class="max-w-[96rem] w-full mx-auto px-4 md:px-6 lg:px-8 [.is-sticky_&]:sm:py-0 transition-[padding] duration-300 ease-out">
-      <div class="relative sm:flex sm:items-center [&:has(.hs-dropdown:hover)]:shadow-xl transition-[box-shadow] duration-300 ease-out
+      <div class="relative sm:flex sm:items-center sm:[&:has(.hs-dropdown:hover)]:shadow-xl transition-[box-shadow] duration-300 ease-out
          sm:[&:has(.hs-dropdown:hover)]:shadow-xl
-         sm:[&:has(.hs-dropdown:hover)]:shadow-zinc-800/50
-         sm:dark:[&:has(.hs-dropdown:hover)]:shadow-yellow-800/50">
+         sm:[&:has(.hs-dropdown:hover)]:shadow-yellow-800/50
+         sm:dark:[&:has(.hs-dropdown:hover)]:shadow-zinc-800/50">
         <!-- LEFT cluster -->
         <div class="flex items-center gap-2 flex-none">
           <div class="flex items-center justify-between w-full">
@@ -48,20 +48,21 @@
                   hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                   opacity-0 -translate-y-2
                   w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
-                  bg-transparent py-2 sm:px-2 dark:bg-transparent
-                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
-                  sm:dark:border sm:dark:border-[var(--primary)]
-                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
-                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                  bg-[var(--header-bg)]
+                  py-2 sm:px-2
+                  shadow-xl 
+                  shadow-yellow-800/20
+                  dark:shadow-zinc-800/20 
+                  before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-3">
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:bg-gray-100 sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/team/staff">
                         Керiвництво
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:bg-gray-100 sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/team">
                         Склад
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:bg-gray-100 sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/team/u19">
                         ФК Чернiгiв U-19
                       </a>
                     </div>
@@ -79,30 +80,31 @@
                   hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                   opacity-0 -translate-y-2
                   w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
-                  bg-transparent py-2 sm:px-2 dark:bg-transparent
-                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
-                  sm:dark:border sm:dark:border-[var(--primary)]
-                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
-                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                  bg-[var(--header-bg)]
+                  py-2 sm:px-2
+                  shadow-xl 
+                  shadow-yellow-800/20
+                  dark:shadow-zinc-800/20 
+                  before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-3">
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/club/donate">
                         FC Chernigiv Donate
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/club/history">
                         Iсторiя
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/club/symbol">
                         Символiка
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/club/stadion">
                         Стадiон
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
-                        Структура
-                      </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/club/achievements">
                         Досягнення
+                      </a>
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/club/contacts ">
+                        Контакти
                       </a>
                     </div>
                   </div>
@@ -119,24 +121,22 @@
                   hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                   opacity-0 -translate-y-2
                   w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
-                  bg-transparent py-2 sm:px-2 dark:bg-transparent
-                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
-                  sm:dark:border sm:dark:border-[var(--primary)]
-                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
-                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                  bg-[var(--header-bg)]
+                  py-2 sm:px-2
+                  shadow-xl 
+                  shadow-yellow-800/20
+                  dark:shadow-zinc-800/20 
+                  before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-3">
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/matches/table">
                         Турнірна таблиця
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/matches/fixtures">
                         Календар
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/matches/results">
                         Результати матчів
-                      </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
-                        Архів
                       </a>
                     </div>
                   </div>
@@ -153,62 +153,63 @@
                   hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                   opacity-0 -translate-y-2
                   w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
-                  bg-transparent py-2 sm:px-2 dark:bg-transparent
-                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
-                  sm:dark:border sm:dark:border-[var(--primary)]
-                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
-                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                  bg-[var(--header-bg)]
+                  py-2 sm:px-2
+                  shadow-xl 
+                  shadow-yellow-800/20
+                  dark:shadow-zinc-800/20 
+                  before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-4">
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school">
                         Про ДЮСШ ФК
                       </a>
                     </div>
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-5">
                         ФК Чернiгiв U-5
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-6">
                         ФК Чернiгiв U-6
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-7">
                         ФК Чернiгiв U-7
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-8">
                         ФК Чернiгiв U-8
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-9">
                         ФК Чернiгiв U-9
                       </a>
                     </div>
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-10">
                         ФК Чернiгiв U-10
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-11">
                         ФК Чернiгiв U-11
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-12">
                         ФК Чернiгiв U-12
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-13">
                         ФК Чернiгiв U-13
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-14">
                         ФК Чернiгiв U-14
                       </a>
                     </div>
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-15">
                         ФК Чернiгiв U-15
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-16">
                         ФК Чернiгiв U-16
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-17">
                         ФК Чернiгiв U-17
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/school/u-18">
                         ФК Чернiгiв U-18
                       </a>
                     </div>
@@ -226,35 +227,33 @@
                   hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                   opacity-0 -translate-y-2
                   w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
-                  bg-transparent py-2 sm:px-2 dark:bg-transparent
-                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
-                  sm:dark:border sm:dark:border-[var(--primary)]
-                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
-                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                  bg-[var(--header-bg)]
+                  py-2 sm:px-2
+                  shadow-xl 
+                  shadow-yellow-800/20
+                  dark:shadow-zinc-800/20 
+                  before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-2">
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/media/social">
                         Ми в соцмережах
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="#">
                         Квиткова програма
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="#">
                         Наша атрибутика
                       </a>
                     </div>
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/media/foto">
                         Фото
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="#">
                         Фото ДЮСШ
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/media/video">
                         Вiдео
-                      </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
-                        Архів
                       </a>
                     </div>
                   </div>
@@ -271,20 +270,21 @@
                   hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                   opacity-0 -translate-y-2
                   w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
-                  bg-transparent py-2 sm:px-2 dark:bg-transparent
-                  sm:bg-[var(--secondary)] sm:dark:bg-[var(--primary)]
-                  sm:dark:border sm:dark:border-[var(--primary)]
-                  dark:divide-neutral-700 shadow-xl shadow-zinc-800/20
-                  dark:shadow-yellow-800/20 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                  bg-[var(--header-bg)]
+                  py-2 sm:px-2
+                  shadow-xl 
+                  shadow-yellow-800/20
+                  dark:shadow-zinc-800/20 
+                  before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                   <div class="sm:grid sm:grid-cols-2">
                     <div class="flex flex-col">
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/partners">
                         Нашi партнери
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/partners/possibilities">
                         Нашi можливостi
                       </a>
-                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-zink-800 hover:opacity-75 focus:outline-hidden focus:bg-gray-100 dark:text-[var(--primary)] sm:dark:text-[var(--secondary)]" href="#">
+                      <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" href="/partners/cooperation">
                         Спiвпраця з нами
                       </a>
                     </div>

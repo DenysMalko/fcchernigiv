@@ -3,8 +3,8 @@
 
 @font-face {
     font-family: "DinPro";
-    src: url("/fonts/DinPro.woff2") format("woff2-variations");
-    font-weight: 200 800;
+    src: url("../fonts/DINPro.woff2") format("woff2-variations");
+    font-weight: 200 600 800;
     font-style: normal;
     font-display: swap;
 }
@@ -20,21 +20,6 @@
 
 /* Светлая тема — значения по умолчанию */
 :root {
-    --bg: #ffffff;
-    --fg: #000;
-
-    --primary: #000;
-    --secondary: #717171;
-    --alternate: #ffd100;
-    --muted: #f3f4f6;
-    --card: #ffffff;
-    --border: #71717b;
-    --header-bg: #717171;
-    --btn-color: #f3f4f6
-}
-
-/* Тёмная тема — переопределяем токены */
-html[data-theme="dark"] {
     --bg: #000;
     --fg: #ffd100;
 
@@ -46,6 +31,21 @@ html[data-theme="dark"] {
     --border: #ffd100;
     --header-bg: #ffd100;
     --btn-color: #ffd100
+}
+
+/* Тёмная тема — переопределяем токены */
+html[data-theme="dark"] {
+    --bg: #ffffff;
+    --fg: #000;
+
+    --primary: #000;
+    --secondary: #717171;
+    --alternate: #ffd100;
+    --muted: #f3f4f6;
+    --card: #ffffff;
+    --border: #71717b;
+    --header-bg: #717171;
+    --btn-color: #f3f4f6
 }
 
 html,

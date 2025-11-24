@@ -106,7 +106,7 @@
             <div class="w-full text-left">
                 <!-- Title -->
                 <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight dark:text-[var(--primary)]">Останнi новини</h2>
+                    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">Останнi новини</h2>
                 </div>
                 <!-- End Title -->
 
@@ -220,13 +220,13 @@
             <div class="w-full text-left">
                 <!-- Title -->
                 <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight dark:text-[var(--primary)]">Матч-Центр</h2>
+                    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">Матч-Центр</h2>
                 </div>
                 <!-- End Title -->
                 <!-- Grid -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <!-- Card -->
-                    <a class="group flex flex-col h-full bg-[var(--header-bg)] border border-gray-200 hover:border-transparent hover:shadow-lg focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-5 dark:border-neutral-700 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40" href="#">
+                    <a class="group flex flex-col h-full bg-[var(--header-bg)] border border-[var(--border)] hover:border-transparent hover:shadow-lg hover:shadow-yellow-500/30 focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-5 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40" href="#">
                         <div class="mb-4">
                             <h3 class="flex justify-between font-semibold text-black">
                                 <span class="flex items-center text-sm sm:text-sm md:text-xl">Попередній матч</span>
@@ -279,7 +279,7 @@
                     <!-- End Card -->
 
                     <!-- Card -->
-                    <a class="group flex flex-col h-full bg-[var(--header-bg)] border border-gray-200 hover:border-transparent hover:shadow-lg focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-5 dark:border-neutral-700 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40" href="#">
+                    <a class="group flex flex-col h-full bg-[var(--header-bg)] border border-[var(--border)] hover:border-transparent hover:shadow-lg hover:shadow-yellow-500/30 focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-5 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40" href="#">
                         <div class="mb-4">
                             <h3 class="flex justify-between font-semibold text-black">
                                 <span class="flex items-center text-sm sm:text-sm md:text-xl">Наступний матч</span>
@@ -332,7 +332,7 @@
                     <!-- End Card -->
 
                     <!-- Card -->
-                    <a class="group flex flex-col h-full bg-[var(--header-bg)] border border-gray-200 hover:border-transparent hover:shadow-lg focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-5 dark:border-neutral-700 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40" href="#">
+                    <a class="group flex flex-col h-full bg-[var(--header-bg)] border border-[var(--border)] hover:border-transparent hover:shadow-lg hover:shadow-yellow-500/30 focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-5 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40" href="/matches/results">
                         <div class="mb-4">
                             <h3 class="flex justify-between font-semibold text-black">
                                 <span class="flex items-center text-sm sm:text-sm md:text-xl">Результати матчiв</span>
