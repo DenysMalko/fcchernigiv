@@ -5,6 +5,7 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@bicou/nuxt-urql',
     '@vueuse/nuxt',
+    '@nuxtjs/color-mode'
   ],
   typescript: {
     strict: true,
@@ -36,5 +37,11 @@ export default defineNuxtConfig({
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap' }
       ]
     }
-  }
+  },
+  colorMode: {
+    preference: 'light',
+    fallback: 'light',
+    classSuffix: '',
+    storageKey: 'theme'
+  },
 })

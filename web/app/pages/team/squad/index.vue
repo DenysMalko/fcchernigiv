@@ -7,9 +7,9 @@
             </div>
             <!-- End Title -->
             <!-- Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden" href="team/player-1">
+                <a class="group flex flex-col focus:outline-hidden" href="squad/player-1">
                     <div class="relative pt-[133%] overflow-hidden group">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="assets/images/pl1.jpg" alt="Blog Image">
                     </div>
@@ -30,7 +30,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden" href="#">
+                <a class="group flex flex-col focus:outline-hidden" href="squad/player-1">
                     <div class="relative pt-[133%] overflow-hidden group">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="assets/images/pl2.jpg" alt="Blog Image">
                     </div>
@@ -51,7 +51,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden" href="#">
+                <a class="group flex flex-col focus:outline-hidden" href="squad/player-1">
                     <div class="relative pt-[133%] overflow-hidden group">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="assets/images/pl3.jpg" alt="Blog Image">
                     </div>
@@ -72,7 +72,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden" href="#">
+                <a class="group flex flex-col focus:outline-hidden" href="squad/player-1">
                     <div class="relative pt-[133%] overflow-hidden group">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="assets/images/pl4.jpg" alt="Blog Image">
                     </div>
@@ -93,7 +93,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden" href="#">
+                <a class="group flex flex-col focus:outline-hidden" href="squad/player-1">
                     <div class="relative pt-[133%] overflow-hidden group">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="assets/images/pl5.jpg" alt="Blog Image">
                     </div>
@@ -114,7 +114,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden" href="#">
+                <a class="group flex flex-col focus:outline-hidden" href="squad/player-1">
                     <div class="relative pt-[133%] overflow-hidden group">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="assets/images/pl6.jpg" alt="Blog Image">
                     </div>
@@ -135,7 +135,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden" href="#">
+                <a class="group flex flex-col focus:outline-hidden" href="squad/player-1">
                     <div class="relative pt-[133%] overflow-hidden group">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="assets/images/pl7.jpg" alt="Blog Image">
                     </div>

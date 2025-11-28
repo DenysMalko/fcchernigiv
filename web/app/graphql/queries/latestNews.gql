@@ -1,0 +1,20 @@
+query LatestNews($category: String!, $first: Int! = 3) {
+    posts(
+        first: $first
+        where: { categoryName: $category, orderBy: { field: DATE, order: DESC }}
+    ) {
+        nodes {
+            id
+            slug
+            title
+            date
+            excerpt
+            featuredImage {
+                node {
+                    sourceUrl
+                    altText
+                }
+            }
+        }
+    }
+}

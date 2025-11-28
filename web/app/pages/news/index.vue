@@ -8,9 +8,9 @@
             <!-- End Title -->
             
             <!-- Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden mb-4 border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
+                <a class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="https://images.unsplash.com/photo-1586232702178-f044c5f4d4b7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=560&q=80" alt="Blog Image">
                     </div>
@@ -29,7 +29,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden mb-4 border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
+                <a class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="https://images.unsplash.com/photo-1542125387-c71274d94f0a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=560&q=80" alt="Blog Image">
                     </div>
@@ -48,7 +48,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group relative flex flex-col w-full min-h-60 mb-4 bg-[url('assets/images/donate.jpg')] bg-center bg-cover hover:shadow-lg focus:outline-hidden focus:shadow-lg transition" href="#">
+                <a class="group relative flex flex-col w-full min-h-60 bg-[url('assets/images/donate.jpg')] bg-center bg-cover hover:shadow-lg focus:outline-hidden focus:shadow-lg transition" href="#">
                     <div class="flex-auto p-4 md:p-6">
                         <h3 class="text-xl text-black">FC Chernigiv Donate</h3>
                     </div>
@@ -56,7 +56,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden mb-4 border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
+                <a class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="https://images.unsplash.com/photo-1586232702178-f044c5f4d4b7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=560&q=80" alt="Blog Image">
                     </div>
@@ -75,7 +75,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden mb-4 border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
+                <a class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="https://images.unsplash.com/photo-1586232702178-f044c5f4d4b7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=560&q=80" alt="Blog Image">
                     </div>
@@ -94,7 +94,7 @@
                 <!-- End Card -->
 
                 <!-- Card -->
-                <a class="group flex flex-col focus:outline-hidden mb-4 border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
+                <a class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8" href="/news/post-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
                         <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out" src="https://images.unsplash.com/photo-1542125387-c71274d94f0a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=560&q=80" alt="Blog Image">
                     </div>

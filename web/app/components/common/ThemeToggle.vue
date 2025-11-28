@@ -3,7 +3,7 @@
     
     const mode = useColorMode({
         selector: 'html',
-        attribute: 'data-theme',
+        attribute: 'class',
         initialValue: 'dark',
         storageKey: 'theme',
         modes: { light: 'light', dark: 'dark' },

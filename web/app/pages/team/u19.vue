@@ -1,13 +1,35 @@
 <template>
+    <!-- Hero -->
+    <div class="relative">
+        <div class="
+            h-80 md:h-[60dvh] 
+            flex 
+            flex-col 
+            bg-[url('assets/images/title.jpg')] 
+            bg-cover 
+            bg-center 
+            bg-no-repeat 
+            before:content-[''] 
+            before:absolute 
+            before:inset-x-0 
+            before:bottom-0
+            before:h-1/2 
+            before:bg-gradient-to-t 
+            before:from-black/70 
+            before:to-transparent
+            before:pointer-events-none">
+            <div class="z-1 mt-auto mx-auto max-w-[96rem] w-full p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
+                <h1 class="bg-[var(--header-bg)] p-4 text-2xl font-bold md:text-4xl md:leading-tight text-black">
+                    ФК Чернiгiв U-19
+                </h1>
+            </div>
+        </div>
+    </div>
+    <!-- End Hero -->
+
     <div class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
-            <!-- Title -->
-            <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">ФК Чернiгiв U-19</h2>
-            </div>
-            <!-- End Title -->
-            
-            <div class="max-w-5xl px-4 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto">
+            <div class="max-w-5xl pt-6 lg:pt-10 pb-12 mx-auto">
                 <!-- Content -->
                 <div class="space-y-5 md:space-y-8 text-[var(--primary)]">
                     <p class="mt-1 mb-4 text-base">
@@ -101,19 +123,19 @@
                         <thead class="bg-[var(--header-bg)]">
                             <tr>
                                 
-                                <th scope="col" class="px-6 py-3 text-start">
+                                <th scope="col" class="px-3 md:px-6 py-3 text-start">
                                     <div class="flex items-center gap-x-2">
                                         <span class="text-xs font-semibold uppercase text-black">Гравець</span>
                                     </div>
                                 </th>
 
-                                <th scope="col" class="px-6 py-3 text-start">
+                                <th scope="col" class="px-3 md:px-6 py-3 text-start">
                                     <div class="flex items-center gap-x-2">
                                         <span class="text-xs font-semibold uppercase text-black">Позиція</span>
                                     </div>
                                 </th>
 
-                                <th scope="col" class="px-6 py-3 text-start">
+                                <th scope="col" class="px-3 md:px-6 py-3 text-start">
                                     <div class="flex items-center gap-x-2">
                                         <span class="text-xs font-semibold uppercase text-black">Рiк народження</span>
                                     </div>
@@ -125,17 +147,17 @@
                             <!-- Item -->
                             <tr>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Буренок Владислав</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Воротар</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">2007</span>
                                     </div>
                                 </td>
@@ -144,17 +166,17 @@
                             <!-- Item -->
                             <tr>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Ващенок Ігор</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Воротар</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">2006</span>
                                     </div>
                                 </td>
@@ -163,17 +185,17 @@
                                 <!-- Item -->
                             <tr>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Герасименко Денис</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Воротар</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">2006</span>
                                     </div>
                                 </td>
@@ -182,17 +204,17 @@
                                 <!-- Item -->
                             <tr>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Ващенок Ігор</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Воротар</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">2006</span>
                                     </div>
                                 </td>
@@ -201,17 +223,17 @@
                                 <!-- Item -->
                             <tr>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Ващенок Ігор</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Воротар</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">2006</span>
                                     </div>
                                 </td>
@@ -220,17 +242,17 @@
                                 <!-- Item -->
                             <tr>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Ващенок Ігор</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">Воротар</span>
                                     </div>
                                 </td>
                                 <td class="size-px whitespace-nowrap">
-                                    <div class="px-6 py-2">
+                                    <div class="px-3 md:px-6 py-2">
                                         <span class="text-sm text-[var(--primary)]">2006</span>
                                     </div>
                                 </td>

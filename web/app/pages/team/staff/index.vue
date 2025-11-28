@@ -7,7 +7,7 @@
             </div>
             <!-- End Title -->
             <!-- Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                 <!-- Card -->
                 <a class="group flex flex-col focus:outline-hidden" href="staff/staff-1">
                     <div class="relative pt-[133%] overflow-hidden group">
