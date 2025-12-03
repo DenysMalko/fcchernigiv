@@ -1,0 +1,11 @@
+import { gql } from 'graphql-tag'
+
+const HeroCarousel = gql`
+    query HeroCarousel(
+
+    ) {
+        
+    }
+`
+
+excerpt default HeroCarousel;    

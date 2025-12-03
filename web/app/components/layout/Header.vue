@@ -62,3 +62,9 @@
   </header>
   
 </template>
+
+
+<script setup lang="ts">
+    import Menu from '~/components/layout/Menu.vue';
+    import ThemeToggle from '~/components/common/ThemeToggle.vue';
+</script>

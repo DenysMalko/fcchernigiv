@@ -31,7 +31,8 @@
     --card: #111827;
     --border: #ffd100;
     --header-bg: #ffd100;
-    --btn-color: #ffd100
+    --btn-color: #ffd100;
+    --skeleton: #717171;
 }
 
 /* Тёмная тема — переопределяем токены */
@@ -47,7 +48,8 @@ html.dark {
     --card: #ffffff;
     --border: #71717b;
     --header-bg: #717171;
-    --btn-color: #f3f4f6
+    --btn-color: #f3f4f6;
+    --skeleton: #717171;
 }
 
 html,
