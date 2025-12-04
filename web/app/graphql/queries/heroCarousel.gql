@@ -2,10 +2,37 @@ import { gql } from 'graphql-tag'
 
 const HeroCarousel = gql`
     query HeroCarousel(
-
+        $heroId: [ID]!, 
+        $first: Int = 3
     ) {
-        
+        posts(
+            first: $first
+            where: { 
+                categoryIn: $heroId,
+                orderby: { 
+                    field: DATE, 
+                    order: DESC 
+                } 
+            }
+        ) {
+            nodes {
+                id
+                slug
+                title
+                featuredImage {
+                    node {
+                        sourceUrl
+                        altText
+                    }
+                }
+                tags {
+                    nodes {
+                        name
+                    }
+                }
+            }
+        }
     }
 `
 
-excerpt default HeroCarousel;    
+export default HeroCarousel;    

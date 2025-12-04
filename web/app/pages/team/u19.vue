@@ -1,3 +1,9 @@
+<script setup lang="ts">
+    useHead({
+      title: 'U-19',
+    });
+</script>
+
 <template>
     <!-- Hero -->
     <div class="relative">
@@ -266,5 +272,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts"></script>

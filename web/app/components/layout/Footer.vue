@@ -1,5 +1,8 @@
 <script setup lang="ts">
+    import { useSiteSettings } from '#imports';
+    
     const year = new Date().getFullYear()
+    const { data } = useSiteSettings();
 </script>
 
 <template>
@@ -61,7 +64,7 @@
       <div class="block xl:grid grid-cols-1 xl:grid-cols-3 items-center gap-5 p-4 sm:p-0">
         <div class="text-center xl:text-left mb-4 xl:mb-0">
           <a class="flex-none text-sm font-semibold text-[var(--primary)] focus:outline-hidden" href="#" aria-label="Brand">
-             ФК Чернiгiв © 2008 - {{ year }}. Всі права захищені.
+             {{ data?.copyrights }}
           </a>
         </div>
         <!-- End Col -->
