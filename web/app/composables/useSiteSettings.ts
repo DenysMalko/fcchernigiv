@@ -4,7 +4,9 @@ import { useQuery } from '@urql/vue'
 import SITE_SETTINGS from '@/graphql/queries/siteSettings.gql'
 
 export type SiteSettings = {
-    copyrights: string
+    copyrights: string,
+    socialLinkInstagrm: string,
+    socialLinkFacebook: string,
 }
 
 export function useSiteSettings() {
