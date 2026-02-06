@@ -35,3 +35,7 @@
     pnpm add -D typescript vue-tsc @types/node
     pnpm add @bicou/nuxt-urql @urql/vue graphql
 
+3. How to run localy
+    run docker (start container)
+    cd web
+    npm run dev

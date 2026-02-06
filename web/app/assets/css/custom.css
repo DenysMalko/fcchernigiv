@@ -1,0 +1,38 @@
+@reference "tailwindcss";
+
+/* Article */
+.article h1.wp-block-heading {
+    @apply text-5xl font-bold mb-2 md:text-6xl md:mb-4;
+}
+
+.article h2.wp-block-heading {
+    @apply text-4xl font-bold mb-2 md:text-5xl md:mb-4;
+}
+
+.article h3.wp-block-heading {
+    @apply text-3xl font-bold mb-2 md:text-4xl md:mb-4;
+}
+
+.article h4.wp-block-heading {
+    @apply text-2xl font-bold mb-2 md:text-3xl md:mb-4;
+}
+
+.article h5.wp-block-heading {
+    @apply text-xl font-bold mb-2 md:text-2xl md:mb-4;
+}
+
+.article h6.wp-block-heading {
+    @apply text-xl font-bold mb-2 md:text-xl md:mb-4;
+}
+
+.article p {
+    @apply text-lg mb-2 md:mb-4;
+}
+
+.article .wp-block-list {
+    @apply text-lg list-disc list-inside my-4;
+}
+
+.article .wp-element-caption {
+    @apply text-xs my-2 text-center;
+}

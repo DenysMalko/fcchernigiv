@@ -4,6 +4,7 @@ declare module 'nuxt/schema' {
             categories: {
                 news: number
                 hero: number
+                homeBanner: number
                 [key: string]: number
             }
         }

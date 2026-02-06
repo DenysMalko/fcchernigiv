@@ -18,7 +18,7 @@ export default defineNuxtConfig({
       autoprefixer: {}
     }
   },
-  css: ['@/assets/css/main.css'],
+  css: ['@/assets/css/main.css', '@/assets/css/custom.css'],
   runtimeConfig: {
     public: {
       graphql: process.env.GRAPHQL_URL || 'http://localhost:8090/graphql',

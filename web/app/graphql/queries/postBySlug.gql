@@ -1,0 +1,22 @@
+import { gql } from 'graphql-tag'
+
+const PostBySlug = gql`
+  query PostBySlug($slug: ID!) {
+    post(id: $slug, idType: SLUG) {
+      id
+      slug
+      title
+      date
+      content
+      excerpt
+      featuredImage {
+        node {
+          sourceUrl
+          altText
+        }
+      }
+    }
+  }
+`
+
+export default PostBySlug
