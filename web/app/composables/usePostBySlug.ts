@@ -11,6 +11,7 @@ export type Post = {
     content: string
     excerpt: string
     featuredImage?: { node?: { sourceUrl: string; altText?: string } } | null
+    categories?: { nodes?: { categoryId: number }[] }
 }
 
 export function usePostBySlug(slug: Ref<string>) {

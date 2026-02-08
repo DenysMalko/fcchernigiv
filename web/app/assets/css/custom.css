@@ -1,6 +1,8 @@
 @reference "tailwindcss";
 
 /* Article */
+
+/* Headings */
 .article h1.wp-block-heading {
     @apply text-5xl font-bold mb-2 md:text-6xl md:mb-4;
 }
@@ -25,14 +27,100 @@
     @apply text-xl font-bold mb-2 md:text-xl md:mb-4;
 }
 
+/* Paragraph */
 .article p {
-    @apply text-lg mb-2 md:mb-4;
+    @apply mb-2 md:mb-4;
 }
 
+.article p.has-medium-font-size {
+    @apply text-sm sm:text-base lg:text-lg;
+}
+
+.article p.has-small-font-size {
+    @apply text-xs sm:text-sm;
+}
+
+/* List */
 .article .wp-block-list {
-    @apply text-lg list-disc list-inside my-4;
+    @apply list-disc list-inside my-4;
+}
+
+/* Images */
+.article .wp-block-image {
+    @apply mb-2 md:mb-4;
+}
+
+.article .wp-block-image.alignfull img {
+    width: 100%;
+}
+
+.article .wp-block-image.aligncenter img {
+    margin: 0 auto;
+}
+
+.article .size-full .img {
+    @apply w-full;
 }
 
 .article .wp-element-caption {
     @apply text-xs my-2 text-center;
+}
+
+/* Aligment */
+.article .has-text-align-center {
+    text-align: center;
+}
+
+.article .has-text-align-left {
+    text-align: left;
+}
+
+.article .has-text-align-right {
+    text-align: right;
+}
+
+/* Grid */
+.article .wp-block-group-is-layout-grid {
+    @apply grid grid-cols-2 md:grid-cols-3 gap-6 align-top items-start;
+}
+
+/* Flex */
+.article .wp-block-group-is-layout-flex {
+    @apply flex gap-6;
+}
+
+.article .is-content-justification-center {
+    justify-content: center
+}
+
+/* Table */
+.article table {
+    @apply min-w-full divide-y divide-[var(--border)];
+}
+
+.article table thead {
+    @apply bg-[var(--header-bg)] text-xs font-semibold uppercase text-black;
+}
+
+.article table thead th {
+    @apply px-6 py-3 text-start;
+}
+
+.article table tbody {
+    @apply divide-y divide-[var(--primary)];
+}
+
+.article table tbody td {
+    @apply size-px whitespace-nowrap px-6 py-2 text-sm text-[var(--primary)];
+}
+
+/* Dimentions */
+.article .min-w-40 {
+    @apply min-w-40;
+}
+
+.article .group-last:after {
+    content: " ";
+    display: block;
+    background-color: red;
 }
