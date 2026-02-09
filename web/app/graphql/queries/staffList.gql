@@ -1,0 +1,24 @@
+import { gql } from 'graphql-tag'
+
+const StaffList = gql`
+    query StaffList {
+        staff {
+            nodes {
+                id
+                title
+                slug
+                featuredImage {
+                    node {
+                        sourceUrl
+                        altText
+                    }
+                }
+                staff {
+                    staffPosition
+                }
+            }
+        }
+    }
+`
+
+export default StaffList;

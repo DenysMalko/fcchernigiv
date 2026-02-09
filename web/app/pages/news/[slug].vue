@@ -34,10 +34,10 @@ const heroBg = computed(() => {
 
 <template>
     <!-- STATE: loading / error -->
-    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10">
+    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
         Завантаження…
     </div>
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10">
+    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
         Помилка: {{ error.message }}
     </div>
     <div v-else>
