@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useQuery } from '@urql/vue'
-import StaffList from '@/graphql/queries/staffBySlug.gql'
+import StaffBySlug from '@/graphql/queries/staffBySlug.gql'
 
 export type StaffUnit = {
     id: string
@@ -18,7 +18,7 @@ export type StaffUnit = {
 
 export function useStaffBySlug(slug: Ref<string>) {
     const result = useQuery<{ staffUnitBy: StaffUnit }>({
-        query: StaffList,
+        query: StaffBySlug,
         variables: computed(() => ({ slug: slug.value }))
     });
 
