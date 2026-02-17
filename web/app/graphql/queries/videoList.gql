@@ -1,0 +1,32 @@
+import { gql } from 'graphql-tag'
+
+const VideoList = gql`
+    query VideoList(
+        $categoryIn: [ID]!
+    ) {
+        posts(
+            where: { 
+                categoryIn: $categoryIn,
+                orderby: { 
+                    field: DATE, 
+                    order: DESC 
+                } 
+            }
+        ) {
+            nodes {
+                id
+                slug
+                title
+                featuredImage {
+                    node {
+                        sourceUrl
+                        altText
+                    }
+                }
+                content
+            }
+        }
+    }
+`
+
+export default VideoList

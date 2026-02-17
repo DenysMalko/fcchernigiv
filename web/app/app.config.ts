@@ -6,7 +6,8 @@ export default defineAppConfig({
             hero: 1,
             homeBanner: 9,
             foto: 10,
-            fotoSchool: 12
+            fotoSchool: 12,
+            video: 11
         }
     }
 })

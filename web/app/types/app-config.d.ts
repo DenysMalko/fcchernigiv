@@ -7,6 +7,7 @@ declare module 'nuxt/schema' {
                 homeBanner: number
                 foto: number
                 fotoSchool: number
+                video: number
                 [key: string]: number
             }
         }

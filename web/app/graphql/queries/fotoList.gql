@@ -1,7 +1,7 @@
 import { gql } from 'graphql-tag'
 
 const FotoList = gql`
-    query LatestNews(
+    query FotoList(
         $categoryIn: [ID]!
     ) {
         posts(
