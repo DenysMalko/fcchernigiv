@@ -1,0 +1,44 @@
+import { gql } from 'graphql-tag'
+
+const NewsList = gql`
+    query NewsList(
+        $categoryIn: [ID]!, 
+        $first: Int = 3,
+        $after: String
+    ) {
+        posts(
+            first: $first
+            after: $after
+            where: { 
+                categoryIn: $categoryIn,
+                orderby: { 
+                    field: DATE, 
+                    order: DESC 
+                } 
+            }
+        ) {
+            pageInfo {
+                hasNextPage
+                endCursor
+            }
+            edges {
+                cursor
+                node {
+                    id
+                    slug
+                    title
+                    date
+                    excerpt
+                    featuredImage {
+                        node {
+                        sourceUrl
+                        altText
+                        }
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default NewsList
