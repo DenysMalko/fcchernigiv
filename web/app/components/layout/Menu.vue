@@ -267,7 +267,7 @@
                                 Фото
                             </a>
                             <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/media/foto">
+                                href="/media/foto?catId=fotoSchool">
                                 Фото ДЮСШ
                             </a>
                             <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"

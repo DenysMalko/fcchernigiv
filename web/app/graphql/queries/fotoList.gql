@@ -1,0 +1,32 @@
+import { gql } from 'graphql-tag'
+
+const FotoList = gql`
+    query LatestNews(
+        $categoryIn: [ID]!
+    ) {
+        posts(
+            where: { 
+                categoryIn: $categoryIn,
+                orderby: { 
+                    field: DATE, 
+                    order: DESC 
+                } 
+            }
+        ) {
+            nodes {
+                id
+                slug
+                title
+                date
+                featuredImage {
+                    node {
+                        sourceUrl
+                        altText
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default FotoList

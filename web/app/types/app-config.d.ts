@@ -5,6 +5,8 @@ declare module 'nuxt/schema' {
                 news: number
                 hero: number
                 homeBanner: number
+                foto: number
+                fotoSchool: number
                 [key: string]: number
             }
         }
