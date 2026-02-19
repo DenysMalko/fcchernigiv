@@ -1,0 +1,58 @@
+<script setup lang="ts">
+import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
+import { useSeasonList } from '~/composables/useSeasonList'
+
+const { items, fetching, error } = useSeasonList()
+
+const selectEl = ref<HTMLSelectElement | null>(null)
+
+function reinitPrelineSelect() {
+    if (!selectEl.value) return
+
+    const inst = (window as any).HSSelect?.getInstance(selectEl.value, true)
+    if (inst?.destroy) inst.destroy();
+    (window as any).HSStaticMethods?.autoInit()
+}
+
+watch(
+    () => items.value.length,
+    async () => {
+        await nextTick()
+        reinitPrelineSelect()
+    },
+    {
+        immediate: true
+    }
+)
+
+onBeforeUnmount(() => {
+    const inst = (window as any).HSSelect?.getInstance(selectEl.value, true)
+    if (inst?.destroy) inst.destroy()
+})
+</script>
+<template>
+    <div class="season">
+        <!-- STATE: loading / error -->
+        <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+            Завантаження…
+        </div>
+        <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+            Помилка: {{ error.message }}
+        </div>
+        <!-- Select -->
+        <div v-else class="relative inline-block">
+            <select ref="selectEl" id="hs-pro-select-model" data-hs-select='{
+                                "placeholder": "Вибрати сезон",
+                                "toggleTag": "<button type=\"button\" aria-expanded=\"false\"><span class=\"me-2\" data-icon></span><span class=\"text-black\" data-title></span></button>",
+                                "toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 relative py-1.5 ps-3 pe-7 inline-flex justify-center items-center text-start bg-[var(--header-bg)] text-black text-sm align-middle focus:outline-hidden before:absolute before:inset-0 before:z-1",
+                                "dropdownClasses": "mt-2 z-50 w-50 end-0 p-1 space-y-0.5 bg-[var(--primary)] border border-black shadow-xl",
+                                "optionClasses": "hs-selected:opacity-75 py-2 px-4 w-full text-sm text-black cursor-pointer hover:opacity-75 focus:outline-hidden focus:opacity-75",
+                                "optionTemplate": "<div><div class=\"flex items-center\"><div class=\"me-2\" data-icon></div><div class=\"text-gray-800 dark:text-neutral-200\" data-title></div></div><div class=\"text-sm text-gray-500 dark:text-neutral-500\" data-description></div></div>",
+                                "extraMarkup": "<div class=\"absolute top-1/2 end-2 cursor-pointer -translate-y-1/2\"><svg class=\"shrink-0 size-4 text-black\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div>"
+                                }' class="hidden">
+                <option v-for="item in items" :key="item?.id" :value="item?.slug">{{ item?.name }}</option>
+            </select>
+        </div>
+        <!-- End Select -->
+    </div>
+</template>

@@ -56,7 +56,7 @@ const formattedMatchDateTime = computed(() => {
             </h3>
         </div>
 
-        <div class="aspect-w-16 aspect-h-11 my-4">
+        <div class="aspect-w-16 aspect-h-11 my-4 w-full lg:max-w-md mx-auto">
             <div :class="[
                 'flex justify-between text-black',
                 `match-box--${item?.match?.matchHomeAway?.[0] ?? 'home'}`

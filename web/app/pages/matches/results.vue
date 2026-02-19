@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import TournamentToggle from '~/components/common/TournamentToggle.vue';
+import SeasonToggle from '~/components/common/SeasonToggle.vue';
+import Tabs from '~/components/matches/Tabs.vue';
 import LastMatch from '~/components/matches/LastMatch.vue';
 
 useHead({
@@ -16,78 +19,19 @@ useHead({
             </div>
             <!-- End Title -->
             <div class="max-w-5xl px-4 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
+
                 <!-- Tabs -->
-                <div class="w-full">
-                    <div class="border-b border-[var(--primary)] px-0 md:px-4 mb-4">
-                        <nav class="flex gap-x-4 justify-between md:justify-center" aria-label="Tabs" role="tablist"
-                            aria-orientation="horizontal">
-                            <a href="/matches/table"
-                                class="hs-tab-active:font-semibold hs-tab-active:border-[var(--primary)] hs-tab-active:text-[var(--primary)] py-4 px-2 md:px-4 inline-flex items-center gap-x-4 border-b-4 border-transparent text-base whitespace-nowrap text-[var(--primary)] hover:opacity-75 focus:outline-hidden focus:text-[var(--primary)] disabled:opacity-50 disabled:pointer-events-none"
-                                id="basic-tabs-item-1" aria-selected="true" data-hs-tab="#basic-tabs-1"
-                                aria-controls="basic-tabs-1" role="tab">
-                                Таблиця
-                            </a>
-                            <a href="/matches/fixtures"
-                                class="hs-tab-active:font-semibold hs-tab-active:border-[var(--primary)] hs-tab-active:text-[var(--primary)] py-4 px-2 md:px-4 inline-flex items-center gap-x-4 border-b-4 border-transparent text-base whitespace-nowrap text-[var(--primary)] hover:opacity-75 focus:outline-hidden focus:text-[var(--primary)] disabled:opacity-50 disabled:pointer-events-none"
-                                id="basic-tabs-item-2" aria-selected="false" data-hs-tab="#basic-tabs-2"
-                                aria-controls="basic-tabs-2" role="tab">
-                                Календар
-                            </a>
-                            <a href="/matches/results"
-                                class="hs-tab-active:font-semibold hs-tab-active:border-[var(--primary)] hs-tab-active:text-[var(--primary)] py-4 px-2 md:px-4 inline-flex items-center gap-x-4 border-b-4 border-transparent text-base whitespace-nowrap text-[var(--primary)] hover:opacity-75 focus:outline-hidden focus:text-[var(--primary)] disabled:opacity-50 disabled:pointer-events-none active"
-                                id="basic-tabs-item-3" aria-selected="false" data-hs-tab="#basic-tabs-3"
-                                aria-controls="basic-tabs-3" role="tab">
-                                Результати
-                            </a>
-                        </nav>
-                    </div>
-                </div>
+                <Tabs />
                 <!-- End Tabs -->
 
                 <div class="flex justify-between mb-4">
-                    <div class="tournament">
-                        <!-- Select -->
-                        <div class="relative inline-block">
-                            <select id="hs-pro-select-model" data-hs-select='{
-                                "placeholder": "Вибрати турнiр",
-                                "toggleTag": "<button type=\"button\" aria-expanded=\"false\"><span class=\"me-2\" data-icon></span><span class=\"text-black\" data-title></span></button>",
-                                "toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 relative py-1.5 ps-3 pe-7 inline-flex justify-center items-center text-start bg-[var(--header-bg)] text-black text-sm align-middle focus:outline-hidden before:absolute before:inset-0 before:z-1",
-                                "dropdownClasses": "mt-2 z-50 w-50 start-0 p-1 space-y-0.5 bg-[var(--primary)] border border-black shadow-xl",
-                                "optionClasses": "hs-selected:opacity-75 py-2 px-4 w-full text-sm text-black cursor-pointer hover:opacity-75 focus:outline-hidden focus:opacity-75",
-                                "optionTemplate": "<div><div class=\"flex items-center\"><div class=\"me-2\" data-icon></div><div class=\"text-gray-800 dark:text-neutral-200\" data-title></div></div><div class=\"text-sm text-gray-500 dark:text-neutral-500\" data-description></div></div>",
-                                "extraMarkup": "<div class=\"absolute top-1/2 end-2 cursor-pointer -translate-y-1/2\"><svg class=\"shrink-0 size-4 text-black\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div>"
-                                }' class="hidden">
-                                <option value="">Сезон</option>
-                                <option value="1">Перша ліга</option>
-                                <option value="2">Друга ліга</option>
-                                <option value="3">Чемпiонат мicта</option>
-                                <option value="4">Кубок Украини</option>
-                            </select>
-                        </div>
-                        <!-- End Select -->
-                    </div>
-                    <div class="year">
-                        <!-- Select -->
-                        <div class="relative inline-block">
-                            <select id="hs-pro-select-model" data-hs-select='{
-                                "placeholder": "Вибрати сезон",
-                                "toggleTag": "<button type=\"button\" aria-expanded=\"false\"><span class=\"me-2\" data-icon></span><span class=\"text-black\" data-title></span></button>",
-                                "toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 relative py-1.5 ps-3 pe-7 inline-flex justify-center items-center text-start bg-[var(--header-bg)] text-black text-sm align-middle focus:outline-hidden before:absolute before:inset-0 before:z-1",
-                                "dropdownClasses": "mt-2 z-50 w-50 end-0 p-1 space-y-0.5 bg-[var(--primary)] border border-black shadow-xl",
-                                "optionClasses": "hs-selected:opacity-75 py-2 px-4 w-full text-sm text-black cursor-pointer hover:opacity-75 focus:outline-hidden focus:opacity-75",
-                                "optionTemplate": "<div><div class=\"flex items-center\"><div class=\"me-2\" data-icon></div><div class=\"text-gray-800 dark:text-neutral-200\" data-title></div></div><div class=\"text-sm text-gray-500 dark:text-neutral-500\" data-description></div></div>",
-                                "extraMarkup": "<div class=\"absolute top-1/2 end-2 cursor-pointer -translate-y-1/2\"><svg class=\"shrink-0 size-4 text-black\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div>"
-                                }' class="hidden">
-                                <option value="">Сезон</option>
-                                <option value="1">2024/25</option>
-                                <option value="2">2023/24</option>
-                                <option value="3">2022/23</option>
-                                <option value="4">2021/22</option>
-                            </select>
-                        </div>
-                        <!-- End Select -->
+                    <!-- Season Toggle -->
+                    <TournamentToggle />
+                    <!-- End Season Toggle -->
 
-                    </div>
+                    <!-- Season Toggle -->
+                    <SeasonToggle />
+                    <!-- End Season Toggle -->
                 </div>
 
                 <!-- Content -->

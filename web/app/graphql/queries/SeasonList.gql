@@ -1,0 +1,20 @@
+import { gql } from 'graphql-tag'
+
+const SeasonList = gql`
+    query SeasonList
+    {
+        seasons(
+            where: {
+                order: DESC
+            }
+        ) {
+            nodes {
+                id
+                slug
+                name
+            }
+        }
+    }
+`
+
+export default SeasonList

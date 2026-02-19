@@ -1,0 +1,16 @@
+import { gql } from 'graphql-tag'
+
+const TournamentList = gql`
+    query TournamentList
+    {
+        tournaments {
+            nodes {
+                id
+                slug
+                name
+            }
+        }
+    }
+`
+
+export default TournamentList
