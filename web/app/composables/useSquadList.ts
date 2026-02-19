@@ -17,11 +17,11 @@ export type SquadCard = {
 }
 
 export function useSquadList() {
-    const result = useQuery<{ players: { nodes: SquadCard[] } }>({
+    const result = useQuery<{ squadsUnit: { nodes: SquadCard[] } }>({
         query: SquadList,
     });
 
-    const items = computed(() => result.data.value?.players?.nodes ?? [])
+    const items = computed(() => result.data.value?.squadsUnit?.nodes ?? [])
 
     return {
         items,

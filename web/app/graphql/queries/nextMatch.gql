@@ -1,0 +1,50 @@
+import { gql } from 'graphql-tag'
+
+const NextMatch = gql`
+    query NextMatch{
+        matchesUnit(
+            first: 1
+            where: {
+                metaQuery: {
+                    metaArray: {
+                        compare: EQUAL_TO, 
+                        key: "match_finished", 
+                        value: "0"
+                    }
+                }, 
+                orderby: {
+                    field: DATE, 
+                    order: ASC
+                }
+            }
+        ) {
+            nodes {
+                id
+                slug
+                title
+                match {
+                    matchFinished
+                    matchHomeAway
+                    matchOponent
+                    matchPlace
+                    matchScore
+                    matchDate
+                    matchTime
+                    matchOponentLogo {
+                        node {
+                            altText
+                            sourceUrl
+                        }
+                    }
+                }
+                tournaments {
+                    nodes {
+                        name
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default NextMatch

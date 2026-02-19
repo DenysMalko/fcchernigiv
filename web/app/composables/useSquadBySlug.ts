@@ -18,12 +18,12 @@ export type SquadUnit = {
 }
 
 export function useSquadBySlug(slug: Ref<string>) {
-    const result = useQuery<{ playerUnitBy: SquadUnit }>({
+    const result = useQuery<{ squadUnitBy: SquadUnit }>({
         query: SquadBySlug,
         variables: computed(() => ({ slug: slug.value }))
     });
 
-    const item = computed(() => result.data.value?.playerUnitBy)
+    const item = computed(() => result.data.value?.squadUnitBy)
 
     return {
         item,

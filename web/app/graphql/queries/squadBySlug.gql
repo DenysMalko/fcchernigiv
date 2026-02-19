@@ -2,7 +2,7 @@ import { gql } from 'graphql-tag'
 
 const SquadBySlug = gql`
     query SquadBySlug($slug: String!) {
-        playerUnitBy(
+        squadUnitBy(
             slug: $slug
         ) {
             id

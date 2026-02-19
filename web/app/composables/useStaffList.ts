@@ -13,11 +13,11 @@ export type StaffCard = {
 }
 
 export function useStaffList() {
-    const result = useQuery<{ staff: { nodes: StaffCard[] } }>({
+    const result = useQuery<{ staffsUnit: { nodes: StaffCard[] } }>({
         query: StaffList,
     });
 
-    const items = computed(() => result.data.value?.staff?.nodes ?? [])
+    const items = computed(() => result.data.value?.staffsUnit?.nodes ?? [])
 
     return {
         items,
