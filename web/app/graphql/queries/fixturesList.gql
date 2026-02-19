@@ -1,0 +1,50 @@
+import { gql } from 'graphql-tag'
+
+const FixturesList = gql`
+    query FixturesList{
+        matchesUnit(
+            first: 10
+            where: {
+                metaQuery: {
+                    metaArray: {
+                        compare: EQUAL_TO, 
+                        key: "match_finished", 
+                        value: "0"
+                    }
+                }, 
+                orderby: {
+                    field: DATE, 
+                    order: ASC
+                }
+            }
+        ) {
+            nodes {
+                id
+                slug
+                title
+                match {
+                    matchFinished
+                    matchHomeAway
+                    matchOponent
+                    matchPlace
+                    matchScore
+                    matchDate
+                    matchTime
+                    matchOponentLogo {
+                        node {
+                            altText
+                            sourceUrl
+                        }
+                    }
+                }
+                tournaments {
+                    nodes {
+                        name
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default FixturesList

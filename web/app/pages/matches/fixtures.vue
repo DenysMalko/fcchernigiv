@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import Tabs from '~/components/matches/Tabs.vue';
 import NextMatch from '~/components/matches/NextMatch.vue';
+import { useDateFormat } from '#imports';
+import { useFixturesList } from '~/composables/useFixturesList'
+
+const { items, fetching, error } = useFixturesList();
 
 useHead({
     title: 'Календар'
@@ -8,7 +12,15 @@ useHead({
 </script>
 
 <template>
-    <div
+    <!-- STATE: loading / error -->
+    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+        Завантаження…
+    </div>
+    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+        Помилка: {{ error.message }}
+    </div>
+
+    <div v-else
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
@@ -30,212 +42,53 @@ useHead({
                 <div class="text-lg md:text-xl font-semibold text-[var(--primary)] my-4">Жовтень</div>
 
                 <!-- Row -->
-                <a href="#"
+                <NuxtLink v-for="item in items" :to="`matches/${item?.slug}`"
                     class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
                     <div
                         class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
                         <div class="flex items-center">
-                            <span class="border-r pr-4">Д</span>
+                            <span class="border-r pr-4">
+                                <span v-if="item?.match?.matchHomeAway[0] == 'home'">Д</span>
+                                <span v-else>В</span>
+                            </span>
                         </div>
 
                         <div class="flex items-center gap-x-1 w-40">
                             <Icon name="material-symbols:location-on" size="24" class="w-10 h-10 text-black" />
                             <div>
-                                <h5 class="text-sm text-black">Чернiгiв Арена</h5>
+                                <h5 class="text-sm text-black">{{ item?.match?.matchPlace }}</h5>
                             </div>
                         </div>
 
                         <div class="flex items-start justify-center flex-col">
-                            <span class="text-xl">19:30</span>
-                            <span class="text-xs">ЧТ - 12.12.2025</span>
+                            <span class="text-xl">{{ item?.match?.matchTime?.slice(0, 5) }}</span>
+                            <span class="text-xs uppercase">{{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY',
+                                { locales: 'uk' }) }}</span>
                         </div>
 
                         <div class="flex gap-4">
                             <div class="flex w-[48px] md:w-[96px]">
-                                <img src="assets/images/vor.png" alt="FC Chernigiv"
-                                    class="mx-auto w-auto h-[48px] md:h-[96px]" />
+                                <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
+                                    class="mx-auto w-auto h-[48px] md:h-[96px]"
+                                    :src="item?.match?.matchOponentLogo?.node?.sourceUrl"
+                                    :alt="item?.match?.matchOponentLogo?.node?.altText" />
+                                <Icon v-else name="simple-icons:bitwarden" size="100"
+                                    class="mx-auto w-auto h-[48px] md:h-[96px] text-black mr-1" />
                             </div>
                             <div class="flex flex-col justify-center">
-                                <span class="text-xs md:text-2xl">Ворскла</span>
+                                <span class="text-xs md:text-2xl">{{ item?.match?.matchOponent }}</span>
                             </div>
                         </div>
 
                         <div class="flex lg:ml-auto lg:justify-center items-center gap-x-1">
                             <Icon name="solar:cup-bold" size="24" class="w-10 h-10 text-black" />
                             <div>
-                                <h5 class="text-sm text-black">Vbet Перша ліга</h5>
+                                <h5 class="text-sm text-black">{{ item?.tournaments?.nodes?.[0]?.name }}</h5>
                             </div>
                         </div>
                     </div>
-                </a>
+                </NuxtLink>
                 <!-- End Row -->
-
-                <!-- Row -->
-                <a href="#"
-                    class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
-                    <div
-                        class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
-                        <div class="flex items-center">
-                            <span class="border-r pr-4">В</span>
-                        </div>
-
-                        <div class="flex items-center gap-x-1 w-40">
-                            <Icon name="material-symbols:location-on" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Славутич Арена</h5>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start justify-center flex-col">
-                            <span class="text-xl">16:30</span>
-                            <span class="text-xs">ПТ - 12.12.2025</span>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex w-[48px] md:w-[96px]">
-                                <img src="assets/images/Logo_Mariupol.svg" alt="FC Chernigiv"
-                                    class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <span class="text-xs md:text-2xl">Фенікс-Маріуполь</span>
-                            </div>
-                        </div>
-
-                        <div class="flex lg:ml-auto lg:justify-center items-center gap-x-1">
-                            <Icon name="solar:cup-bold" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Vbet Перша ліга</h5>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <!-- End Row -->
-
-                <!-- Row -->
-                <a href="#"
-                    class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
-                    <div
-                        class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
-                        <div class="flex items-center">
-                            <span class="border-r pr-4">Д</span>
-                        </div>
-
-                        <div class="flex items-center gap-x-1 w-40">
-                            <Icon name="material-symbols:location-on" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Чернiгiв Арена</h5>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start justify-center flex-col">
-                            <span class="text-xl">19:30</span>
-                            <span class="text-xs">ЧТ - 12.12.2025</span>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex w-[48px] md:w-[96px]">
-                                <img src="assets/images/vor.png" alt="FC Chernigiv"
-                                    class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <span class="text-xs md:text-2xl">Ворскла</span>
-                            </div>
-                        </div>
-
-                        <div class="flex lg:ml-auto lg:justify-center items-center gap-x-1">
-                            <Icon name="solar:cup-bold" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Vbet Перша ліга</h5>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <!-- End Row -->
-
-                <div class="text-lg md:text-xl font-semibold text-[var(--primary)] mb-4">Листопад</div>
-
-                <!-- Row -->
-                <a href="#"
-                    class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
-                    <div
-                        class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
-                        <div class="flex items-center">
-                            <span class="border-r pr-4">В</span>
-                        </div>
-
-                        <div class="flex items-center gap-x-1 w-40">
-                            <Icon name="material-symbols:location-on" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Славутич Арена</h5>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start justify-center flex-col">
-                            <span class="text-xl">16:30</span>
-                            <span class="text-xs">ПТ - 12.12.2025</span>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex w-[48px] md:w-[96px]">
-                                <img src="assets/images/Logo_Mariupol.svg" alt="FC Chernigiv"
-                                    class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <span class="text-xs md:text-2xl">Фенікс-Маріуполь</span>
-                            </div>
-                        </div>
-
-                        <div class="flex lg:ml-auto lg:justify-center items-center gap-x-1">
-                            <Icon name="solar:cup-bold" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Vbet Перша ліга</h5>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <!-- End Row -->
-
-                <!-- Row -->
-                <a href="#"
-                    class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
-                    <div
-                        class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
-                        <div class="flex items-center">
-                            <span class="border-r pr-4">Д</span>
-                        </div>
-
-                        <div class="flex items-center gap-x-1 w-40">
-                            <Icon name="material-symbols:location-on" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Чернiгiв Арена</h5>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start justify-center flex-col">
-                            <span class="text-xl">19:30</span>
-                            <span class="text-xs">ЧТ - 12.12.2025</span>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex w-[48px] md:w-[96px]">
-                                <img src="assets/images/vor.png" alt="FC Chernigiv"
-                                    class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <span class="text-xs md:text-2xl">Ворскла</span>
-                            </div>
-                        </div>
-
-                        <div class="flex lg:ml-auto lg:justify-center items-center gap-x-1">
-                            <Icon name="solar:cup-bold" size="24" class="w-10 h-10 text-black" />
-                            <div>
-                                <h5 class="text-sm text-black">Vbet Перша ліга</h5>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <!-- End Row -->
-
 
                 <!-- End calendar -->
             </div>
