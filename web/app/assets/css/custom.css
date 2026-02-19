@@ -124,3 +124,34 @@
     display: block;
     background-color: red;
 }
+
+/* Matches */
+.match-box--away .op,
+.match-box--home .fc {
+    order: -2;
+}
+
+.match-box--away .fc,
+.match-box--home .op {
+    order: 2;
+}
+
+.match-box--results.match-box--away .fc {
+    text-align: left;
+}
+
+.match-box--results.match-box--away .op {
+    text-align: right;
+}
+
+.match-box--results.match-box--home .fc {
+    text-align: right;
+}
+
+.match-box--results.match-box--home .op {
+    text-align: left;
+}
+
+.match-center .match-box__read-more {
+    display: none;
+}
