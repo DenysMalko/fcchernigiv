@@ -4,31 +4,6 @@ import { useNextMatch } from '~/composables/useNextMatch'
 
 const { item, fetching, error } = useNextMatch()
 
-const formattedMatchDateTime = computed(() => {
-    const dateStr = item.value?.match?.matchDate
-    if (!dateStr) return ''
-
-    const timeStr = item.value?.match?.matchTime ?? '00:00'
-    const [h = '00', m = '00'] = String(timeStr).split(':')
-
-    const dt = new Date(dateStr)
-    if (Number.isNaN(dt.getTime())) return ''
-
-    dt.setHours(Number(h), Number(m), 0, 0)
-
-    const days = ['НД', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ']
-    const dow = days[dt.getDay()]
-
-    const dd = String(dt.getDate()).padStart(2, '0')
-    const MM = String(dt.getMonth() + 1).padStart(2, '0')
-    const yyyy = dt.getFullYear()
-
-    const HH = String(dt.getHours()).padStart(2, '0')
-    const mm = String(dt.getMinutes()).padStart(2, '0')
-
-    return `${dow} ${dd}.${MM}.${yyyy} - ${HH}:${mm}`
-})
-
 </script>
 <template>
     <!-- Last match -->
@@ -50,7 +25,10 @@ const formattedMatchDateTime = computed(() => {
                 <span class="flex items-center">
                     <Icon name="material-symbols:calendar-month-sharp" size="24" class="w-10 h-10 text-black mr-1" />
                     <div>
-                        <h5 class="text-xs text-black">{{ formattedMatchDateTime }}</h5>
+                        <h5 class="text-xs text-black uppercase">
+                            {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' }) }} - {{
+                                item?.match?.matchTime?.slice(0, 5) }}
+                        </h5>
                     </div>
                 </span>
             </h3>

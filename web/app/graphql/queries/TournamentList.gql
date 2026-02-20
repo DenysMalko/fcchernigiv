@@ -3,7 +3,12 @@ import { gql } from 'graphql-tag'
 const TournamentList = gql`
     query TournamentList
     {
-        tournaments {
+        tournaments(
+            where: {
+                orderby: DESCRIPTION, 
+                order: ASC
+            }
+        ) {
             nodes {
                 id
                 slug

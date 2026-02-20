@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import TournamentToggle from '~/components/common/TournamentToggle.vue';
-import SeasonToggle from '~/components/common/SeasonToggle.vue';
-import Tabs from '~/components/matches/Tabs.vue';
+import TournamentToggle from '~/components/common/TournamentToggle.vue'
+import SeasonToggle from '~/components/common/SeasonToggle.vue'
+import Tabs from '~/components/matches/Tabs.vue'
+import { useTableView } from '~/composables/useTableView'
+
+const tournament = computed(() => String('league-1'))
+const season = computed(() => String('season-2025-2026'))
+
+const { item, fetching, error } = useTableView(tournament, season)
 
 useHead({
     title: 'Таблиця'
@@ -32,6 +38,27 @@ useHead({
                     <SeasonToggle />
                     <!-- End Season Toggle -->
                 </div>
+
+                <!-- STATE: loading / error -->
+                <div v-if="fetching"
+                    class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+                    Завантаження…
+                </div>
+                <div v-else-if="error"
+                    class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+                    Помилка: {{ error.message }}
+                </div>
+
+                <div v-else>
+                    <!-- content из WP приходит HTML → показываем как HTML -->
+                    <div v-if="item" class="prose max-w-none" v-html="item?.content"></div>
+
+                    <div v-else class="text-[var(--primary)]">
+                        Контент відсутній.
+                    </div>
+                </div>
+
+
 
                 <!-- Table -->
                 <table class="min-w-full divide-y divide-[var(--primary)]">
