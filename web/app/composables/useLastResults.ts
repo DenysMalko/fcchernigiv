@@ -30,6 +30,5 @@ export function useLastResults() {
         items,
         fetching: result.fetching,
         error: result.error
-
     }
 }
