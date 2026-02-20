@@ -10,7 +10,7 @@ const { items, fetching, error } = useFixturesList();
 const monthFormatter = new Intl.DateTimeFormat('uk-UA', { month: 'long' })
 
 const groupedItems = computed(() => {
-    const source = items.value ?? []
+    const source = (items.value ?? []).slice(1)
     const groups: Array<{ key: string; monthLabel: string; items: typeof source }> = []
     const groupsMap = new Map<string, number>()
 
@@ -25,7 +25,7 @@ const groupedItems = computed(() => {
         const month = date.getMonth()
         const key = `${year}-${String(month + 1).padStart(2, '0')}`
         const monthLabelRaw = monthFormatter.format(date)
-        const monthLabel = monthLabelRaw.charAt(0).toUpperCase() + monthLabelRaw.slice(1)
+        const monthLabel = `${monthLabelRaw.charAt(0).toUpperCase() + monthLabelRaw.slice(1)} ${year}`
 
         const existingIndex = groupsMap.get(key)
         if (existingIndex === undefined) {
@@ -37,7 +37,7 @@ const groupedItems = computed(() => {
         groups[existingIndex]?.items.push(item)
     })
 
-    return groups
+    return groups.sort((a, b) => a.key.localeCompare(b.key))
 })
 
 useHead({
@@ -62,7 +62,7 @@ useHead({
                 <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">Календар матчів</h2>
             </div>
             <!-- End Title -->
-            <div class="max-w-5xl px-4 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
+            <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
 
                 <!-- Tabs -->
                 <Tabs />

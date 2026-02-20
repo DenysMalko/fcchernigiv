@@ -24,7 +24,7 @@ useHead({
                 <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">Турнірна таблиця</h2>
             </div>
             <!-- End Title -->
-            <div class="max-w-5xl px-4 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
+            <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
 
                 <!-- Tabs -->
                 <Tabs />
