@@ -1,10 +1,26 @@
 <script setup lang="ts">
-import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
+import { ref, watch, nextTick, onBeforeUnmount, computed } from 'vue'
 import { useTournamentList } from '~/composables/useTournamentList'
+
+const props = defineProps<{
+    modelValue?: string | null
+}>()
+
+const emit = defineEmits<{
+    (e: 'update:modelValue', value: string): void
+}>()
 
 const { items, fetching, error } = useTournamentList()
 
 const selectEl = ref<HTMLSelectElement | null>(null)
+const selectedValue = computed(() => props.modelValue ?? '')
+
+function ensureSelectedValue() {
+    const firstItem = items.value[0]
+    if (!firstItem) return
+    if (selectedValue.value && items.value.some((item) => item.slug === selectedValue.value)) return
+    emit('update:modelValue', firstItem.slug)
+}
 
 function reinitPrelineSelect() {
     if (!selectEl.value) return
@@ -17,11 +33,26 @@ function reinitPrelineSelect() {
 watch(
     () => items.value.length,
     async () => {
+        ensureSelectedValue()
         await nextTick()
+        if (selectEl.value && selectedValue.value) {
+            selectEl.value.value = selectedValue.value
+        }
         reinitPrelineSelect()
     },
     {
         immediate: true
+    }
+)
+
+watch(
+    selectedValue,
+    async () => {
+        await nextTick()
+        if (selectEl.value && selectedValue.value) {
+            selectEl.value.value = selectedValue.value
+        }
+        reinitPrelineSelect()
     }
 )
 
@@ -42,7 +73,8 @@ onBeforeUnmount(() => {
         </div>
         <!-- Select -->
         <div v-else class="relative inline-block">
-            <select ref="selectEl" id="hs-pro-select-model" data-hs-select='{
+            <select ref="selectEl" id="hs-pro-select-tournament" :value="selectedValue"
+                @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value)" data-hs-select='{
                                 "placeholder": "Вибрати турнiр",
                                 "toggleTag": "<button type=\"button\" aria-expanded=\"false\"><span class=\"me-2\" data-icon></span><span class=\"text-black\" data-title></span></button>",
                                 "toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 relative py-1.5 ps-3 pe-7 inline-flex justify-center items-center text-start bg-[var(--header-bg)] text-black text-sm align-middle focus:outline-hidden before:absolute before:inset-0 before:z-1",

@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import TournamentToggle from '~/components/common/TournamentToggle.vue'
 import SeasonToggle from '~/components/common/SeasonToggle.vue'
 import Tabs from '~/components/matches/Tabs.vue'
 import { useTableView } from '~/composables/useTableView'
 
-const tournament = computed(() => String('league-1'))
-const season = computed(() => String('season-2025-2026'))
+const tournament = ref('')
+const season = ref('')
 
 const { item, fetching, error } = useTableView(tournament, season)
 
@@ -31,11 +32,11 @@ useHead({
 
                 <div class="flex justify-between mb-4">
                     <!-- Season Toggle -->
-                    <TournamentToggle />
+                    <TournamentToggle v-model="tournament" />
                     <!-- End Season Toggle -->
 
                     <!-- Season Toggle -->
-                    <SeasonToggle />
+                    <SeasonToggle v-model="season" />
                     <!-- End Season Toggle -->
                 </div>
 
