@@ -95,7 +95,7 @@ useHead({
                         <div class="text-lg md:text-xl font-semibold text-[var(--primary)] my-4">{{ group.monthLabel }}
                         </div>
 
-                        <NuxtLink v-for="item in group.items" :key="item.id" :to="`matches/${item?.slug}`"
+                        <NuxtLink v-for="item in group.items" :key="item.id" :to="`/matches/${item?.slug}`"
                             class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
                             <div
                                 class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
@@ -144,7 +144,7 @@ useHead({
                                             <Icon v-else name="simple-icons:bitwarden" size="48"
                                                 class="mx-auto w-auto h-[24px] md:h-[48px] text-black mr-1" />
                                             <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                                }}</span>
+                                            }}</span>
                                         </div>
                                     </div>
                                 </div>

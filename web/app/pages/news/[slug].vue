@@ -16,20 +16,16 @@ const isNews = computed(() => {
     return nodes.some((cat) => cat.categoryId === newsId);
 })
 
-const formattedDate = computed(() => {
-    const d = item.value?.date
-    if (!d) return ''
-    const dt = new Date(d)
-    const dd = String(dt.getDate()).padStart(2, '0')
-    const mm = String(dt.getMonth() + 1).padStart(2, '0')
-    const yyyy = dt.getFullYear()
-    return `${dd}.${mm}.${yyyy}`
-})
-
 const heroBg = computed(() => {
     const url = item.value?.featuredImage?.node?.sourceUrl
     return url ? `url(${url})` : `url(/assets/images/title.jpg)`
 })
+
+const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
+
+useHead({
+    title: pageTitle
+});
 </script>
 
 <template>
@@ -77,7 +73,7 @@ const heroBg = computed(() => {
                 <div class="max-w-5xl pt-6 lg:pt-10 pb-12 mx-auto">
                     <div class="max-w-4xl">
                         <!-- Avatar Media -->
-                        <div v-if="formattedDate && isNews" class="flex justify-between items-center mb-6">
+                        <div v-if="isNews" class="flex justify-between items-center mb-6">
                             <div class="flex w-full sm:items-center gap-x-5 sm:gap-x-3">
                                 <div class="grow">
                                     <div class="flex justify-between items-center gap-x-2">
@@ -86,7 +82,8 @@ const heroBg = computed(() => {
                                                 <li
                                                     class="flex gap-2 items-center relative pe-6 last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:end-2 before:-translate-y-1/2 before:size-1 before:bg-gray-300 before:rounded-full dark:text-[var(--primary)]">
                                                     <Icon name="material-symbols:calendar-clock-outline-sharp" size="24"
-                                                        class="w-10 h-10 text-[var(--primary)]" />{{ formattedDate }}
+                                                        class="w-10 h-10 text-[var(--primary)]" />
+                                                    {{ useDateFormat(item?.date, 'DD.MM.YYYY', { locales: 'uk' }) }}
                                                 </li>
                                             </ul>
                                         </div>

@@ -1,0 +1,113 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useMatchBySlug } from '~/composables/useMatchBySlug'
+
+const route = useRoute()
+const appConfig = useAppConfig()
+
+const slug = computed(() => String(route.params.slug || ''))
+
+const { item, fetching, error } = useMatchBySlug(slug);
+
+const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
+
+useHead({
+    title: pageTitle
+});
+</script>
+<template>
+    <!-- STATE: loading / error -->
+    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+        Завантаження…
+    </div>
+    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+        Помилка: {{ error.message }}
+    </div>
+    <div v-else
+        class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
+        <div class="w-full text-left">
+            <!-- Title -->
+            <div class="mx-auto text-left mb-0">
+                <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }}</h2>
+            </div>
+            <!-- End Title -->
+            <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
+                <!-- Match Box -->
+                <div
+                    class="group mb-4 md:mb-6 lg:mb-8 flex flex-col h-full bg-[var(--header-bg)] border border-[var(--border)] hover:border-transparent focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-4 md:p-6 lg:p-8 dark:hover:border-transparent">
+                    <div class="mb-4 w-full">
+                        <h3 class="flex justify-between font-semibold text-black">
+                            <span class="flex items-center text-sm sm:text-sm md:text-xl">Деталі матчу</span>
+                            <span class="flex items-center">
+                                <Icon name="material-symbols:calendar-month-sharp" size="24"
+                                    class="w-10 h-10 text-black mr-1" />
+                                <div>
+                                    <h5 class="text-xs text-black uppercase">
+                                        {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' })
+                                        }} - {{
+                                            item?.match?.matchTime?.slice(0, 5) }}
+                                    </h5>
+                                </div>
+                            </span>
+                        </h3>
+                    </div>
+
+                    <div class="aspect-w-16 aspect-h-11 my-4 w-full lg:max-w-md mx-auto">
+                        <div :class="[
+                            'flex justify-between text-black',
+                            `match-box--${item?.match?.matchHomeAway?.[0] ?? 'home'}`
+                        ]">
+                            <!-- FC Chernigiv -->
+                            <div class="w-1/3 text-center fc">
+                                <img src="assets/images/logo_black.svg" alt="FC Chernigiv"
+                                    class="mx-auto w-auto h-[48px] md:h-[96px]" />
+                                <span class="text-xs md:text-base">ФК Чернiгiв</span>
+                            </div>
+                            <!-- Score -->
+                            <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{
+                                item?.match?.matchScore
+                                }}</div>
+                            <!-- Oponent -->
+                            <div class="w-1/3 text-center op">
+                                <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
+                                    class="mx-auto w-auto h-[48px] md:h-[96px]"
+                                    :src="item?.match?.matchOponentLogo?.node?.sourceUrl"
+                                    :alt="item?.match?.matchOponentLogo?.node?.altText" />
+                                <Icon v-else name="simple-icons:bitwarden" size="96"
+                                    class="mx-auto w-auto h-[48px] md:h-[96px] text-black mr-1" />
+                                <span class="text-xs md:text-base block">{{ item?.match?.matchOponent }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="block md:flex justify-between mt-2 w-full">
+                        <div class="mt-auto mb-2 flex items-center gap-x-1">
+                            <Icon name="material-symbols:location-on" size="24" class="w-10 h-10 text-black" />
+                            <div>
+                                <h5 class="text-sm text-black">{{ item?.match?.matchPlace }}</h5>
+                            </div>
+                        </div>
+                        <div class="mt-auto mb-2 flex items-center gap-x-1">
+                            <Icon name="solar:cup-bold" size="24" class="w-10 h-10 text-black" />
+                            <div class="text-black">
+                                <h5 class="text-sm text-black">{{ item?.tournaments?.nodes?.[0]?.name }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END Match box -->
+                <!-- Content -->
+                <div class="space-y-5 md:space-y-8 text-[var(--primary)] article">
+                    <!-- content из WP приходит HTML → показываем как HTML -->
+                    <div v-if="item?.content" class="prose max-w-none" v-html="item.content"></div>
+
+                    <div v-else class="text-[var(--primary)]">
+                        Контент відсутній.
+                    </div>
+                </div>
+                <!-- End Content -->
+            </div>
+        </div>
+    </div>
+</template>

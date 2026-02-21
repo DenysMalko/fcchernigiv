@@ -1,0 +1,43 @@
+import { gql } from 'graphql-tag'
+
+const MatchBySlug = gql`
+    query MatchBySlug($slug: String!) {
+        matchUnitBy(
+            slug: $slug
+        ) {
+            id
+            slug
+            title
+            content
+            featuredImage {
+                node {
+                    sourceUrl
+                    altText
+                }
+            }
+            
+            match {
+                matchFinished
+                matchHomeAway
+                matchOponent
+                matchPlace
+                matchScore
+                matchDate
+                matchTime
+                matchOponentLogo {
+                    node {
+                    altText
+                    sourceUrl
+                    }
+                }
+            }
+            tournaments {
+                nodes {
+                    name
+                }
+            }
+        }
+    }
+`
+
+export default MatchBySlug
