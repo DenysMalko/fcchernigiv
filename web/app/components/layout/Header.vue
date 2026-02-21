@@ -11,9 +11,9 @@ import ThemeToggle from '~/components/common/ThemeToggle.vue';
         <nav
             class="max-w-[96rem] w-full mx-auto px-4 md:px-6 lg:px-8 [.is-sticky_&]:sm:py-0 transition-[padding] duration-300 ease-out">
             <div class="relative sm:flex sm:items-center sm:[&:has(.hs-dropdown:hover)]:shadow-xl transition-[box-shadow] duration-300 ease-out
-         sm:[&:has(.hs-dropdown:hover)]:shadow-xl
-         sm:[&:has(.hs-dropdown:hover)]:shadow-yellow-800/50
-         sm:dark:[&:has(.hs-dropdown:hover)]:shadow-zinc-800/50">
+                    sm:[&:has(.hs-dropdown:hover)]:shadow-xl
+                    sm:[&:has(.hs-dropdown:hover)]:shadow-yellow-800/50
+                    sm:dark:[&:has(.hs-dropdown:hover)]:shadow-zinc-800/50">
 
                 <!-- LEFT cluster -->
                 <div class="flex items-center gap-2 flex-none">
@@ -65,7 +65,7 @@ import ThemeToggle from '~/components/common/ThemeToggle.vue';
                             class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0" />
                     </div>
                     <!-- Theme Switcher -->
-                    <div class="hidden sm:block">
+                    <div class="color-switcher hidden sm:block">
                         <ThemeToggle />
                     </div>
                 </div>

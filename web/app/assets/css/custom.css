@@ -155,3 +155,13 @@
 .match-center .match-box__read-more {
     display: none;
 }
+
+/* News page */
+.news-page {
+    overflow-anchor: none;
+}
+
+/* Color Switcher */
+.color-switcher {
+    min-width: 48px;
+}

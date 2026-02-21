@@ -5,9 +5,9 @@ import { usePostBySlug } from '~/composables/usePostBySlug'
 
 const route = useRoute()
 const appConfig = useAppConfig()
-
 const slug = computed(() => String(route.params.slug || ''))
 
+// Main Data
 const { item, fetching, error } = usePostBySlug(slug)
 
 const newsId = appConfig.wp.categories.news
@@ -16,26 +16,31 @@ const isNews = computed(() => {
     return nodes.some((cat) => cat.categoryId === newsId);
 })
 
+// Page featured image
 const heroBg = computed(() => {
     const url = item.value?.featuredImage?.node?.sourceUrl
     return url ? `url(${url})` : `url(/assets/images/title.jpg)`
 })
 
+// Page title
 const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
-
 useHead({
     title: pageTitle
 });
 </script>
 
 <template>
-    <!-- STATE: loading / error -->
+    <!-- STATE: loading -->
     <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
         Завантаження…
     </div>
+
+    <!-- STATE: error -->
     <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
         Помилка: {{ error.message }}
     </div>
+
+    <!-- STATE: success -->
     <div v-else>
         <!-- Hero -->
         <div class="relative">
@@ -57,7 +62,7 @@ useHead({
                 before:pointer-events-none
                 " :style="{ backgroundImage: heroBg }">
                 <div class="z-1 mt-auto mx-auto max-w-[96rem] w-full p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
-                    <h1 class="bg-[var(--header-bg)] p-4 text-2xl font-bold md:text-4xl md:leading-tight text-black">
+                    <h1 class="bg-[var(--header-bg)] p-4 text-2xl md:text-3xl md:leading-tight text-black">
                         {{ item?.title || 'Пост не знайдено' }}
                     </h1>
                 </div>
@@ -91,23 +96,21 @@ useHead({
                                 </div>
                             </div>
                         </div>
-                        <!-- END Avatar Media -->
+                        <!-- End Avatar Media -->
 
                         <!-- Article Content -->
                         <div class="space-y-5 md:space-y-8 text-[var(--primary)]">
-                            <!-- content из WP приходит HTML → показываем как HTML -->
                             <div v-if="item?.content" class="prose max-w-none" v-html="item.content"></div>
-
                             <div v-else class="text-[var(--primary)]">
                                 Контент відсутній.
                             </div>
                         </div>
-                        <!-- END Article Content -->
+                        <!-- End Article Content -->
                     </div>
                 </div>
-                <!-- END Blog Article -->
+                <!-- End Blog Article -->
             </div>
         </div>
-        <!-- END Content -->
+        <!-- End Content -->
     </div>
 </template>

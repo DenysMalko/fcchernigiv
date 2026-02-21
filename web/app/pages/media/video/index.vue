@@ -97,7 +97,7 @@ useHead({
         <div class="w-full text-left">
             <!-- Title -->
             <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">Вiдео</h2>
+                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Вiдео</h2>
             </div>
             <!-- End Title -->
 

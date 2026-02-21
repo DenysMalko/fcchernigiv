@@ -25,14 +25,16 @@ useHead({
     </div>
 
     <div class="text-[var(--primary)]" v-else>
-        <div class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
+        <div
+            class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
             <div class="w-full text-left">
                 <!-- Title -->
                 <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }} - {{ item?.player.playerNumber }}</h2>
+                    <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }} - {{
+                        item?.player.playerNumber }}</h2>
                 </div>
                 <!-- End Title -->
-                
+
                 <!-- Blog Article -->
                 <div class="max-w-5xl pt-6 lg:pt-10 pb-12 mx-auto">
                     <div class="max-w-4xl">
@@ -40,18 +42,16 @@ useHead({
                         <div class="grid md:grid-cols-2 gap-4 md:gap-8 xl:gap-20 md:items-top mb-4 md:mb-6 lg:mb-8">
                             <!-- Foto -->
                             <div>
-                                <img 
-                                class="w-full" 
-                                :src="item?.featuredImage?.node?.sourceUrl"
-                                :alt="item?.featuredImage?.node?.altText" 
-                            />
+                                <img class="w-full" :src="item?.featuredImage?.node?.sourceUrl"
+                                    :alt="item?.featuredImage?.node?.altText" />
                             </div>
                             <!-- Stat -->
                             <div class="relative ms-4">
                                 <div class="flex flex-col gap-y-1 mb-6">
                                     <span class="text-[13px] text-[var(--primary)]">Дата народження:</span>
                                     <div class="flex items-end gap-x-1.5">
-                                        <Icon name="mingcute:birthday-2-fill" size="24" class="w-10 h-10 text-[var(--primary)]" />
+                                        <Icon name="mingcute:birthday-2-fill" size="24"
+                                            class="w-10 h-10 text-[var(--primary)]" />
                                         <span class="font-medium text-sm text-[var(--primary)]">
                                             {{ useDateFormat(item?.player.playerBirthday, 'DD.MM.YYYY') }}
                                         </span>
@@ -62,7 +62,8 @@ useHead({
                                 <div class="flex flex-col gap-y-1 mb-6">
                                     <span class="text-[13px] text-[var(--primary)]">Місто народження:</span>
                                     <div class="flex items-end gap-x-1.5">
-                                        <Icon name="material-symbols:location-on" size="24" class="w-10 h-10 text-[var(--primary)]" />
+                                        <Icon name="material-symbols:location-on" size="24"
+                                            class="w-10 h-10 text-[var(--primary)]" />
                                         <span class="font-medium text-sm text-[var(--primary)]">
                                             {{ item?.player.playerPlace }}
                                         </span>
@@ -73,7 +74,8 @@ useHead({
                                 <div class="flex flex-col gap-y-1 mb-6">
                                     <span class="text-[13px] text-[var(--primary)]">Позиція:</span>
                                     <div class="flex items-end gap-x-1.5">
-                                        <Icon name="icon-park-outline:user-positioning" size="24" class="w-10 h-10 text-[var(--primary)]" />
+                                        <Icon name="icon-park-outline:user-positioning" size="24"
+                                            class="w-10 h-10 text-[var(--primary)]" />
                                         <span class="font-medium text-sm text-[var(--primary)]">
                                             {{ item?.player.playerPosition[0] }}
                                         </span>
@@ -84,7 +86,8 @@ useHead({
                                 <div class="flex flex-col gap-y-1 mb-6">
                                     <span class="text-[13px] text-[var(--primary)]">В клубі:</span>
                                     <div class="flex items-end gap-x-1.5">
-                                        <Icon name="material-symbols:calendar-month-sharp" size="24" class="w-10 h-10 text-[var(--primary)]" />
+                                        <Icon name="material-symbols:calendar-month-sharp" size="24"
+                                            class="w-10 h-10 text-[var(--primary)]" />
                                         <span class="font-medium text-sm text-[var(--primary)]">
                                             {{ item?.player.playerInClub }}
                                         </span>
@@ -93,7 +96,7 @@ useHead({
                                 <!-- End Item -->
                             </div>
                         </div>
-                        
+
                         <!-- Content -->
                         <div class="space-y-5 md:space-y-8 text-[var(--primary)] article">
                             <!-- content из WP приходит HTML → показываем как HTML -->
@@ -108,9 +111,9 @@ useHead({
                 </div>
                 <!-- End Blog Article -->
 
-            <!-- Grid -->            
+                <!-- Grid -->
             </div>
         </div>
     </div>
-    
+
 </template>

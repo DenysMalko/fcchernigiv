@@ -3,7 +3,6 @@ import { useRoute } from 'vue-router';
 
 const route = useRoute()
 const slug = computed(() => String(route.path ?? ''))
-
 </script>
 
 <template>

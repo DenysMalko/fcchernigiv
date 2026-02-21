@@ -29,7 +29,7 @@ useHead({
         <div class="w-full text-left">
             <!-- Title -->
             <div class="mx-auto text-left mb-0">
-                <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }}</h2>
+                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }}</h2>
             </div>
             <!-- End Title -->
             <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
@@ -67,7 +67,7 @@ useHead({
                             <!-- Score -->
                             <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{
                                 item?.match?.matchScore
-                                }}</div>
+                            }}</div>
                             <!-- Oponent -->
                             <div class="w-1/3 text-center op">
                                 <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"

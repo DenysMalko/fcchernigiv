@@ -2,19 +2,28 @@
 import { computed } from 'vue'
 import { useNextMatch } from '~/composables/useNextMatch'
 
+// Main Data
 const { item, fetching, error } = useNextMatch()
-
 </script>
+
 <template>
-    <!-- Last match -->
-    <!-- STATE: loading / error -->
-    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Завантаження…
-    </div>
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Помилка: {{ error.message }}
+    <!-- STATE: loading -->
+    <div v-if="fetching" class="w-full ьі-4">
+        <div role="status" class="group flex flex-col shadow-xs animate-pulse">
+            <div role="status"
+                class="flex items-center justify-center h-82 bg-[var(--skeleton)] rounded-base animate-pulse">
+                <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
+            </div>
+        </div>
+        <span class="sr-only">завантаження...</span>
     </div>
 
+    <!-- STATE: error -->
+    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+        помилка: {{ error.message }}
+    </div>
+
+    <!-- STATE: success -->
     <!-- Card -->
     <NuxtLink v-else
         class="group flex flex-col h-full bg-[var(--header-bg)] border border-[var(--border)] hover:border-transparent hover:shadow-lg hover:shadow-yellow-500/30 focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-4 md:p-6 lg:p-8 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40"

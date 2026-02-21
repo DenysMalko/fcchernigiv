@@ -5,6 +5,7 @@ import { useDateFormat } from '#imports';
 const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
 const heroId = appConfig.wp.categories.hero;
+// Main data
 const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
 </script>
 
@@ -16,7 +17,7 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
             <div class="w-full text-left">
                 <!-- Title -->
                 <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">Останнi новини
+                    <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Останнi новини
                     </h2>
                 </div>
                 <!-- End Title -->
@@ -27,8 +28,8 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                         <div v-for="value in 3" role="status" class="group flex flex-col shadow-xs animate-pulse">
                             <div role="status"
                                 class="flex items-center justify-center h-82 bg-[var(--skeleton)] rounded-base animate-pulse">
-                                <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="loading">
-                                <span class="sr-only">загрузка...</span>
+                                <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
+                                <span class="sr-only">завантаження...</span>
                             </div>
                             <div class="h-6 bg-[var(--skeleton)] w-full mt-4 md:mt-6 lg:mt-8 mb-2"></div>
                             <div class="h-6 bg-[var(--skeleton)] w-48"></div>
@@ -36,13 +37,13 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                                 <div class="h-3 w-24 bg-[var(--skeleton)] mb-2.5"></div>
                                 <div class="h-3 w-24 bg-[var(--skeleton)] mb-2.5"></div>
                             </div>
-                            <span class="sr-only">загрузка...</span>
+                            <span class="sr-only">завантаження...</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- STATE: error -->
-                <div v-else-if="error">Ошибка: {{ error.message }}</div>
+                <div v-else-if="error">помилка: {{ error.message }}</div>
 
                 <!-- STATE: success -->
                 <!-- Grid -->

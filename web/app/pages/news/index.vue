@@ -5,8 +5,11 @@ import { useDateFormat } from '#imports';
 
 const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
+
+// Main Data
 const { items, fetching, error, hasNextPage, loadMore } = useNewsList([newsId])
 
+// Load more news
 const savedY = ref<number | null>(null)
 
 function onLoadMore() {
@@ -22,6 +25,7 @@ watch(fetching, async (isFetching) => {
     }
 })
 
+// Page title
 useHead({
     title: 'Новини'
 });
@@ -33,7 +37,7 @@ useHead({
         <div class="w-full text-left">
             <!-- Title -->
             <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">Новини</h2>
+                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Новини</h2>
             </div>
             <!-- End Title -->
 
@@ -51,7 +55,7 @@ useHead({
             </div>
 
             <!-- STATE: error -->
-            <div v-else-if="error">Ошибка: {{ error.message }}</div>
+            <div v-else-if="error">помилка: {{ error.message }}</div>
 
             <!-- STATE: success -->
             <!-- Grid -->
@@ -109,9 +113,3 @@ useHead({
         </div>
     </div>
 </template>
-
-<style scoped>
-.news-page {
-    overflow-anchor: none;
-}
-</style>

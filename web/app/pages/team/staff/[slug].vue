@@ -29,7 +29,7 @@ useHead({
             <div class="w-full text-left">
                 <!-- Title -->
                 <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }}</h2>
+                    <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }}</h2>
                 </div>
                 <!-- End Title -->
 
@@ -40,11 +40,8 @@ useHead({
                     <div class="grid md:grid-cols-2 gap-4 md:gap-8 xl:gap-20 md:items-top mb-4 md:mb-6 lg:mb-8">
                         <!-- Foto -->
                         <div>
-                            <img 
-                                class="w-full" 
-                                :src="item?.featuredImage?.node?.sourceUrl"
-                                :alt="item?.featuredImage?.node?.altText" 
-                            />
+                            <img class="w-full" :src="item?.featuredImage?.node?.sourceUrl"
+                                :alt="item?.featuredImage?.node?.altText" />
                         </div>
                         <!-- Stat -->
                         <div class="relative ms-4">

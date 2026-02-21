@@ -49,7 +49,7 @@ useHead({
                 before:pointer-events-none
                 " :style="{ backgroundImage: heroBg }">
                 <div class="z-1 mt-auto mx-auto max-w-[96rem] w-full p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
-                    <h1 class="bg-[var(--header-bg)] p-4 text-2xl font-bold md:text-4xl md:leading-tight text-black">
+                    <h1 class="bg-[var(--header-bg)] p-4 text-2xl md:text-3xl md:leading-tight text-black">
                         {{ item?.title || 'Сторінку не знайдено' }}
                     </h1>
                 </div>

@@ -3,7 +3,10 @@ import { useHomeBanner } from '~/composables/useHomeBanner'
 
 const appConfig = useAppConfig();
 const homeBannerId = appConfig.wp.categories.homeBanner;
+
+// Main data
 const { items, fetching, error } = useHomeBanner([homeBannerId], 1);
+
 const plainExcerpt = computed(() =>
     (items.value?.excerpt ?? '').replace(/<[^>]*>/g, '').trim()
 )
@@ -16,29 +19,16 @@ const plainExcerpt = computed(() =>
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 md:p-6 lg:p-8 lg:py-18">
             <!-- STATE: Loading -->
             <div v-if="fetching">
-                <div class="md:grid md:grid-cols-2 md:items-center md:gap-12 xl:gap-32">
-
-                    <div role="status"
-                        class="flex items-center justify-center h-82 bg-[var(--skeleton)] rounded-base animate-pulse">
-                        <img class="my-4" src="assets/images/logos/logo_black.svg" alt="loading">
-                        <span class="sr-only">загрузка...</span>
+                <div class="md:grid md:grid-cols-1 md:items-center md:gap-12 xl:gap-32">
+                    <div role="status" class="flex items-center justify-center h-82 rounded-base animate-pulse">
+                        <img class="my-4" src="assets/images/logos/logo_black.svg" alt="завантаження">
                     </div>
-                    <div class="mt-5 sm:mt-10 lg:mt-0">
-                        <div class="space-y-6 sm:space-y-8">
-                            <div class="space-y-2 md:space-y-4">
-                                <div class="h-6 bg-[var(--skeleton)] w-48"></div>
-                                <div class="h-3 w-24 bg-[var(--skeleton)] mb-2.5"></div>
-                                <div class="h-3 w-48 bg-[var(--skeleton)] mb-2.5"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="sr-only">загрузка...</span>
-
                 </div>
+                <span class="sr-only">завантаження...</span>
             </div>
 
             <!-- STATE: error -->
-            <div v-else-if="error">Ошибка: {{ error.message }}</div>
+            <div v-else-if="error">Помилка: {{ error.message }}</div>
 
             <!-- STATE: success -->
             <!-- Grid -->

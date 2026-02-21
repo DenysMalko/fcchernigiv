@@ -30,18 +30,15 @@
                 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/team/staff">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/team/staff">
                                 Керiвництво
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/team/squad">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/team/squad">
                                 Склад
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/team/junior">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/team/junior">
                                 ФК Чернiгiв U-19
-                            </a>
+                            </NuxtLink>
                         </div>
                     </div>
                 </div>
@@ -68,30 +65,24 @@
                 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/club/donate">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/club/donate">
                                 FC Chernigiv Donate
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/club/history">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/club/history">
                                 Iсторiя
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/club/symbol">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/club/symbol">
                                 Символiка
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/club/stadion">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/club/stadion">
                                 Стадiон
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/club/achievements">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/club/achievements">
                                 Досягнення
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/club/contacts ">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/club/contacts">
                                 Контакти
-                            </a>
+                            </NuxtLink>
                         </div>
                     </div>
                 </div>
@@ -118,18 +109,15 @@
                 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/matches/table">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/matches/table">
                                 Турнірна таблиця
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/matches/fixtures">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/matches/fixtures">
                                 Календар
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/matches/results">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/matches/results">
                                 Результати матчів
-                            </a>
+                            </NuxtLink>
                         </div>
                     </div>
                 </div>
@@ -156,72 +144,57 @@
                 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-4">
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school">
                                 Про ДЮСШ ФК
-                            </a>
+                            </NuxtLink>
                         </div>
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-5">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-5">
                                 ФК Чернiгiв U-5
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-6">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-6">
                                 ФК Чернiгiв U-6
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-7">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-7">
                                 ФК Чернiгiв U-7
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-8">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-8">
                                 ФК Чернiгiв U-8
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-9">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-9">
                                 ФК Чернiгiв U-9
-                            </a>
+                            </NuxtLink>
                         </div>
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-10">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-10">
                                 ФК Чернiгiв U-10
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-11">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-11">
                                 ФК Чернiгiв U-11
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-12">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-12">
                                 ФК Чернiгiв U-12
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-13">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-13">
                                 ФК Чернiгiв U-13
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-14">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-14">
                                 ФК Чернiгiв U-14
-                            </a>
+                            </NuxtLink>
                         </div>
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-15">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-15">
                                 ФК Чернiгiв U-15
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-16">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-16">
                                 ФК Чернiгiв U-16
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-17">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-17">
                                 ФК Чернiгiв U-17
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/school/u-18">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/school/u-18">
                                 ФК Чернiгiв U-18
-                            </a>
+                            </NuxtLink>
                         </div>
                     </div>
                 </div>
@@ -248,32 +221,26 @@
                 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-2">
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/media/social">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/media/social">
                                 Ми в соцмережах
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/media/tickets">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/media/tickets">
                                 Квиткова програма
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/media/merch">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/media/merch">
                                 Наша атрибутика
-                            </a>
+                            </NuxtLink>
                         </div>
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/media/foto">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/media/foto">
                                 Фото
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/media/foto?catId=fotoSchool">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/media/foto?catId=fotoSchool">
                                 Фото ДЮСШ
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/media/video">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/media/video">
                                 Вiдео
-                            </a>
+                            </NuxtLink>
                         </div>
                     </div>
                 </div>
@@ -300,18 +267,15 @@
                 before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-2">
                         <div class="flex flex-col">
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/partners">
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/partners">
                                 Нашi партнери
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/partners/possibilities">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/partners/possibilities">
                                 Нашi можливостi
-                            </a>
-                            <a class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                href="/partners/cooperation">
+                            </NuxtLink>
+                            <NuxtLink class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75" to="/partners/cooperation">
                                 Спiвпраця з нами
-                            </a>
+                            </NuxtLink>
                         </div>
                     </div>
                 </div>
