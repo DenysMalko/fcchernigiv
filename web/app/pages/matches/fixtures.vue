@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import Tabs from '~/components/matches/Tabs.vue';
-import NextMatch from '~/components/matches/NextMatch.vue';
 import { useDateFormat } from '#imports';
 import { useFixturesList } from '~/composables/useFixturesList'
+import Tabs from '~/components/matches/Tabs.vue';
+import NextMatch from '~/components/matches/NextMatch.vue';
+import PageTitle from '~/components/common/PageTitle.vue';
 
+// Main data
 const { items, fetching, error } = useFixturesList();
 
+// Sort by date
 const monthFormatter = new Intl.DateTimeFormat('uk-UA', { month: 'long' })
-
 const groupedItems = computed(() => {
     const source = (items.value ?? []).slice(1)
     const groups: Array<{ key: string; monthLabel: string; items: typeof source }> = []
@@ -40,6 +42,7 @@ const groupedItems = computed(() => {
     return groups.sort((a, b) => a.key.localeCompare(b.key))
 })
 
+// Page title
 useHead({
     title: 'Календар'
 });
@@ -58,10 +61,9 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <div class="mx-auto text-left mb-0">
-                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Календар матчів</h2>
-            </div>
+            <PageTitle title="Календар матчів" wrapper-class="mx-auto text-left mb-0" />
             <!-- End Title -->
+
             <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
 
                 <!-- Tabs -->

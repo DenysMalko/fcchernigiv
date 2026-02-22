@@ -30,6 +30,5 @@ export function useLastMatch() {
         item,
         fetching: result.fetching,
         error: result.error
-
     }
 }

@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { useFotoBySlug } from '~/composables/useFotoBySlug'
+import PageTitle from '~/components/common/PageTitle.vue'
 
 // Common logic
 const route = useRoute()
@@ -88,11 +89,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">
-                    {{ item?.title }}
-                </h2>
-            </div>
+            <PageTitle :title="item?.title" />
 
             <!-- Gallery -->
             <div class="mx-auto">

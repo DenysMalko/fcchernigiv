@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, watch, nextTick } from 'vue'
 import { useHeroCarousel } from '#imports'
+import SkeletonHomeHero from '../skeletons/SkeletonHomeHero.vue'
 
 const appConfig = useAppConfig()
 const heroId = appConfig.wp.categories.hero
@@ -45,15 +46,8 @@ watch(
 
 <template>
     <!-- STATE: loading -->
-    <div class="text-white" v-if="fetching">
-        <div role="status" class="group flex flex-col shadow-xs animate-pulse">
-            <div role="status"
-                class="flex items-center justify-center h-156 bg-[var(--skeleton)] rounded-base animate-pulse">
-                <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
-                <span class="sr-only">завантаження...</span>
-            </div>
-            <span class="sr-only">завантаження...</span>
-        </div>
+    <div v-if="fetching">
+        <SkeletonHomeHero />
     </div>
 
     <!-- STATE: error -->

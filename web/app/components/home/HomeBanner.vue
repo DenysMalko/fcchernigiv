@@ -17,6 +17,7 @@ const plainExcerpt = computed(() =>
     <section id="donate" class="w-full mx-auto bg-[var(--header-bg)]">
         <div
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 md:p-6 lg:p-8 lg:py-18">
+
             <!-- STATE: Loading -->
             <div v-if="fetching">
                 <div class="md:grid md:grid-cols-1 md:items-center md:gap-12 xl:gap-32">

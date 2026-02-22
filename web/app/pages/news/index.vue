@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, nextTick, watch } from 'vue'
 import { useNewsList } from '~/composables/useNewsList'
-import { useDateFormat } from '#imports';
+import { useDateFormat } from '#imports'
+import PageTitle from '~/components/common/PageTitle.vue'
+import SkeletonNewsCard from '~/components/skeletons/SkeletonNewsCard.vue'
 
 const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
@@ -36,21 +38,15 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10 news-page">
         <div class="w-full text-left">
             <!-- Title -->
-            <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Новини</h2>
-            </div>
+            <PageTitle title="Новини" />
             <!-- End Title -->
 
             <!-- FIRST LOAD -->
             <div v-if="fetching && items.length === 0"
                 class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                 <div v-for="n in 9" :key="`sk-first-${n}`"
-                    class="border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8 animate-pulse">
-                    <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden bg-[var(--skeleton)]"></div>
-                    <div class="mt-7 space-y-3">
-                        <div class="h-5 w-3/4 bg-[var(--skeleton)]"></div>
-                        <div class="h-4 w-1/2 bg-[var(--skeleton)]"></div>
-                    </div>
+                    class="border-b border-[var(--skeleton)] pb-4 md:pb-6 lg:pb-8 animate-pulse">
+                    <SkeletonNewsCard />
                 </div>
             </div>
 
@@ -91,12 +87,8 @@ useHead({
             <!-- Skeleton on loading -->
             <div v-if="fetching" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 m-4 md:mt-6 lg:mt-8">
                 <div v-for="n in 6" :key="`sk-more-${n}`"
-                    class="border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8 animate-pulse">
-                    <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden bg-[var(--skeleton)]"></div>
-                    <div class="mt-7 space-y-3">
-                        <div class="h-5 w-3/4 bg-[var(--skeleton)]"></div>
-                        <div class="h-4 w-1/2 bg-[var(--skeleton)]"></div>
-                    </div>
+                    class="border-b border-[var(--skeleton)] pb-4 md:pb-6 lg:pb-8 animate-pulse">
+                    <SkeletonNewsCard />
                 </div>
             </div>
             <!-- End Skeleton on loading -->

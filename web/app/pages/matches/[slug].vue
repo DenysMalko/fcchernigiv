@@ -2,20 +2,21 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMatchBySlug } from '~/composables/useMatchBySlug'
+import PageTitle from '~/components/common/PageTitle.vue'
 
 const route = useRoute()
-const appConfig = useAppConfig()
-
 const slug = computed(() => String(route.params.slug || ''))
 
+// Main data
 const { item, fetching, error } = useMatchBySlug(slug);
 
+// Page title
 const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
-
 useHead({
     title: pageTitle
 });
 </script>
+
 <template>
     <!-- STATE: loading / error -->
     <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
@@ -28,10 +29,9 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <div class="mx-auto text-left mb-0">
-                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">{{ item?.title }}</h2>
-            </div>
+            <PageTitle :title="item?.title" wrapper-class="mx-auto text-left mb-0" />
             <!-- End Title -->
+
             <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
                 <!-- Match Box -->
                 <div

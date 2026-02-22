@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { useLatestNews } from '~/composables/useLatestNews'
 import { useDateFormat } from '#imports';
+import SkeletonNewsCard from '../skeletons/SkeletonNewsCard.vue';
+import PageTitle from '../common/PageTitle.vue';
 
 const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
 const heroId = appConfig.wp.categories.hero;
+
 // Main data
 const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
 </script>
@@ -16,28 +19,14 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 md:p-6 lg:p-8 lg:py-18">
             <div class="w-full text-left">
                 <!-- Title -->
-                <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                    <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Останнi новини
-                    </h2>
-                </div>
+                <PageTitle title="Останнi новини" />
                 <!-- End Title -->
 
                 <!-- STATE: Loading -->
                 <div v-if="fetching">
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                         <div v-for="value in 3" role="status" class="group flex flex-col shadow-xs animate-pulse">
-                            <div role="status"
-                                class="flex items-center justify-center h-82 bg-[var(--skeleton)] rounded-base animate-pulse">
-                                <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
-                                <span class="sr-only">завантаження...</span>
-                            </div>
-                            <div class="h-6 bg-[var(--skeleton)] w-full mt-4 md:mt-6 lg:mt-8 mb-2"></div>
-                            <div class="h-6 bg-[var(--skeleton)] w-48"></div>
-                            <div class="flex justify-between mt-4">
-                                <div class="h-3 w-24 bg-[var(--skeleton)] mb-2.5"></div>
-                                <div class="h-3 w-24 bg-[var(--skeleton)] mb-2.5"></div>
-                            </div>
-                            <span class="sr-only">завантаження...</span>
+                            <SkeletonNewsCard />
                         </div>
                     </div>
                 </div>

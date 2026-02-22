@@ -5,14 +5,16 @@ import SeasonToggle from '~/components/common/SeasonToggle.vue';
 import Tabs from '~/components/matches/Tabs.vue';
 import LastMatch from '~/components/matches/LastMatch.vue';
 import { useMatchesResultsView } from '~/composables/useMatchesResults'
+import PageTitle from '~/components/common/PageTitle.vue';
 
 const tournament = ref('')
 const season = ref('')
 
+// Main data
 const { items, fetching, error } = useMatchesResultsView(tournament, season)
 
+// Sort by date
 const monthFormatter = new Intl.DateTimeFormat('uk-UA', { month: 'long' })
-
 const groupedItems = computed(() => {
     const source = items.value ?? []
     const groups: Array<{ key: string; monthLabel: string; items: typeof source }> = []
@@ -44,6 +46,7 @@ const groupedItems = computed(() => {
     return groups.sort((a, b) => b.key.localeCompare(a.key))
 })
 
+// Page title
 useHead({
     title: 'Результати'
 });
@@ -54,12 +57,10 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <div class="mx-auto text-left mb-0">
-                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Результати матчів</h2>
-            </div>
+            <PageTitle title="Результати матчів" wrapper-class="mx-auto text-left mb-0" />
             <!-- End Title -->
-            <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
 
+            <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
                 <!-- Tabs -->
                 <Tabs />
                 <!-- End Tabs -->
@@ -144,7 +145,7 @@ useHead({
                                             <Icon v-else name="simple-icons:bitwarden" size="48"
                                                 class="mx-auto w-auto h-[24px] md:h-[48px] text-black mr-1" />
                                             <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                                }}</span>
+                                            }}</span>
                                         </div>
                                     </div>
                                 </div>

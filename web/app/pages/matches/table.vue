@@ -4,12 +4,15 @@ import TournamentToggle from '~/components/common/TournamentToggle.vue'
 import SeasonToggle from '~/components/common/SeasonToggle.vue'
 import Tabs from '~/components/matches/Tabs.vue'
 import { useTableView } from '~/composables/useTableView'
+import PageTitle from '~/components/common/PageTitle.vue'
 
 const tournament = ref('')
 const season = ref('')
 
+// Main data
 const { item, fetching, error } = useTableView(tournament, season)
 
+// Page title
 useHead({
     title: 'Таблиця'
 });
@@ -20,10 +23,9 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <div class="mx-auto text-left mb-0">
-                <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Турнірна таблиця</h2>
-            </div>
+            <PageTitle title="Турнірна таблиця" wrapper-class="mx-auto text-left mb-0" />
             <!-- End Title -->
+
             <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
 
                 <!-- Tabs -->

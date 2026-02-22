@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { useStaffList } from '~/composables/useStaffList'
+import PageTitle from '~/components/common/PageTitle.vue'
+import SkeletonPlayerCard from '~/components/skeletons/SkeletonPlayerCard.vue'
 
+// Main data
 const { items, fetching, error } = useStaffList()
 
+// Split name
 const splitName = (title: string) => {
     const parts = title.trim().split(/\s+/)
     return {
@@ -11,30 +15,36 @@ const splitName = (title: string) => {
     }
 }
 
+// Page title
 useHead({
     title: 'Керiвництво',
 });
 </script>
 
 <template>
-    <!-- STATE: loading / error -->
-    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Завантаження…
-    </div>
-
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Помилка: {{ error.message }}
-    </div>
-
-    <div class="text-[var(--primary)]" v-else>
+    <div class="text-[var(--primary)]">
         <div
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
             <div class="w-full text-left">
                 <!-- Title -->
-                <div class="mx-auto text-left mb-4 md:mb-6 lg:mb-8">
-                    <h2 class="text-2xl md:text-4xl md:leading-tight text-[var(--primary)]">Керiвництво</h2>
-                </div>
+                <PageTitle title="Керiвництво" />
                 <!-- End Title -->
+
+                <!-- STATE: loading -->
+                <div v-if="fetching" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
+                    <div v-for="value in 3" role="status"
+                        class="group flex flex-col focus:outline-hidden bg-[var(--skeleton)] rounded-base animate-pulse relative items-center">
+                        <SkeletonPlayerCard />
+                    </div>
+                </div>
+
+                <!-- STATE: error -->
+                <div v-else-if="error"
+                    class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+                    Помилка: {{ error.message }}
+                </div>
+
+                <!-- STATE: success -->
                 <!-- Grid -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                     <!-- Card -->
