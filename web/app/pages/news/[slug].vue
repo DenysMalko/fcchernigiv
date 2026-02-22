@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePostBySlug } from '~/composables/usePostBySlug'
 import PageHero from '~/components/common/PageHero.vue'
+import PageContent from '~/components/common/PageContent.vue'
 import SkeletonPageHero from '~/components/skeletons/SkeletonPageHero.vue'
 
 const route = useRoute()
@@ -75,14 +76,9 @@ useHead({
                         </div>
                         <!-- End Avatar Media -->
 
-                        <!-- Article Content -->
-                        <div class="space-y-5 md:space-y-8 text-[var(--primary)]">
-                            <div v-if="item?.content" class="prose max-w-none" v-html="item.content"></div>
-                            <div v-else class="text-[var(--primary)]">
-                                Контент відсутній.
-                            </div>
-                        </div>
-                        <!-- End Article Content -->
+                        <!-- Content -->
+                        <PageContent :content="item?.content" variant="post" post-wrapper-class="space-y-5 md:space-y-8 text-[var(--primary)]" />
+                        <!-- End Content -->
                     </div>
                 </div>
                 <!-- End Blog Article -->

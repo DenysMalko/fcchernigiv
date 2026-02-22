@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useDateFormat } from '#imports'
 import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonUnitCard from '~/components/skeletons/SkeletonUnitCard.vue'
+import PageContent from '~/components/common/PageContent.vue'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
@@ -101,12 +102,7 @@ useHead({
                     </div>
 
                     <!-- Content -->
-                    <div class="space-y-5 md:space-y-8 text-[var(--primary)] article">
-                        <div v-if="item?.content" class="prose max-w-none" v-html="item.content"></div>
-                        <div v-else class="text-[var(--primary)]">
-                            Контент відсутній.
-                        </div>
-                    </div>
+                    <PageContent :content="item?.content" variant="post" />
                     <!-- End Content -->
 
                 </div>

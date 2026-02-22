@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMatchBySlug } from '~/composables/useMatchBySlug'
 import PageTitle from '~/components/common/PageTitle.vue'
+import PageContent from '~/components/common/PageContent.vue'
 import SkeletonMatchDetails from '~/components/skeletons/SkeletonMatchDetails.vue'
 import SkeletonPageContent from '~/components/skeletons/SkeletonPageContent.vue'
 
@@ -109,12 +110,7 @@ useHead({
                 <!-- END Match box -->
 
                 <!-- Content -->
-                <div class="space-y-5 md:space-y-8 text-[var(--primary)] article">
-                    <div v-if="item?.content" class="prose max-w-none" v-html="item.content"></div>
-                    <div v-else class="text-[var(--primary)]">
-                        Контент відсутній.
-                    </div>
-                </div>
+                <PageContent :content="item?.content" variant="post" />
                 <!-- End Content -->
             </div>
         </div>
