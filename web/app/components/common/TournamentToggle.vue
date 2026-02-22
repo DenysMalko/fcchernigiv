@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 import { ref, watch, nextTick, onBeforeUnmount, computed } from 'vue'
 import { useTournamentList } from '~/composables/useTournamentList'
 import SkeletonToggle from '../skeletons/SkeletonToggle.vue';
@@ -73,9 +74,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- STATE: loading -->
-        <div v-else-if="error">
-            помилка: {{ error.message }}
-        </div>
+        <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
         <!-- STATE: success -->
         <!-- Select -->

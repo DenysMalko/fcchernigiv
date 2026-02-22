@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { useFotoBySlug } from '~/composables/useFotoBySlug'
@@ -84,9 +85,7 @@ useHead({
             </div>
 
             <!-- STATE: error -->
-            <div v-else-if="error">
-                помилка: {{ error.message }}
-            </div>
+            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
             <!-- Gallery -->
             <div v-else class="mx-auto">

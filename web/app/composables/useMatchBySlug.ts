@@ -28,6 +28,7 @@ export function useMatchBySlug(slug: Ref<string>) {
     })
 
     const item = computed(() => result.data.value?.matchUnitBy ?? null)
+    const refetch = () => result.executeQuery({ requestPolicy: 'network-only' })
 
-    return { item, fetching: result.fetching, error: result.error }
+    return { item, fetching: result.fetching, error: result.error, refetch }
 }

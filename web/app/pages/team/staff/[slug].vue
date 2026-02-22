@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 import { useStaffBySlug } from '~/composables/useStaffBySlug'
 import { useRoute } from 'vue-router'
 import { useDateFormat } from '#imports'
@@ -28,9 +29,7 @@ useHead({
         </div>
 
         <!-- STATE: error -->
-        <div v-else-if="error">
-            помилка: {{ error.message }}
-        </div>
+        <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
         <!-- STATE: success -->
         <div v-else

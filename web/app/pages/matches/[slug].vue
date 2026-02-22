@@ -1,17 +1,23 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { getNiceErrorMessage } from '~/utils/getNiceErrorMessage'
 import { useMatchBySlug } from '~/composables/useMatchBySlug'
 import PageTitle from '~/components/common/PageTitle.vue'
 import PageContent from '~/components/common/PageContent.vue'
 import SkeletonMatchDetails from '~/components/skeletons/SkeletonMatchDetails.vue'
 import SkeletonPageContent from '~/components/skeletons/SkeletonPageContent.vue'
+import ErrorState from '~/components/common/ErrorState.vue'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
 
 // Main data
-const { item, fetching, error } = useMatchBySlug(slug);
+const { item, fetching, error, refetch } = useMatchBySlug(slug);
+
+// Error
+const errorMsg = computed(() => (error.value ? getNiceErrorMessage(error.value) : ''))
+const errorDetails = computed(() => error.value?.message ?? '')
 
 // Page title
 const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
@@ -33,9 +39,8 @@ useHead({
         </div>
 
         <!-- STATE: loading -->
-        <div v-else-if="error">
-            помилка: {{ error.message }}
-        </div>
+        <ErrorState v-else-if="error" title="Сталася помилка" :message="errorMsg" :details="errorDetails"
+            @retry="refetch" />
 
         <!-- STATE: success -->
         <div v-else class="w-full text-left">
@@ -78,7 +83,7 @@ useHead({
                             <!-- Score -->
                             <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{
                                 item?.match?.matchScore
-                            }}</div>
+                                }}</div>
                             <!-- Oponent -->
                             <div class="w-1/3 text-center op">
                                 <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"

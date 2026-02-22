@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 import { useLatestNews } from '~/composables/useLatestNews'
 import { useDateFormat } from '#imports';
 import SkeletonNewsCard from '../skeletons/SkeletonNewsCard.vue';
@@ -32,9 +33,7 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                 </div>
 
                 <!-- STATE: error -->
-                <div v-else-if="error">
-                    помилка: {{ error.message }}
-                </div>
+                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
                 <!-- STATE: success -->
                 <!-- Grid -->

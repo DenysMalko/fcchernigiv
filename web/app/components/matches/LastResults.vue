@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 import { computed } from 'vue'
 import { useLastResults } from '~/composables/useLastResults'
 
@@ -19,9 +20,7 @@ const { items, fetching, error } = useLastResults()
     </div>
 
     <!-- STATE: error -->
-    <div v-else-if="error">
-        помилка: {{ error.message }}
-    </div>
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <!-- Card -->

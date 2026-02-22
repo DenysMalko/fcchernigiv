@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 import { onMounted, watch, nextTick } from 'vue'
 import { useHeroCarousel } from '#imports'
 import SkeletonHomeHero from '../skeletons/SkeletonHomeHero.vue'
@@ -51,9 +52,7 @@ watch(
     </div>
 
     <!-- STATE: error -->
-    <div v-else-if="error">
-        помилка: {{ error.message }}
-    </div>
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <!-- Slider -->

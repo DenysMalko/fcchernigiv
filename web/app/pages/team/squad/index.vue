@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 import { useSquadList } from '~/composables/useSquadList'
 import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonPlayerCard from '~/components/skeletons/SkeletonPlayerCard.vue'
@@ -39,9 +40,7 @@ useHead({
                 </div>
 
                 <!-- STATE: error -->
-                <div v-else-if="error">
-                    помилка: {{ error.message }}
-                </div>
+                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
                 <!-- STATE: success -->
                 <!-- Grid -->

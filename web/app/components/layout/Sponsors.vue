@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ErrorState from '~/components/common/ErrorState.vue'
 const { data: siteSponsors, fetching, error } = useSiteSponsors();
 </script>
 
@@ -14,7 +15,7 @@ const { data: siteSponsors, fetching, error } = useSiteSponsors();
         </div>
     </div>
     <!-- STATE: error -->
-    <div v-else-if="error">Ошибка: {{ error.message }}</div>
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <section v-else class="w-full mx-auto bg-[var(--header-bg)]">
