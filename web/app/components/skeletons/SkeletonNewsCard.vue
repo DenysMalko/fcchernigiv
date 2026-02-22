@@ -6,8 +6,8 @@
     <div class="h-6 bg-[var(--skeleton)] w-full mt-4 md:mt-6 lg:mt-8 mb-2 animate-pulse"></div>
     <div class="h-6 bg-[var(--skeleton)] w-48 animate-pulse"></div>
     <div class="flex justify-between mt-4">
-        <div class="h-3 w-24 bg-[var(--skeleton)] mb-2.5 animate-pulse"></div>
-        <div class="h-3 w-24 bg-[var(--skeleton)] mb-2.5 animate-pulse"></div>
+        <div class="h-4 w-24 bg-[var(--skeleton)] mb-2.5 animate-pulse"></div>
+        <div class="h-4 w-24 bg-[var(--skeleton)] mb-2.5 animate-pulse"></div>
     </div>
     <span class="sr-only">завантаження...</span>
 </template>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onBeforeUnmount, computed } from 'vue'
 import { useTournamentList } from '~/composables/useTournamentList'
+import SkeletonToggle from '../skeletons/SkeletonToggle.vue';
 
+// Props
 const props = defineProps<{
     modelValue?: string | null
 }>()
@@ -10,6 +12,7 @@ const emit = defineEmits<{
     (e: 'update:modelValue', value: string): void
 }>()
 
+// Main data
 const { items, fetching, error } = useTournamentList()
 
 const selectEl = ref<HTMLSelectElement | null>(null)
@@ -64,13 +67,17 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="tournament">
-        <!-- STATE: loading / error -->
-        <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-            Завантаження…
+        <!-- STATE: loading -->
+        <div v-if="fetching">
+            <SkeletonToggle />
         </div>
+
+        <!-- STATE: loading -->
         <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
             Помилка: {{ error.message }}
         </div>
+
+        <!-- STATE: success -->
         <!-- Select -->
         <div v-else class="relative inline-block">
             <select ref="selectEl" id="hs-pro-select-tournament" :value="selectedValue"

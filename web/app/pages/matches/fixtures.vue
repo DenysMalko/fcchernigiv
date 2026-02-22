@@ -49,15 +49,7 @@ useHead({
 </script>
 
 <template>
-    <!-- STATE: loading / error -->
-    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Завантаження…
-    </div>
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Помилка: {{ error.message }}
-    </div>
-
-    <div v-else
+    <div
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
@@ -74,8 +66,20 @@ useHead({
                 <NextMatch />
                 <!-- END Next match -->
 
+                <!-- STATE: loading -->
+                <div v-if="fetching">
+                    <SkeletonCalendar />
+                </div>
+
+                <!-- STATE: error -->
+                <div v-else-if="error"
+                    class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+                    Помилка: {{ error.message }}
+                </div>
+
+                <!-- STATE: success -->
                 <!-- Calendar -->
-                <template v-for="group in groupedItems" :key="group.key">
+                <div v-else v-for="group in groupedItems" :key="group.key">
                     <div class="text-lg md:text-xl font-semibold text-[var(--primary)] my-4">{{ group.monthLabel }}
                     </div>
 
@@ -128,7 +132,7 @@ useHead({
                         </div>
                     </NuxtLink>
                     <!-- End Row -->
-                </template>
+                </div>
                 <!-- End calendar -->
             </div>
         </div>

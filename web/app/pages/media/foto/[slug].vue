@@ -3,17 +3,14 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { useFotoBySlug } from '~/composables/useFotoBySlug'
 import PageTitle from '~/components/common/PageTitle.vue'
+import SkeletonGallery from '~/components/skeletons/SkeletonGallery.vue'
 
 // Common logic
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
+
+// Main data
 const { item, fetching, error } = useFotoBySlug(slug)
-
-const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
-
-useHead({
-    title: pageTitle
-});
 
 // Get gallery
 const galleryImages = computed(() => {
@@ -37,20 +34,14 @@ const galleryImages = computed(() => {
     }))
 })
 
-const galleryGroups = computed(() => {
-    const images = galleryImages.value
-    const groups: typeof images[] = []
+const galleryColumns = computed(() => {
+    const columns: Array<typeof galleryImages.value> = [[], [], [], []]
 
-    let i = 0
-    let take = 4
+    galleryImages.value.forEach((img, index) => {
+        columns[index % 4]?.push(img)
+    })
 
-    while (i < images.length) {
-        groups.push(images.slice(i, i + take))
-        i += take
-        take = take === 4 ? 3 : 4
-    }
-
-    return groups
+    return columns
 })
 
 // Modals
@@ -75,27 +66,37 @@ function onKey(e: KeyboardEvent) {
 
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+
+// Page title
+const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
+useHead({
+    title: pageTitle
+});
 </script>
 
 <template>
-    <!-- STATE: loading / error -->
-    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Завантаження…
-    </div>
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Помилка: {{ error.message }}
-    </div>
-    <div v-else
+    <div
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
-            <!-- Title -->
-            <PageTitle :title="item?.title" />
+            <!-- STATE: loading -->
+            <div v-if="fetching">
+                <SkeletonGallery />
+            </div>
+
+            <!-- STATE: error -->
+            <div v-else-if="error"
+                class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+                Помилка: {{ error.message }}
+            </div>
 
             <!-- Gallery -->
-            <div class="mx-auto">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    <div v-for="(group, gIndex) in galleryGroups" :key="gIndex" class="space-y-2">
-                        <button v-for="(img, index) in group" :key="img.full || index"
+            <div v-else class="mx-auto">
+                <!-- Title -->
+                <PageTitle :title="item?.title" />
+
+                <div class="grid grid-cols-4 gap-2">
+                    <div v-for="(column, columnIndex) in galleryColumns" :key="columnIndex" class="space-y-2">
+                        <button v-for="(img, index) in column" :key="img.full || index"
                             class="group cursor-pointer overflow-hidden" type="button" @click="openModal(img.full)">
                             <img class="group-hover:scale-105 transition-transform duration-500 ease-in-out w-full h-auto object-cover"
                                 :src="img.thumb" :alt="img.alt" />

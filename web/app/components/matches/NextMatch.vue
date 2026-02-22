@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useNextMatch } from '~/composables/useNextMatch'
+import SkeletonMatchDetails from '../skeletons/SkeletonMatchDetails.vue';
 
 // Main Data
 const { item, fetching, error } = useNextMatch()
@@ -8,14 +8,8 @@ const { item, fetching, error } = useNextMatch()
 
 <template>
     <!-- STATE: loading -->
-    <div v-if="fetching" class="w-full ьі-4">
-        <div role="status" class="group flex flex-col shadow-xs animate-pulse">
-            <div role="status"
-                class="flex items-center justify-center h-82 bg-[var(--skeleton)] rounded-base animate-pulse">
-                <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
-            </div>
-        </div>
-        <span class="sr-only">завантаження...</span>
+    <div v-if="fetching" class="w-full mb-4">
+        <SkeletonMatchDetails />
     </div>
 
     <!-- STATE: error -->

@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMatchBySlug } from '~/composables/useMatchBySlug'
 import PageTitle from '~/components/common/PageTitle.vue'
+import SkeletonMatchDetails from '~/components/skeletons/SkeletonMatchDetails.vue'
+import SkeletonPageContent from '~/components/skeletons/SkeletonPageContent.vue'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
@@ -18,16 +20,24 @@ useHead({
 </script>
 
 <template>
-    <!-- STATE: loading / error -->
-    <div v-if="fetching" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Завантаження…
-    </div>
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-        Помилка: {{ error.message }}
-    </div>
-    <div v-else
+    <div
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
-        <div class="w-full text-left">
+        <!-- STATE: loading -->
+        <div v-if="fetching" class="w-full text-left">
+            <div class="h-8 md:h-12 bg-[var(--skeleton)] w-48 md:w-96 animate-pulse mb-4 md:mb-6 lg:mb-8"></div>
+            <div class="max-w-5xl px-0 pb-12 sm:px-6 lg:px-8 mx-auto">
+                <SkeletonMatchDetails />
+                <SkeletonPageContent />
+            </div>
+        </div>
+
+        <!-- STATE: loading -->
+        <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+            Помилка: {{ error.message }}
+        </div>
+
+        <!-- STATE: success -->
+        <div v-else class="w-full text-left">
             <!-- Title -->
             <PageTitle :title="item?.title" wrapper-class="mx-auto text-left mb-0" />
             <!-- End Title -->
@@ -67,7 +77,7 @@ useHead({
                             <!-- Score -->
                             <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{
                                 item?.match?.matchScore
-                            }}</div>
+                                }}</div>
                             <!-- Oponent -->
                             <div class="w-1/3 text-center op">
                                 <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
@@ -97,11 +107,10 @@ useHead({
                     </div>
                 </div>
                 <!-- END Match box -->
+
                 <!-- Content -->
                 <div class="space-y-5 md:space-y-8 text-[var(--primary)] article">
-                    <!-- content из WP приходит HTML → показываем как HTML -->
                     <div v-if="item?.content" class="prose max-w-none" v-html="item.content"></div>
-
                     <div v-else class="text-[var(--primary)]">
                         Контент відсутній.
                     </div>

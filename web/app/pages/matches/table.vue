@@ -5,6 +5,7 @@ import SeasonToggle from '~/components/common/SeasonToggle.vue'
 import Tabs from '~/components/matches/Tabs.vue'
 import { useTableView } from '~/composables/useTableView'
 import PageTitle from '~/components/common/PageTitle.vue'
+import SkeletonTable from '~/components/skeletons/SkeletonTable.vue'
 
 const tournament = ref('')
 const season = ref('')
@@ -42,25 +43,24 @@ useHead({
                     <!-- End Season Toggle -->
                 </div>
 
-                <!-- STATE: loading / error -->
-                <div v-if="fetching"
-                    class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-                    Завантаження…
+                <!-- STATE: loading -->
+                <div v-if="fetching">
+                    <SkeletonTable />
                 </div>
+
+                <!-- STATE: error -->
                 <div v-else-if="error"
                     class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
                     Помилка: {{ error.message }}
                 </div>
 
+                <!-- STATE: success -->
                 <div v-else>
-                    <!-- content из WP приходит HTML → показываем как HTML -->
                     <div v-if="item" class="prose max-w-none" v-html="item?.content"></div>
-
                     <div v-else class="text-[var(--primary)]">
                         Контент відсутній.
                     </div>
                 </div>
-
 
 
                 <!-- Table -->

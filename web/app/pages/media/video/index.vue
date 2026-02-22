@@ -2,10 +2,13 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useVideoList } from '~/composables/useVideoList'
 import PageTitle from '~/components/common/PageTitle.vue';
+import SkeletonVideoCard from '~/components/skeletons/SkeletonVideoCard.vue';
 
 // Common logic
 const appConfig = useAppConfig();
 const defaultVideoId = appConfig.wp.categories.video;
+
+// Main data
 const { items, fetching, error } = useVideoList([defaultVideoId])
 
 // Video actions
@@ -54,14 +57,6 @@ function toYouTubeEmbed(url: string): string | undefined {
     return undefined
 }
 
-function openModal(src: string) {
-    const embed = toYouTubeEmbed(src)
-    if (!embed) return
-    currentEmbed.value = embed
-    showModal.value = true
-    document.documentElement.classList.add('overflow-hidden')
-}
-
 function openModalEmbed(embed?: string) {
     if (!embed) return
     const src = embed.includes('?')
@@ -87,6 +82,7 @@ function onKey(e: KeyboardEvent) {
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
+// Page title
 useHead({
     title: 'Вiдео',
 });
@@ -100,16 +96,21 @@ useHead({
             <PageTitle title="Вiдео" />
             <!-- End Title -->
 
-            <!-- STATE: loading / error -->
-            <div v-if="fetching"
-                class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-                Завантаження…
+            <!-- STATE: loading -->
+            <div v-if="fetching" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div v-for="value in 3" role="status"
+                    class="group flex flex-col shadow-xs animate-pulse border-b border-[var(--skeleton)]">
+                    <SkeletonVideoCard />
+                </div>
             </div>
+
+            <!-- STATE: error -->
             <div v-else-if="error"
                 class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
                 Помилка: {{ error.message }}
             </div>
 
+            <!-- STATE: success -->
             <!-- Grid -->
             <div v-else class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Card -->
@@ -121,9 +122,8 @@ useHead({
                             :src="post.featuredImage?.node?.sourceUrl" :alt="post.featuredImage?.node?.altText">
                     </div>
 
-                    <div class="mt-7">
-                        <h3 class="text-lg md:text-xl font-semibold text-[var(--primary)]">{{ post?.title }}
-                        </h3>
+                    <div class="mt-4 md:mt-6 lg:mt-8">
+                        <h3 class="text-lg md:text-xl font-semibold text-[var(--primary)]">{{ post?.title }}</h3>
                     </div>
                 </button>
                 <!-- End Card -->
@@ -154,16 +154,3 @@ useHead({
         </div>
     </div>
 </template>
-
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-    transition: opacity .15s ease, transform .15s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-    opacity: 0;
-    transform: translateY(4px);
-}
-</style>
