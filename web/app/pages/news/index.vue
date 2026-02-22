@@ -51,7 +51,9 @@ useHead({
             </div>
 
             <!-- STATE: error -->
-            <div v-else-if="error">помилка: {{ error.message }}</div>
+            <div v-else-if="error">
+                помилка: {{ error.message }}
+            </div>
 
             <!-- STATE: success -->
             <!-- Grid -->

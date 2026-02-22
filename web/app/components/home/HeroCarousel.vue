@@ -51,7 +51,9 @@ watch(
     </div>
 
     <!-- STATE: error -->
-    <div class="text-white" v-else-if="error">помилка: {{ error.message }}</div>
+    <div v-else-if="error">
+        помилка: {{ error.message }}
+    </div>
 
     <!-- STATE: success -->
     <!-- Slider -->

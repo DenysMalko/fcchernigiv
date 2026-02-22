@@ -32,7 +32,9 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                 </div>
 
                 <!-- STATE: error -->
-                <div v-else-if="error">помилка: {{ error.message }}</div>
+                <div v-else-if="error">
+                    помилка: {{ error.message }}
+                </div>
 
                 <!-- STATE: success -->
                 <!-- Grid -->
@@ -61,7 +63,7 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                                         </svg>
                                     </p>
                                     <p class="text-sm text-[var(--primary)]">{{ useDateFormat(post.date, 'DD.MM.YYYY')
-                                    }}</p>
+                                        }}</p>
                                 </div>
                             </div>
                         </NuxtLink>

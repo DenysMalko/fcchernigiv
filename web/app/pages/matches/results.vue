@@ -88,9 +88,8 @@ useHead({
                 </div>
 
                 <!-- STATE: error -->
-                <div v-else-if="error"
-                    class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-                    Помилка: {{ error.message }}
+                <div v-else-if="error">
+                    помилка: {{ error.message }}
                 </div>
 
                 <!-- STATE: success -->
@@ -148,7 +147,7 @@ useHead({
                                         <Icon v-else name="simple-icons:bitwarden" size="48"
                                             class="mx-auto w-auto h-[24px] md:h-[48px] text-black mr-1" />
                                         <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                            }}</span>
+                                        }}</span>
                                     </div>
                                 </div>
                             </div>

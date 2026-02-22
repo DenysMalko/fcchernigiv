@@ -13,7 +13,7 @@ const { item, fetching, error } = useNextMatch()
     </div>
 
     <!-- STATE: error -->
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+    <div v-else-if="error">
         помилка: {{ error.message }}
     </div>
 

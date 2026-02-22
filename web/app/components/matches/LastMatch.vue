@@ -13,7 +13,7 @@ const { item, fetching, error } = useLastMatch()
     </div>
 
     <!-- STATE: error -->
-    <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
+    <div v-else-if="error">
         помилка: {{ error.message }}
     </div>
 
@@ -49,7 +49,7 @@ const { item, fetching, error } = useLastMatch()
                 </div>
                 <!-- Score -->
                 <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{ item?.match?.matchScore
-                }}</div>
+                    }}</div>
                 <!-- Oponent -->
                 <div class="w-1/3 text-center op">
                     <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"

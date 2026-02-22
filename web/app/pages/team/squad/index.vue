@@ -39,9 +39,8 @@ useHead({
                 </div>
 
                 <!-- STATE: error -->
-                <div v-else-if="error"
-                    class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-                    Помилка: {{ error.message }}
+                <div v-else-if="error">
+                    помилка: {{ error.message }}
                 </div>
 
                 <!-- STATE: success -->
@@ -58,9 +57,9 @@ useHead({
                         <div class="p-4 bg-[var(--header-bg)] flex justify-between">
                             <div>
                                 <h4 class="text-md md:text-lg font-semibold text-black">{{ splitName(post.title).first
-                                    }}</h4>
+                                }}</h4>
                                 <h3 class="text-lg md:text-2xl font-semibold text-black">{{ splitName(post.title).last
-                                    }}</h3>
+                                }}</h3>
                                 <div class="flex mt-4 justify-between items-center">
                                     <p
                                         class="inline-flex items-center gap-x-1 text-sm text-black decoration-2 group-hover:opacity-75 group-focus:underline font-medium">

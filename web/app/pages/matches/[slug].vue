@@ -33,8 +33,8 @@ useHead({
         </div>
 
         <!-- STATE: loading -->
-        <div v-else-if="error" class="max-w-[96rem] w-full mx-auto p-4 md:px-6 lg:px-8 lg:py-10 text-[var(--primary)]">
-            Помилка: {{ error.message }}
+        <div v-else-if="error">
+            помилка: {{ error.message }}
         </div>
 
         <!-- STATE: success -->
@@ -78,7 +78,7 @@ useHead({
                             <!-- Score -->
                             <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{
                                 item?.match?.matchScore
-                                }}</div>
+                            }}</div>
                             <!-- Oponent -->
                             <div class="w-1/3 text-center op">
                                 <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
