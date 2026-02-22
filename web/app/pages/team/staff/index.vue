@@ -4,6 +4,8 @@ import { useStaffList } from '~/composables/useStaffList'
 import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonPlayerCard from '~/components/skeletons/SkeletonPlayerCard.vue'
 
+const { t } = useI18nText()
+
 // Main data
 const { items, fetching, error } = useStaffList()
 
@@ -18,7 +20,7 @@ const splitName = (title: string) => {
 
 // Page title
 useHead({
-    title: 'Керiвництво',
+    title: t('team.staff_title')
 });
 </script>
 
@@ -28,7 +30,7 @@ useHead({
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
             <div class="w-full text-left">
                 <!-- Title -->
-                <PageTitle title="Керiвництво" />
+                <PageTitle :title="t('team.staff_title')" />
                 <!-- End Title -->
 
                 <!-- STATE: loading -->
@@ -40,7 +42,8 @@ useHead({
                 </div>
 
                 <!-- STATE: error -->
-                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                    :details="error?.message || ''" />
 
                 <!-- STATE: success -->
                 <!-- Grid -->

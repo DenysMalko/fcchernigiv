@@ -6,6 +6,8 @@ import { useDateFormat } from '#imports'
 import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonNewsCard from '~/components/skeletons/SkeletonNewsCard.vue'
 
+const { t } = useI18nText()
+
 const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
 
@@ -30,7 +32,7 @@ watch(fetching, async (isFetching) => {
 
 // Page title
 useHead({
-    title: 'Новини'
+    title: t('news.title')
 });
 </script>
 
@@ -39,7 +41,7 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10 news-page">
         <div class="w-full text-left">
             <!-- Title -->
-            <PageTitle title="Новини" />
+            <PageTitle :title="t('news.title')" />
             <!-- End Title -->
 
             <!-- FIRST LOAD -->
@@ -52,7 +54,8 @@ useHead({
             </div>
 
             <!-- STATE: error -->
-            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                :details="error?.message || ''" />
 
             <!-- STATE: success -->
             <!-- Grid -->

@@ -9,6 +9,8 @@ import { useMatchesResultsView } from '~/composables/useMatchesResults'
 import PageTitle from '~/components/common/PageTitle.vue';
 import SkeletonCalendar from '~/components/skeletons/SkeletonCalendar.vue';
 
+const { t } = useI18nText()
+
 const tournament = ref('')
 const season = ref('')
 
@@ -50,7 +52,7 @@ const groupedItems = computed(() => {
 
 // Page title
 useHead({
-    title: 'Результати'
+    title: t('matches.results_matches')
 });
 </script>
 
@@ -59,7 +61,7 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <PageTitle title="Результати матчів" wrapper-class="mx-auto text-left mb-0" />
+            <PageTitle :title="t('matches.results_matches')" wrapper-class="mx-auto text-left mb-0" />
             <!-- End Title -->
 
             <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
@@ -89,7 +91,8 @@ useHead({
                 </div>
 
                 <!-- STATE: error -->
-                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                    :details="error?.message || ''" />
 
                 <!-- STATE: success -->
 
@@ -131,7 +134,7 @@ useHead({
                                     <div class="w-1/3 text-center fc">
                                         <img src="assets/images/logo_black.svg" alt="FC Chernigiv"
                                             class="mx-auto w-auto h-[24px] md:h-[48px]" />
-                                        <span class="text-xs md:text-base">ФК Чернiгiв</span>
+                                        <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
                                     </div>
                                     <!-- Score -->
                                     <div class="w-1/3 text-4xl md:text-6xl font-bold text-center">

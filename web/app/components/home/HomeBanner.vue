@@ -2,6 +2,8 @@
 import ErrorState from '~/components/common/ErrorState.vue'
 import { useHomeBanner } from '~/composables/useHomeBanner'
 
+const { t } = useI18nText()
+
 const appConfig = useAppConfig();
 const homeBannerId = appConfig.wp.categories.homeBanner;
 
@@ -30,7 +32,8 @@ const plainExcerpt = computed(() =>
             </div>
 
             <!-- STATE: error -->
-            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                :details="error?.message || ''" />
 
             <!-- STATE: success -->
             <!-- Grid -->
@@ -55,7 +58,7 @@ const plainExcerpt = computed(() =>
                         <div class="mt-2 sm:mt-4">
                             <NuxtLink :to="`/news/${items?.slug}`"
                                 class="py-2 px-8 inline-flex items-center gap-x-2 text-sm font-medium bg-black border border-transparent text-[var(--btn-color)] hover:opacity-75 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">
-                                Детальніше
+                                {{ t('global.more_details') }}
                             </NuxtLink>
                         </div>
                     </div>

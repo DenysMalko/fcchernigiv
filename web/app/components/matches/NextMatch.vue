@@ -3,6 +3,8 @@ import ErrorState from '~/components/common/ErrorState.vue'
 import { useNextMatch } from '~/composables/useNextMatch'
 import SkeletonMatchDetails from '../skeletons/SkeletonMatchDetails.vue';
 
+const { t } = useI18nText()
+
 // Main Data
 const { item, fetching, error } = useNextMatch()
 </script>
@@ -14,7 +16,8 @@ const { item, fetching, error } = useNextMatch()
     </div>
 
     <!-- STATE: error -->
-    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+        :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <!-- Card -->
@@ -23,7 +26,7 @@ const { item, fetching, error } = useNextMatch()
         :to="`/matches/${item?.slug}`">
         <div class="mb-4">
             <h3 class="flex justify-between font-semibold text-black">
-                <span class="flex items-center text-sm sm:text-sm md:text-xl">Наступний матч</span>
+                <span class="flex items-center text-sm sm:text-sm md:text-xl">{{ t('matches.next_match') }}</span>
                 <span class="flex items-center">
                     <Icon name="material-symbols:calendar-month-sharp" size="24" class="w-10 h-10 text-black mr-1" />
                     <div>
@@ -45,7 +48,7 @@ const { item, fetching, error } = useNextMatch()
                 <div class="w-1/3 text-center fc">
                     <img src="assets/images/logo_black.svg" alt="FC Chernigiv"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                    <span class="text-xs md:text-base">ФК Чернiгiв</span>
+                    <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
                 </div>
                 <!-- Score -->
                 <div class="w-1/3 text-4xl md:text-6xl font-bold text-center">-</div>

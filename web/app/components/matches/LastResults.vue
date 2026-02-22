@@ -3,6 +3,8 @@ import ErrorState from '~/components/common/ErrorState.vue'
 import { computed } from 'vue'
 import { useLastResults } from '~/composables/useLastResults'
 
+const { t } = useI18nText()
+
 // Main Data
 const { items, fetching, error } = useLastResults()
 </script>
@@ -20,7 +22,8 @@ const { items, fetching, error } = useLastResults()
     </div>
 
     <!-- STATE: error -->
-    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+        :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <!-- Card -->
@@ -28,12 +31,12 @@ const { items, fetching, error } = useLastResults()
         class="group flex flex-col h-full bg-[var(--header-bg)] border border-[var(--border)] hover:border-transparent hover:shadow-lg hover:shadow-yellow-500/30 focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-4 md:p-6 lg:p-8 dark:hover:border-transparent dark:hover:shadow-black/40 dark:focus:border-transparent dark:focus:shadow-black/40">
         <div class="mb-4">
             <h3 class="flex justify-between font-semibold text-black">
-                <span class="flex items-center text-sm sm:text-sm md:text-xl">Результати матчiв</span>
+                <span class="flex items-center text-sm sm:text-sm md:text-xl">{{ t('matches.results_matches') }}</span>
                 <span class="flex items-center">
                     <Icon name="material-symbols:lists" size="24" class="w-10 h-10 text-black mr-1" />
                     <div>
                         <h5 class="text-xs text-black">
-                            <NuxtLink :to="`/matches/results`">Всi результати</NuxtLink>
+                            <NuxtLink :to="`/matches/results`">{{ t('matches.all_results') }}</NuxtLink>
                         </h5>
                     </div>
                 </span>
@@ -47,7 +50,7 @@ const { items, fetching, error } = useLastResults()
                     `match-box--results match-box--${item?.match?.matchHomeAway?.[0] ?? 'home'}`
                 ]">
                     <div class="basis-2/12 -order-3">{{ useDateFormat(item?.match?.matchDate, 'DD.MM.YYYY') }}</div>
-                    <div class="basis-5/12 px-2 fc">ФК Чернiгiв</div>
+                    <div class="basis-5/12 px-2 fc">{{ t('global.fc_chernigiv') }}</div>
                     <div class="basis-1/12 text-center">{{ item?.match?.matchScore }}</div>
                     <div class="basis-5/12 px-2 op">{{ item?.match?.matchOponent }}</div>
                 </NuxtLink>

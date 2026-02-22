@@ -5,6 +5,8 @@ import { useVideoList } from '~/composables/useVideoList'
 import PageTitle from '~/components/common/PageTitle.vue';
 import SkeletonVideoCard from '~/components/skeletons/SkeletonVideoCard.vue';
 
+const { t } = useI18nText()
+
 // Common logic
 const appConfig = useAppConfig();
 const defaultVideoId = appConfig.wp.categories.video;
@@ -85,7 +87,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 // Page title
 useHead({
-    title: 'Вiдео',
+    title: t('media.video')
 });
 </script>
 
@@ -94,7 +96,7 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <PageTitle title="Вiдео" />
+            <PageTitle :title="t('media.video')" />
             <!-- End Title -->
 
             <!-- STATE: loading -->
@@ -106,7 +108,8 @@ useHead({
             </div>
 
             <!-- STATE: error -->
-            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                :details="error?.message || ''" />
 
             <!-- STATE: success -->
             <!-- Grid -->

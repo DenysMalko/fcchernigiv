@@ -7,6 +7,8 @@ import { useFotoList } from '~/composables/useFotoList'
 import PageTitle from '~/components/common/PageTitle.vue';
 import SkeletonFotoCard from '~/components/skeletons/SkeletonFotoCard.vue';
 
+const { t } = useI18nText()
+
 const appConfig = useAppConfig();
 const route = useRoute();
 const defaultFotoId = appConfig.wp.categories.foto;
@@ -24,7 +26,7 @@ const { items, fetching, error } = useFotoList(categoryIn)
 
 // Page title
 useHead({
-    title: 'Фото',
+    title: t('media.foto')
 });
 </script>
 
@@ -33,7 +35,7 @@ useHead({
         class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
         <div class="w-full text-left">
             <!-- Title -->
-            <PageTitle title="Фото" />
+            <PageTitle :title="t('media.foto')" />
             <!-- End Title -->
 
             <!-- STATE: loading -->
@@ -45,7 +47,8 @@ useHead({
             </div>
 
             <!-- STATE: error -->
-            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                :details="error?.message || ''" />
 
             <!-- STATE: success -->
             <!-- Grid -->
@@ -65,7 +68,7 @@ useHead({
                         <div class="flex mt-4 justify-between items-center">
                             <p
                                 class="inline-flex items-center gap-x-1 text-sm text-[var(--primary)] decoration-2 group-hover:opacity-75 group-focus:underline font-medium">
-                                Фотозвiт
+                                {{ t('media.foto_details') }}
                                 <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round">

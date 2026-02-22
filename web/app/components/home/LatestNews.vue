@@ -5,6 +5,8 @@ import { useDateFormat } from '#imports';
 import SkeletonNewsCard from '../skeletons/SkeletonNewsCard.vue';
 import PageTitle from '../common/PageTitle.vue';
 
+const { t } = useI18nText()
+
 const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
 const heroId = appConfig.wp.categories.hero;
@@ -20,7 +22,7 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 md:p-6 lg:p-8 lg:py-18">
             <div class="w-full text-left">
                 <!-- Title -->
-                <PageTitle title="Останнi новини" />
+                <PageTitle :title="t('news.last_news')" />
                 <!-- End Title -->
 
                 <!-- STATE: Loading -->
@@ -33,7 +35,8 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                 </div>
 
                 <!-- STATE: error -->
-                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                    :details="error?.message || ''" />
 
                 <!-- STATE: success -->
                 <!-- Grid -->
@@ -54,7 +57,7 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                                 <div class="flex mt-4 justify-between items-center">
                                     <p
                                         class="inline-flex items-center gap-x-1 text-sm text-[var(--primary)] decoration-2 group-hover:opacity-75 group-focus:underline font-medium">
-                                        Читати новину
+                                        {{ t('news.read_news') }}
                                         <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24"
                                             height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -62,7 +65,7 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                                         </svg>
                                     </p>
                                     <p class="text-sm text-[var(--primary)]">{{ useDateFormat(post.date, 'DD.MM.YYYY')
-                                        }}</p>
+                                    }}</p>
                                 </div>
                             </div>
                         </NuxtLink>

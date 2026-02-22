@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
 
+const { t } = useI18nText()
+
 const route = useRoute()
 const slug = computed(() => String(route.path ?? ''))
 </script>
@@ -15,21 +17,21 @@ const slug = computed(() => String(route.path ?? ''))
                     `${slug.includes('table') ? 'active' : ''}`
                 ]" id="basic-tabs-item-1" aria-selected="true" data-hs-tab="#basic-tabs-1" aria-controls="basic-tabs-1"
                     role="tab">
-                    Таблиця
+                    {{ t('matches.table') }}
                 </NuxtLink>
                 <NuxtLink :to="`/matches/fixtures`" :class="[
                     'hs-tab-active:font-semibold hs-tab-active:border-[var(--primary)] hs-tab-active:text-[var(--primary)] py-4 px-2 md:px-4 inline-flex items-center gap-x-4 border-b-4 border-transparent text-base whitespace-nowrap text-[var(--primary)] hover:opacity-75 focus:outline-hidden focus:text-[var(--primary)] disabled:opacity-50 disabled:pointer-events-none',
                     `${slug.includes('fixtures') ? 'active' : ''}`
                 ]" id="basic-tabs-item-2" aria-selected="true" data-hs-tab="#basic-tabs-2" aria-controls="basic-tabs-2"
                     role="tab">
-                    Календар
+                    {{ t('matches.calendar') }}
                 </NuxtLink>
                 <NuxtLink :to="`/matches/results`" :class="[
                     'hs-tab-active:font-semibold hs-tab-active:border-[var(--primary)] hs-tab-active:text-[var(--primary)] py-4 px-2 md:px-4 inline-flex items-center gap-x-4 border-b-4 border-transparent text-base whitespace-nowrap text-[var(--primary)] hover:opacity-75 focus:outline-hidden focus:text-[var(--primary)] disabled:opacity-50 disabled:pointer-events-none',
                     `${slug.includes('results') ? 'active' : ''}`
                 ]" id="basic-tabs-item-3" aria-selected="true" data-hs-tab="#basic-tabs-3" aria-controls="basic-tabs-3"
                     role="tab">
-                    Результати
+                    {{ t('matches.results') }}
                 </NuxtLink>
             </nav>
         </div>

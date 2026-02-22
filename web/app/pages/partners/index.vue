@@ -6,6 +6,7 @@ import PageHero from '~/components/common/PageHero.vue'
 import PageContent from '~/components/common/PageContent.vue'
 import SkeletonPageHero from '~/components/skeletons/SkeletonPageHero.vue'
 
+const { t } = useI18nText()
 const uri = computed(() => '/partners/')
 
 // Main data
@@ -19,7 +20,7 @@ const heroBg = computed(() => {
 
 // Page title
 useHead({
-    title: 'Партнери',
+    title: t('partners.title')
 });
 </script>
 
@@ -30,7 +31,8 @@ useHead({
     </div>
 
     <!-- STATE: error -->
-    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+        :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <div v-else>

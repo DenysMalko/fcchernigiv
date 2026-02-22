@@ -9,6 +9,8 @@ import SkeletonMatchDetails from '~/components/skeletons/SkeletonMatchDetails.vu
 import SkeletonPageContent from '~/components/skeletons/SkeletonPageContent.vue'
 import ErrorState from '~/components/common/ErrorState.vue'
 
+const { t } = useI18nText()
+
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
 
@@ -78,7 +80,7 @@ useHead({
                             <div class="w-1/3 text-center fc">
                                 <img src="assets/images/logo_black.svg" alt="FC Chernigiv"
                                     class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                                <span class="text-xs md:text-base">ФК Чернiгiв</span>
+                                <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
                             </div>
                             <!-- Score -->
                             <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{

@@ -4,6 +4,8 @@ import { useSquadList } from '~/composables/useSquadList'
 import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonPlayerCard from '~/components/skeletons/SkeletonPlayerCard.vue'
 
+const { t } = useI18nText()
+
 // Main data
 const { items, fetching, error } = useSquadList()
 
@@ -18,7 +20,7 @@ const splitName = (title: string) => {
 
 // Page title
 useHead({
-    title: 'Склад команди',
+    title: t('team.squad_title'),
 });
 </script>
 
@@ -28,7 +30,7 @@ useHead({
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
             <div class="w-full text-left">
                 <!-- Title -->
-                <PageTitle title="Склад команди" />
+                <PageTitle :title="t('team.squad_title')" />
                 <!-- End Title -->
 
                 <!-- STATE: loading -->
@@ -40,7 +42,8 @@ useHead({
                 </div>
 
                 <!-- STATE: error -->
-                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+                <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                    :details="error?.message || ''" />
 
                 <!-- STATE: success -->
                 <!-- Grid -->
@@ -56,9 +59,9 @@ useHead({
                         <div class="p-4 bg-[var(--header-bg)] flex justify-between">
                             <div>
                                 <h4 class="text-md md:text-lg font-semibold text-black">{{ splitName(post.title).first
-                                }}</h4>
+                                    }}</h4>
                                 <h3 class="text-lg md:text-2xl font-semibold text-black">{{ splitName(post.title).last
-                                }}</h3>
+                                    }}</h3>
                                 <div class="flex mt-4 justify-between items-center">
                                     <p
                                         class="inline-flex items-center gap-x-1 text-sm text-black decoration-2 group-hover:opacity-75 group-focus:underline font-medium">
