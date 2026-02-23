@@ -18,7 +18,7 @@ const isActive = (slug: string) => firstSlug.value === slug
             <NuxtLink to="/news" :class="{ active: isActive('news') }"
                 class="text-base sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75"
                 :aria-current="isActive('news') ? 'page' : undefined" data-slug="news">
-                <span class="menu-item px-1">Новини</span>
+                <span class="menu-item px-1"><span>Новини</span></span>
             </NuxtLink>
 
             <div data-slug="team"
@@ -26,7 +26,7 @@ const isActive = (slug: string) => firstSlug.value === slug
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
-                    Команда
+                    <span>Команда</span>
                 </button>
 
                 <div class="rounded-none hs-dropdown-menu
@@ -67,7 +67,7 @@ const isActive = (slug: string) => firstSlug.value === slug
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
-                    Клуб
+                    <span>Клуб</span>
                 </button>
 
                 <div class="rounded-none hs-dropdown-menu
@@ -123,7 +123,7 @@ const isActive = (slug: string) => firstSlug.value === slug
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
-                    Сезон
+                    <span>Сезон</span>
                 </button>
 
                 <div class="rounded-none hs-dropdown-menu
@@ -164,7 +164,7 @@ const isActive = (slug: string) => firstSlug.value === slug
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
-                    ДЮСШ
+                    <span>ДЮСШ</span>
                 </button>
 
                 <div class="rounded-none hs-dropdown-menu
@@ -271,7 +271,7 @@ const isActive = (slug: string) => firstSlug.value === slug
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
-                    Уболiвальникам
+                    <span>Уболiвальникам</span>
                 </button>
 
                 <div class="rounded-none hs-dropdown-menu
@@ -329,7 +329,7 @@ const isActive = (slug: string) => firstSlug.value === slug
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
-                    Партнерам
+                    <span>Партнерам</span>
                 </button>
 
                 <div class="rounded-none hs-dropdown-menu
