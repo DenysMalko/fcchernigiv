@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePostBySlug } from '~/composables/usePostBySlug'
 import PageHero from '~/components/common/PageHero.vue'
@@ -9,10 +9,12 @@ import SkeletonPageHero from '~/components/skeletons/SkeletonPageHero.vue'
 
 const route = useRoute()
 const appConfig = useAppConfig()
+const requestUrl = useRequestURL()
 const slug = computed(() => String(route.params.slug || ''))
 
 // Main Data
-const { item, fetching, error } = usePostBySlug(slug)
+const { item, fetching, error, ready } = usePostBySlug(slug)
+await ready
 
 const newsId = appConfig.wp.categories.news
 const isNews = computed(() => {
@@ -26,11 +28,51 @@ const heroBg = computed(() => {
     return url ? `url(${url})` : `url(/assets/images/title.jpg)`
 })
 
-// Page title
+const plainText = (value?: string | null) =>
+    (value ?? '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+
+const seoDescription = computed(() => {
+    const fromExcerpt = plainText(item.value?.excerpt)
+    if (fromExcerpt) return fromExcerpt
+
+    const fromContent = plainText(item.value?.content)
+    if (fromContent) return fromContent.slice(0, 180)
+
+    return 'Новини ФК Чернiгiв'
+})
+
+const canonicalUrl = computed(() => {
+    return new URL(`/news/${slug.value}`, requestUrl.origin).toString()
+})
+
+watch([fetching, error, item], ([isFetching, currentError, currentItem]) => {
+    if (!isFetching && !currentError && !currentItem) {
+        throw createError({
+            statusCode: 404,
+            statusMessage: 'Новину не знайдено'
+        })
+    }
+}, { immediate: true })
+
+// Page title + SEO
 const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
 useHead({
-    title: pageTitle
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
 });
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription,
+    ogType: 'article',
+    ogImage: () => item.value?.featuredImage?.node?.sourceUrl || undefined
+})
 </script>
 
 <template>

@@ -12,17 +12,21 @@ const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
 
 // Main Data
-const { items, fetching, error, hasNextPage, loadMore } = useNewsList([newsId])
+const { items, fetching, error, hasNextPage, loadMore, ready } = useNewsList([newsId])
+await ready
 
 // Load more news
 const savedY = ref<number | null>(null)
 
 function onLoadMore() {
-    savedY.value = window.scrollY
+    if (import.meta.client) {
+        savedY.value = window.scrollY
+    }
     loadMore()
 }
 
 watch(fetching, async (isFetching) => {
+    if (!import.meta.client) return
     if (!isFetching && savedY.value !== null) {
         await nextTick()
         window.scrollTo({ top: savedY.value, behavior: 'auto' })

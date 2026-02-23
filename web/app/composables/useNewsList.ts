@@ -42,6 +42,7 @@ export function useNewsList(categoryIn: number[] = [2]) {
             after: after.value
         }))
     })
+    const ready = result.then(() => undefined)
 
     watch(
         () => result.data.value,
@@ -76,6 +77,7 @@ export function useNewsList(categoryIn: number[] = [2]) {
         fetching: result.fetching,
         error: result.error,
         hasNextPage,
-        loadMore
+        loadMore,
+        ready
     }
 }
