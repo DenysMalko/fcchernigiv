@@ -17,8 +17,9 @@ export function usePageByUri(uri: Ref<string>) {
         query: PageByUri,
         variables: computed(() => ({ uri: uri.value }))
     })
+    const ready = result.then(() => undefined)
 
     const item = computed(() => result.data.value?.page ?? null)
 
-    return { item, fetching: result.fetching, error: result.error }
+    return { item, fetching: result.fetching, error: result.error, ready }
 }

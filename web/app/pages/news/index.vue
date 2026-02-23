@@ -13,7 +13,9 @@ const newsId = appConfig.wp.categories.news;
 
 // Main Data
 const { items, fetching, error, hasNextPage, loadMore, ready } = useNewsList([newsId])
-await ready
+if (import.meta.server) {
+    await ready
+}
 
 // Load more news
 const savedY = ref<number | null>(null)

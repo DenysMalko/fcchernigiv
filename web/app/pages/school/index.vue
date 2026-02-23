@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { usePageByUri } from '~/composables/usePageByUri'
 import PageHero from '~/components/common/PageHero.vue'
 import PageContent from '~/components/common/PageContent.vue'
 import SkeletonPageHero from '~/components/skeletons/SkeletonPageHero.vue'
 
 const { t } = useI18nText()
+const requestUrl = useRequestURL()
 
 const uri = computed(() => '/school/')
 
 // Main data
-const { item, fetching, error } = usePageByUri(uri)
+const { item, fetching, error, ready } = usePageByUri(uri)
+if (import.meta.server) {
+    await ready
+}
 
 // Page hero
 const heroBg = computed(() => {
@@ -19,10 +23,43 @@ const heroBg = computed(() => {
     return url ? `url(${url})` : `url(/assets/images/title.jpg)`
 })
 
-// Page title
+const plainText = (value?: string | null) =>
+    (value ?? '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+
+const seoDescription = computed(() => {
+    const fromContent = plainText(item.value?.content)
+    if (fromContent) return fromContent.slice(0, 180)
+    return 'Сторінка ФК Чернiгiв'
+})
+
+const canonicalUrl = new URL('/school', requestUrl.origin).toString()
+
+watch([fetching, error, item], ([isFetching, currentError, currentItem]) => {
+    if (!isFetching && !currentError && !currentItem) {
+        throw createError({
+            statusCode: 404,
+            statusMessage: 'Сторінку не знайдено'
+        })
+    }
+}, { immediate: true })
+
+const pageTitle = computed(() => item.value?.title || t('school.title'))
 useHead({
-    title: t('school.title'),
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
 });
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription,
+    ogImage: () => item.value?.featuredImage?.node?.sourceUrl || undefined
+})
 </script>
 
 <template>

@@ -14,7 +14,9 @@ const slug = computed(() => String(route.params.slug || ''))
 
 // Main Data
 const { item, fetching, error, ready } = usePostBySlug(slug)
-await ready
+if (import.meta.server) {
+    await ready
+}
 
 const newsId = appConfig.wp.categories.news
 const isNews = computed(() => {
