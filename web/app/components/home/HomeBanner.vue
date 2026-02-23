@@ -39,7 +39,9 @@ const plainExcerpt = computed(() =>
             <!-- Grid -->
             <div v-else class="md:grid md:grid-cols-2 md:items-center md:gap-12 xl:gap-32">
                 <div>
-                    <img :src="items?.featuredImage?.node?.sourceUrl" :alt="items?.featuredImage?.node?.altText" />
+                    <NuxtImg :src="items?.featuredImage?.node?.sourceUrl"
+                        :alt="items?.featuredImage?.node?.altText || items?.title"
+                        sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" />
                 </div>
                 <!-- End Col -->
 
@@ -57,7 +59,7 @@ const plainExcerpt = computed(() =>
                         <!-- End Title -->
                         <div class="mt-2 sm:mt-4">
                             <NuxtLink :to="`/news/${items?.slug}`"
-                                class="py-2 px-8 inline-flex items-center gap-x-2 text-sm font-medium bg-black border border-transparent text-[var(--btn-color)] hover:opacity-75 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">
+                                class="bg-[var(--black)] text-[var(--btn-color-alt)] py-2 px-8 inline-flex items-center gap-x-2 text-sm font-medium  border border-transparent hover:opacity-75 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">
                                 {{ t('global.more_details') }}
                             </NuxtLink>
                         </div>

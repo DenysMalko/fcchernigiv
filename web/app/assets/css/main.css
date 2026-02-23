@@ -2,16 +2,16 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: "DinPro";
-    src: url("/fonts/DINPro.woff2") format("woff2");
-    font-weight: 400;
+    font-family: "BalemonoVariable";
+    src: url("/fonts/BalemonoVariable-Regular.woff2") format("woff2");
+    font-weight: 100 900;
     font-style: normal;
     font-display: block;
 }
 
 @theme {
     --color-yellow: #ffd100;
-    --default-font-family: "DinPro", ui-sans-serif, system-ui, -apple-system, " Segoe UI",
+    --default-font-family: "BalemonoVariable", ui-sans-serif, system-ui, -apple-system, " Segoe UI",
         Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
         "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
@@ -32,7 +32,10 @@
     --border: #ffd100;
     --header-bg: #ffd100;
     --btn-color: #ffd100;
+    --btn-color-alt: #fff;
     --skeleton: #717171;
+    --black: #000;
+    --yellow: #ffd100;
 }
 
 /* Тёмная тема — переопределяем токены */
@@ -49,7 +52,10 @@ html.dark {
     --border: #71717b;
     --header-bg: #717171;
     --btn-color: #717171;
+    --btn-color-alt: #ffd100;
     --skeleton: #717171;
+    --black: #000;
+    --yellow: #ffd100;
 }
 
 html,

@@ -4,6 +4,8 @@ import { onMounted, watch, nextTick } from 'vue'
 import { useHeroCarousel } from '#imports'
 import SkeletonHomeHero from '../skeletons/SkeletonHomeHero.vue'
 
+const { t } = useI18nText()
+
 const appConfig = useAppConfig()
 const heroId = appConfig.wp.categories.hero
 
@@ -52,7 +54,8 @@ watch(
     </div>
 
     <!-- STATE: error -->
-    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+        :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <!-- Slider -->
@@ -82,8 +85,8 @@ watch(
                                     <span class="block text-black text-sm text-2xl md:text-3xl">{{ post.title }}</span>
                                     <div class="mt-2 sm:mt-4">
                                         <NuxtLink :to="`/news/${post.slug}`"
-                                            class="py-2 px-8 inline-flex items-center gap-x-2 text-sm font-medium bg-black border border-transparent text-[var(--btn-color))] hover:opacity-75 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">
-                                            Читати новину
+                                            class="bg-[var(--black)] text-[var(--btn-color-alt)] py-2 px-8 inline-flex items-center gap-x-2 text-sm font-medium border border-transparent hover:opacity-75 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">
+                                            {{ t('news.read_news') }}
                                         </NuxtLink>
                                     </div>
                                 </div>

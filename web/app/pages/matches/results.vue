@@ -103,7 +103,7 @@ useHead({
                     <NuxtLink v-for="item in group.items" :key="item.id" :to="`/matches/${item?.slug}`"
                         class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
                         <div
-                            class="grid grid-cols-2 md:grid-cols-3 lg:flex lg:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
+                            class="grid grid-cols-2 xl:flex xl:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
                             <div class="flex items-center">
                                 <span class="border-r pr-4">
                                     <span v-if="item?.match?.matchHomeAway[0] == 'home'">Д</span>
@@ -119,13 +119,22 @@ useHead({
                             </div>
 
                             <div class="flex items-start justify-center flex-col">
-                                <span class="text-xl">{{ item?.match?.matchTime?.slice(0, 5) }}</span>
-                                <span class="text-xs uppercase whitespace-nowrap">
-                                    {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' })
-                                    }}</span>
+                                <span
+                                    class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 p-1 text-xl">
+                                    <span class="inline-block transform skew-3">
+                                        {{ item?.match?.matchTime?.slice(0, 5) }}
+                                    </span>
+                                </span>
+                                <span
+                                    class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 text-xs uppercase whitespace-nowrap p-1">
+                                    <span class="inline-block transform skew-3">
+                                        {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' })
+                                        }}
+                                    </span>
+                                </span>
                             </div>
 
-                            <div class="flex gap-4 md:min-w-md">
+                            <div class="flex gap-4 xl:min-w-md">
                                 <div :class="[
                                     'flex justify-between text-black w-full',
                                     `match-box--${item?.match?.matchHomeAway?.[0] ?? 'home'}`
@@ -134,11 +143,15 @@ useHead({
                                     <div class="w-1/3 text-center fc">
                                         <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                                             class="mx-auto w-auto h-[24px] md:h-[48px]" />
-                                        <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
+                                        <span class="text-xs md:text-base inline-block">{{ t('global.fc_chernigiv')
+                                        }}</span>
                                     </div>
                                     <!-- Score -->
-                                    <div class="w-1/3 text-4xl md:text-6xl font-bold text-center">
-                                        {{ item?.match?.matchScore }}
+                                    <div
+                                        class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 w-1/3 text-2xl md:text-6xl font-bold text-center flex align-middle justify-center items-center">
+                                        <span class="inline-block transform skew-3">
+                                            {{ item?.match?.matchScore }}
+                                        </span>
                                     </div>
                                     <!-- Oponent -->
                                     <div class="w-1/3 text-center op">
@@ -150,7 +163,7 @@ useHead({
                                             :alt="item?.match?.matchOponent"
                                             class="mx-auto w-auto h-[48px] md:h-[96px]" />
                                         <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                 </div>
                             </div>

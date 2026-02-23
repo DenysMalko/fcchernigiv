@@ -40,11 +40,20 @@ const { items: footerMenu } = useMenu('Footer Menu');
 
                 <!-- Social Brands -->
                 <div class="text-center xl:text-end mb-4 sm:mb-0">
+
                     <NuxtLink target="_blank" :to="`${siteSettings?.socialLinkInstagrm}`"
                         class="size-10 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent focus:outline-hidden disabled:opacity-50 disabled:pointer-events-none"
                         aria-label="ФК Чернiгiв instagram">
                         <span class="inline-flex">
                             <Icon name="entypo-social:instagram" size="24" class="w-10 h-10 text-[var(--primary)]" />
+                        </span>
+                    </NuxtLink>
+
+                    <NuxtLink target="_blank" :to="`${siteSettings?.socialLinkInstagrm}`"
+                        class="size-10 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-full border border-transparent focus:outline-hidden disabled:opacity-50 disabled:pointer-events-none"
+                        aria-label="ФК Чернiгiв youtube">
+                        <span class="inline-flex">
+                            <Icon name="entypo-social:youtube" size="24" class="w-10 h-10 text-[var(--primary)]" />
                         </span>
                     </NuxtLink>
 

@@ -3,7 +3,7 @@ import { gql } from 'graphql-tag'
 const LastResults = gql`
     query LastResults {
         matchesUnit(
-            first: 6
+            first: 5
             where: {
                 metaQuery: {
                     metaArray: {

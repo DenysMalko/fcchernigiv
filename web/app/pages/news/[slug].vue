@@ -40,7 +40,8 @@ useHead({
     </div>
 
     <!-- STATE: error -->
-    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+        :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <div v-else>
@@ -65,7 +66,14 @@ useHead({
                                                     class="flex gap-2 items-center relative pe-6 last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:end-2 before:-translate-y-1/2 before:size-1 before:bg-gray-300 before:rounded-full dark:text-[var(--primary)]">
                                                     <Icon name="material-symbols:calendar-clock-outline-sharp" size="24"
                                                         class="w-10 h-10 text-[var(--primary)]" />
-                                                    {{ useDateFormat(item?.date, 'DD.MM.YYYY', { locales: 'uk' }) }}
+                                                    <span
+                                                        class="bg-[var(--yellow)] text-[var(--black)] inline-block transform -skew-3 py-1 px-2 text-sm">
+                                                        <span class="inline-block transform skew-3">
+                                                            {{ useDateFormat(item?.date, 'DD.MM.YYYY', {
+                                                                locales: 'uk'
+                                                            }) }}
+                                                        </span>
+                                                    </span>
                                                 </li>
                                             </ul>
                                         </div>

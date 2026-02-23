@@ -61,10 +61,15 @@ useHead({
                                 <Icon name="material-symbols:calendar-month-sharp" size="24"
                                     class="w-10 h-10 text-black mr-1" />
                                 <div>
-                                    <h5 class="text-xs text-black uppercase">
-                                        {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' })
-                                        }} - {{
-                                            item?.match?.matchTime?.slice(0, 5) }}
+                                    <h5
+                                        class="-skew-3 bg-[var(--black)] text-[var(--btn-color-alt)] text-xs uppercase px-3 py-1">
+                                        <span class="skew-3 inline-block">
+                                            {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', {
+                                                locales: 'uk'
+                                            })
+                                            }} - {{ item?.match?.matchTime?.slice(0, 5) }}
+                                        </span>
+
                                     </h5>
                                 </div>
                             </span>
@@ -80,12 +85,15 @@ useHead({
                             <div class="w-1/3 text-center fc">
                                 <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                                     class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                                <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
+                                <span class="text-xs md:text-base inline-block">{{ t('global.fc_chernigiv') }}</span>
                             </div>
                             <!-- Score -->
-                            <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{
-                                item?.match?.matchScore
-                                }}</div>
+                            <div
+                                class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 w-1/3 text-2xl md:text-6xl font-bold text-center content-center">
+                                <span class="inline-block transform skew-3">
+                                    {{ item?.match?.matchScore }}
+                                </span>
+                            </div>
                             <!-- Oponent -->
                             <div class="w-1/3 text-center op">
                                 <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"

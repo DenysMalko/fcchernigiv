@@ -29,7 +29,8 @@ useHead({
         </div>
 
         <!-- STATE: error -->
-        <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+        <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+            :details="error?.message || ''" />
 
         <!-- STATE: success -->
         <div v-else
@@ -55,8 +56,11 @@ useHead({
                                 <div class="flex items-end gap-x-1.5">
                                     <Icon name="mingcute:birthday-2-fill" size="24"
                                         class="w-10 h-10 text-[var(--primary)]" />
-                                    <span class="font-medium text-sm text-[var(--primary)]">
-                                        {{ useDateFormat(item?.staff.staffBirthday, 'DD.MM.YYYY') }}
+                                    <span
+                                        class="bg-[var(--yellow)] text-[var(--black)] font-medium text-sm -skew-3 px-2">
+                                        <span class="transform skew-3 inline-block">
+                                            {{ useDateFormat(item?.staff.staffBirthday, 'DD.MM.YYYY') }}
+                                        </span>
                                     </span>
                                 </div>
                             </div>

@@ -69,7 +69,12 @@ useHead({
                                     </p>
                                 </div>
                             </div>
-                            <div class="text-2xl lg:text-4xl text-black">{{ post.player.playerNumber }}</div>
+                            <div class="text-2xl lg:text-4xl text-black">
+                                <span
+                                    class="bg-[var(--black)] text-[var(--btn-color-alt)] transform inline-block -skew-3 py-2 px-3 italic">
+                                    {{ post.player.playerNumber }}
+                                </span>
+                            </div>
                         </div>
                     </NuxtLink>
                     <!-- End Card -->

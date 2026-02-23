@@ -3,7 +3,7 @@ import ErrorState from '~/components/common/ErrorState.vue'
 import { useSquadBySlug } from '~/composables/useSquadBySlug'
 import { useRoute } from 'vue-router'
 import { useDateFormat } from '#imports';
-import PageTitle from '~/components/common/PageTitle.vue';
+import PageTitlePlayer from '~/components/common/PageTitlePlayer.vue';
 import PageContent from '~/components/common/PageContent.vue'
 import SkeletonUnitCard from '~/components/skeletons/SkeletonUnitCard.vue'
 
@@ -29,14 +29,23 @@ useHead({
         </div>
 
         <!-- STATE: error -->
-        <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+        <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+            :details="error?.message || ''" />
 
         <!-- STATE: success -->
         <div v-else
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
             <div class="w-full text-left">
                 <!-- Title -->
-                <PageTitle :title="`${item?.title} - ${item?.player.playerNumber}`" />
+
+                <PageTitlePlayer>
+                    <span>{{ item?.title }}</span>
+                    <span class="mx-2">-</span>
+                    <span
+                        class="bg-[var(--yellow)] text-[var(--black)] px-2 py-1 italic -skew-3 transform inline-block">
+                        <span class="skew-3 transform inline-block">{{ item?.player?.playerNumber }}</span>
+                    </span>
+                </PageTitlePlayer>
                 <!-- End Title -->
 
                 <!-- Blog Article -->
@@ -56,8 +65,11 @@ useHead({
                                     <div class="flex items-end gap-x-1.5">
                                         <Icon name="mingcute:birthday-2-fill" size="24"
                                             class="w-10 h-10 text-[var(--primary)]" />
-                                        <span class="font-medium text-sm text-[var(--primary)]">
-                                            {{ useDateFormat(item?.player.playerBirthday, 'DD.MM.YYYY') }}
+                                        <span
+                                            class="bg-[var(--yellow)] text-[var(--black)] font-medium text-sm -skew-3 px-2">
+                                            <span class="transform skew-3 inline-block">
+                                                {{ useDateFormat(item?.player.playerBirthday, 'DD.MM.YYYY') }}
+                                            </span>
                                         </span>
                                     </div>
                                 </div>

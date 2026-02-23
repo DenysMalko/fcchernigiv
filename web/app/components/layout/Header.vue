@@ -61,7 +61,7 @@ import ThemeToggle from '~/components/common/ThemeToggle.vue';
                         <img src="assets/images/logos/logo_star_life_black.svg" alt="Star Life"
                             class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0" />
                         <!-- Collar logo -->
-                        <img src="assets/images/logos/logo_collar_black.svg" alt="Star Life"
+                        <img src="assets/images/logos/logo_collar_black.svg" alt="Collar"
                             class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0" />
                     </div>
                     <!-- Theme Switcher -->

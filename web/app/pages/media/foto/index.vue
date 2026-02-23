@@ -58,8 +58,12 @@ useHead({
                     class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] mb-4 pb-4 md:pb-6 lg:pb-8"
                     href="/media/foto/gallery-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
-                        <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
-                            :src="post.featuredImage?.node?.sourceUrl" alt="Blog Image">
+                        <NuxtImg
+                            class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
+                            :src="post.featuredImage?.node?.sourceUrl"
+                            :alt="post.featuredImage?.node?.altText || post.title"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy"
+                            decoding="async" />
                     </div>
 
                     <div class="mt-4 md:mt-6 lg:mt-8">
@@ -75,7 +79,12 @@ useHead({
                                     <path d="m9 18 6-6-6-6" />
                                 </svg>
                             </p>
-                            <p class="text-sm text-[var(--primary)]">{{ useDateFormat(post.date, 'DD.MM.YYYY') }}</p>
+                            <p
+                                class="transform -skew-3 bg-[var(--yellow)] px-3 text-black text-sm text-[var(--primary)]">
+                                <span class="transform skew-3 inline-block">
+                                    {{ useDateFormat(post.date, 'DD.MM.YYYY') }}
+                                </span>
+                            </p>
                         </div>
                     </div>
                 </NuxtLink>

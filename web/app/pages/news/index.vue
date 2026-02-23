@@ -73,14 +73,21 @@ useHead({
                         <div class="flex mt-4 justify-between items-center">
                             <p
                                 class="inline-flex items-center gap-x-1 text-sm text-[var(--primary)] decoration-2 group-hover:opacity-75 group-focus:underline font-medium">
-                                Читати новину
+                                {{ t('news.read_news') }}
                                 <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="m9 18 6-6-6-6" />
                                 </svg>
                             </p>
-                            <p class="text-sm text-[var(--primary)]">{{ useDateFormat(post.date, 'DD.MM.YYYY') }}</p>
+                            <p
+                                class="transform -skew-3 bg-[var(--yellow)] px-3 text-black text-sm text-[var(--primary)]">
+                                <span class="transform skew-3 inline-block">
+                                    {{
+                                        useDateFormat(post.date, 'DD.MM.YYYY')
+                                    }}
+                                </span>
+                            </p>
                         </div>
                     </div>
                 </NuxtLink>

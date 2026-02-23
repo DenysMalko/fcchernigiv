@@ -45,9 +45,12 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                         <!-- Card -->
                         <NuxtLink :to="`/news/${post.slug}`" class="focus:outline-hidden">
                             <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
-                                <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
+                                <NuxtImg
+                                    class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
                                     :src="post.featuredImage?.node?.sourceUrl"
-                                    :alt="post.featuredImage?.node?.altText" />
+                                    :alt="post.featuredImage?.node?.altText || post.title"
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy"
+                                    decoding="async" />
                             </div>
 
                             <div class="mt-4 md:mt-6 lg:mt-8">
@@ -64,8 +67,13 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                                             <path d="m9 18 6-6-6-6" />
                                         </svg>
                                     </p>
-                                    <p class="text-sm text-[var(--primary)]">{{ useDateFormat(post.date, 'DD.MM.YYYY')
-                                    }}</p>
+                                    <p class="bg-[var(--yellow)] text-[var(--black)] transform -skew-3 px-3 text-sm">
+                                        <span class="transform skew-3 inline-block">
+                                            {{
+                                                useDateFormat(post.date, 'DD.MM.YYYY')
+                                            }}
+                                        </span>
+                                    </p>
                                 </div>
                             </div>
                         </NuxtLink>

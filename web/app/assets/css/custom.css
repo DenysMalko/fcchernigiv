@@ -177,3 +177,8 @@
     opacity: 0;
     transform: translateY(4px);
 }
+
+/* Main menu */
+.active .menu-item {
+    @apply transform -skew-3 bg-[var(--black)] inline-block text-[var(--btn-color-alt)]
+}

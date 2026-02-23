@@ -29,9 +29,11 @@ const { item, fetching, error } = useLastMatch()
                 <span class="flex items-center">
                     <Icon name="material-symbols:calendar-month-sharp" size="24" class="w-10 h-10 text-black mr-1" />
                     <div>
-                        <h5 class="text-xs text-black uppercase">
-                            {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' }) }} - {{
-                                item?.match?.matchTime?.slice(0, 5) }}
+                        <h5 class="bg-[var(--black)] text-[var(--btn-color-alt)] text-xs uppercase px-3 py-1 -skew-3">
+                            <span class="skew-3 inline-block">
+                                {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' }) }} - {{
+                                    item?.match?.matchTime?.slice(0, 5) }}
+                            </span>
                         </h5>
                     </div>
                 </span>
@@ -47,17 +49,22 @@ const { item, fetching, error } = useLastMatch()
                 <div class="w-1/3 text-center fc">
                     <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                    <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
+                    <span class="text-xs md:text-base inline-block">{{ t('global.fc_chernigiv') }}</span>
                 </div>
                 <!-- Score -->
-                <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{ item?.match?.matchScore
-                    }}</div>
+                <div
+                    class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 w-1/3 text-2xl md:text-6xl font-bold text-center content-center">
+                    <span class="inline-block transform skew-3">
+                        {{ item?.match?.matchScore }}
+                    </span>
+                </div>
                 <!-- Oponent -->
                 <div class="w-1/3 text-center op">
-                    <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
+                    <NuxtImg v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
                         class="mx-auto w-auto h-[48px] md:h-[96px]"
                         :src="item?.match?.matchOponentLogo?.node?.sourceUrl"
-                        :alt="item?.match?.matchOponentLogo?.node?.altText" />
+                        :alt="item?.match?.matchOponentLogo?.node?.altText || item?.match?.matchOponent" sizes="96px"
+                        loading="lazy" decoding="async" />
                     <img v-else src="assets/images/logos/shield.svg" :alt="item?.match?.matchOponent"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
                     <span class="text-xs md:text-base block">{{ item?.match?.matchOponent }}</span>

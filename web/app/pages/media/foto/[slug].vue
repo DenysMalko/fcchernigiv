@@ -97,8 +97,9 @@ useHead({
                     <div v-for="(column, columnIndex) in galleryColumns" :key="columnIndex" class="space-y-2">
                         <button v-for="(img, index) in column" :key="img.full || index"
                             class="group cursor-pointer overflow-hidden" type="button" @click="openModal(img.full)">
-                            <img class="group-hover:scale-105 transition-transform duration-500 ease-in-out w-full h-auto object-cover"
-                                :src="img.thumb" :alt="img.alt" />
+                            <NuxtImg class="group-hover:scale-105 transition-transform duration-500 ease-in-out w-full h-auto object-cover"
+                                :src="img.thumb" :alt="img.alt || 'Фото'" sizes="(max-width: 640px) 50vw, 25vw"
+                                loading="lazy" decoding="async" />
                         </button>
                     </div>
                 </div>
