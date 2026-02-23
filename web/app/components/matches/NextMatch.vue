@@ -58,8 +58,8 @@ const { item, fetching, error } = useNextMatch()
                         class="mx-auto w-auto h-[48px] md:h-[96px]"
                         :src="item?.match?.matchOponentLogo?.node?.sourceUrl"
                         :alt="item?.match?.matchOponentLogo?.node?.altText" />
-                    <Icon v-else name="simple-icons:bitwarden" size="100"
-                        class="mx-auto w-auto h-[48px] md:h-[96px] text-black mr-1" />
+                    <img v-else src="assets/images/logos/shield.svg" :alt="item?.match?.matchOponent"
+                        class="mx-auto w-auto h-[48px] md:h-[96px]" />
                     <span class="text-xs md:text-base">{{ item?.match?.matchOponent }}</span>
                 </div>
             </div>

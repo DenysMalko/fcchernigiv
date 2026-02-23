@@ -146,10 +146,11 @@ useHead({
                                             class="mx-auto w-auto h-[24px] md:h-[48px]"
                                             :src="item?.match?.matchOponentLogo?.node?.sourceUrl"
                                             :alt="item?.match?.matchOponentLogo?.node?.altText" />
-                                        <Icon v-else name="simple-icons:bitwarden" size="48"
-                                            class="mx-auto w-auto h-[24px] md:h-[48px] text-black mr-1" />
+                                        <img v-else src="assets/images/logos/shield.svg"
+                                            :alt="item?.match?.matchOponent"
+                                            class="mx-auto w-auto h-[48px] md:h-[96px]" />
                                         <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                 </div>
                             </div>
