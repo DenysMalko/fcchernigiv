@@ -3,7 +3,8 @@
         <div class="h-8 md:h-12 bg-[var(--skeleton)] w-48 md:w-96 animate-pulse"></div>
         <div class="max-w-5xl pt-6 lg:pt-10 pb-12 mx-auto">
             <div class="grid md:grid-cols-2 gap-4 md:gap-8 xl:gap-20 md:items-top mb-4 md:mb-6 lg:mb-8">
-                <div class="h-[80dvh] flex items-center justify-center bg-[var(--skeleton)] rounded-base animate-pulse">
+                <div
+                    class="h-[64dvh] md:h-[80dvh] flex items-center justify-center bg-[var(--skeleton)] rounded-base animate-pulse">
                     <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
                 </div>
                 <div class="relative ms-4">

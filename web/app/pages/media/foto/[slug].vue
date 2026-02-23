@@ -85,14 +85,15 @@ useHead({
             </div>
 
             <!-- STATE: error -->
-            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+            <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+                :details="error?.message || ''" />
 
             <!-- Gallery -->
             <div v-else class="mx-auto">
                 <!-- Title -->
                 <PageTitle :title="item?.title" />
 
-                <div class="grid grid-cols-4 gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div v-for="(column, columnIndex) in galleryColumns" :key="columnIndex" class="space-y-2">
                         <button v-for="(img, index) in column" :key="img.full || index"
                             class="group cursor-pointer overflow-hidden" type="button" @click="openModal(img.full)">

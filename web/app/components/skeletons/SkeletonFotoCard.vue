@@ -1,5 +1,6 @@
 <template>
-    <div role="status" class="flex items-center justify-center h-82 bg-[var(--skeleton)] rounded-base animate-pulse">
+    <div role="status"
+        class="flex items-center justify-center h-48 md:h-82 bg-[var(--skeleton)] rounded-base animate-pulse">
         <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
         <span class="sr-only">завантаження...</span>
     </div>
