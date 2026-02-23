@@ -20,7 +20,7 @@ import ThemeToggle from '~/components/common/ThemeToggle.vue';
                     <div class="flex items-center justify-between w-full">
                         <NuxtLink to="/" class="flex-none font-bold text-lg text-[var(--primary)] py-2 sm:p-2"
                             aria-label="FC Chernigiv">
-                            <img src="assets/images/logo_black.svg" alt="FC Chernigiv"
+                            <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                                 class="w-[48px] lg:w-[96px] h-auto [.is-sticky_&]:sm:w-[42px] transition-[width] duration-300 ease-out" />
                         </NuxtLink>
                         <div class="sm:hidden flex">
@@ -58,10 +58,10 @@ import ThemeToggle from '~/components/common/ThemeToggle.vue';
                     <div
                         class="partners hidden xl:inline-flex items-center gap-3 px-4 border-x border-black flex-none whitespace-nowrap">
                         <!-- StarLife logo -->
-                        <img src="assets/images/logo_star_life_black.svg" alt="Star Life"
+                        <img src="assets/images/logos/logo_star_life_black.svg" alt="Star Life"
                             class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0" />
                         <!-- Collar logo -->
-                        <img src="assets/images/logo_collar_black.svg" alt="Star Life"
+                        <img src="assets/images/logos/logo_collar_black.svg" alt="Star Life"
                             class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0" />
                     </div>
                     <!-- Theme Switcher -->

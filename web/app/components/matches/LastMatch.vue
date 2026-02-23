@@ -45,13 +45,13 @@ const { item, fetching, error } = useLastMatch()
             ]">
                 <!-- FC Chernigiv -->
                 <div class="w-1/3 text-center fc">
-                    <img src="assets/images/logo_black.svg" alt="FC Chernigiv"
+                    <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
                     <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
                 </div>
                 <!-- Score -->
                 <div class="w-1/3 text-4xl md:text-6xl font-bold text-center content-center">{{ item?.match?.matchScore
-                }}</div>
+                    }}</div>
                 <!-- Oponent -->
                 <div class="w-1/3 text-center op">
                     <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"

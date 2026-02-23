@@ -132,7 +132,7 @@ useHead({
                                 ]">
                                     <!-- FC Chernigiv -->
                                     <div class="w-1/3 text-center fc">
-                                        <img src="assets/images/logo_black.svg" alt="FC Chernigiv"
+                                        <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                                             class="mx-auto w-auto h-[24px] md:h-[48px]" />
                                         <span class="text-xs md:text-base">{{ t('global.fc_chernigiv') }}</span>
                                     </div>
@@ -150,7 +150,7 @@ useHead({
                                             :alt="item?.match?.matchOponent"
                                             class="mx-auto w-auto h-[48px] md:h-[96px]" />
                                         <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                            }}</span>
+                                        }}</span>
                                     </div>
                                 </div>
                             </div>
