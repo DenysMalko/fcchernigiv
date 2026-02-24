@@ -12,7 +12,7 @@ const isActive = (slug: string) => firstSlug.value === slug
 
 <template>
     <div id="hs-navbar-basic-usage"
-        class="px-2 sm:px-0 lg:px-2 hidden hs-collapse overflow-hidden transition-all duration-300 basis-full sm:basis-auto sm:block sm:grow-0"
+        class="px-2 sm:px-0 hidden hs-collapse overflow-hidden transition-all duration-300 basis-full sm:basis-auto sm:block sm:grow-0"
         aria-labelledby="hs-navbar-basic-usage-collapse">
         <div class="flex flex-col gap-y-3 sm:gap-y-0 my-5 sm:flex-row sm:items-center sm:justify-end sm:my-0 lg:ps-4">
             <NuxtLink to="/news" :class="{ active: isActive('news') }"

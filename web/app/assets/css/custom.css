@@ -161,11 +161,6 @@
     overflow-anchor: none;
 }
 
-/* Color Switcher */
-.color-switcher {
-    min-width: 48px;
-}
-
 /* Video page */
 .fade-enter-active,
 .fade-leave-active {
