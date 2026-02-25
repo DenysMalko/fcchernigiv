@@ -12,6 +12,7 @@ export function useSiteSponsors() {
     const result = useQuery<{ page: SiteSponsors | null }>({
         query: SITE_SPONSORS
     })
+    // const ready = result.then(() => undefined)
 
     const data = computed(() => result.data.value?.page ?? null)
 

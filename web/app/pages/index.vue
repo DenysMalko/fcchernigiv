@@ -4,9 +4,22 @@ import LatestNews from '~/components/home/LatestNews.vue';
 import HomeBanner from '~/components/home/HomeBanner.vue';
 import MatchCenter from '~/components/matches/MatchCenter.vue';
 
-// Page title
+const requestUrl = useRequestURL()
+const pageTitle = 'Головна'
+const seoDescription = 'Офіційний сайт ФК Чернiгiв: новини, матчі, команда, турнірні таблиці та медіа.'
+const canonicalUrl = new URL('/', requestUrl.origin).toString()
+
 useHead({
-    title: 'Головна',
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

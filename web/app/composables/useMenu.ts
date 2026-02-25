@@ -29,12 +29,14 @@ export function useMenu(
         query: SITE_MENU,
         variables: { menuSlug }
     })
+    const ready = result.then(() => undefined)
 
     const items = computed(() => result.data.value?.menus?.edges.flatMap(menuEdge => menuEdge.node.menuItems.edges.map(itemEdge => itemEdge.node)) ?? [])
 
     return {
         items,
         fetching: result.fetching,
-        error: result.error
+        error: result.error,
+        ready
     }
 }

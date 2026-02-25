@@ -7,6 +7,12 @@ const FotoBySlug = gql`
       slug
       title
       content
+      featuredImage {
+        node {
+          sourceUrl
+          altText
+        }
+      }
     }
   }
 `

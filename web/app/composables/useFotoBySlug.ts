@@ -8,6 +8,7 @@ export type Post = {
     slug: string
     title: string
     content: string
+    featuredImage?: { node?: { sourceUrl: string; altText?: string } } | null
 }
 
 export function useFotoBySlug(slug: Ref<string>) {
@@ -15,8 +16,9 @@ export function useFotoBySlug(slug: Ref<string>) {
         query: PostBySlug,
         variables: computed(() => ({ slug: slug.value }))
     })
+    const ready = result.then(() => undefined)
 
     const item = computed(() => result.data.value?.post ?? null)
 
-    return { item, fetching: result.fetching, error: result.error }
+    return { item, fetching: result.fetching, error: result.error, ready }
 }

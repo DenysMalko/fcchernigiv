@@ -13,12 +13,14 @@ export function useSiteSettings() {
     const result = useQuery<{ page: { siteSettings: SiteSettings } | null }>({
         query: SITE_SETTINGS
     })
+    const ready = result.then(() => undefined)
 
     const data = computed(() => result.data.value?.page?.siteSettings ?? null)
 
     return {
         data,
         fetching: result.fetching,
-        error: result.error
+        error: result.error,
+        ready
     }
 }

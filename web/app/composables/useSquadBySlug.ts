@@ -24,10 +24,12 @@ export function useSquadBySlug(slug: Ref<string>) {
     });
 
     const item = computed(() => result.data.value?.squadUnitBy)
+    const ready = result.then(() => undefined)
 
     return {
         item,
         fetching: result.fetching,
-        error: result.error
+        error: result.error,
+        ready
     }
 }

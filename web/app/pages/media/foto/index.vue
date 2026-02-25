@@ -11,6 +11,7 @@ const { t } = useI18nText()
 
 const appConfig = useAppConfig();
 const route = useRoute();
+const requestUrl = useRequestURL()
 const defaultFotoId = appConfig.wp.categories.foto;
 const categoryIn = computed<number[]>(() => {
     const raw = route.query.catId
@@ -24,9 +25,21 @@ const categoryIn = computed<number[]>(() => {
 // Main data
 const { items, fetching, error } = useFotoList(categoryIn)
 
-// Page title
+const pageTitle = computed(() => t('media.foto'))
+const seoDescription = computed(() => 'Фотогалереї ФК Чернiгiв: фото з матчів, тренувань та клубних подій.')
+const canonicalUrl = computed(() => new URL('/media/foto', requestUrl.origin).toString())
+
 useHead({
-    title: t('media.foto')
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

@@ -5,9 +5,13 @@ import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonPlayerCard from '~/components/skeletons/SkeletonPlayerCard.vue'
 
 const { t } = useI18nText()
+const requestUrl = useRequestURL()
 
 // Main data
-const { items, fetching, error } = useStaffList()
+const { items, fetching, error, ready } = useStaffList()
+if (import.meta.server) {
+    await ready
+}
 
 // Split name
 const splitName = (title: string) => {
@@ -18,9 +22,21 @@ const splitName = (title: string) => {
     }
 }
 
-// Page title
+const pageTitle = computed(() => t('team.staff_title'))
+const seoDescription = computed(() => 'Тренерський та адміністративний штаб ФК Чернiгiв: склад, ролі та профілі.')
+const canonicalUrl = computed(() => new URL('/team/staff', requestUrl.origin).toString())
+
 useHead({
-    title: t('team.staff_title')
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 
@@ -59,9 +75,9 @@ useHead({
                         <div class="p-4 bg-[var(--header-bg)] flex justify-between">
                             <div>
                                 <h4 class="text-md md:text-lg font-semibold text-black">{{ splitName(post.title).first
-                                }}</h4>
+                                    }}</h4>
                                 <h3 class="text-lg md:text-2xl font-semibold text-black">{{ splitName(post.title).last
-                                }}</h3>
+                                    }}</h3>
                                 <div class="flex mt-4 justify-between items-center">
                                     <p
                                         class="inline-flex items-center gap-x-1 text-sm text-black decoration-2 group-hover:opacity-75 group-focus:underline font-medium">

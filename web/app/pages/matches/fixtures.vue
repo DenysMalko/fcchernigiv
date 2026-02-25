@@ -8,6 +8,7 @@ import NextMatch from '~/components/matches/NextMatch.vue';
 import PageTitle from '~/components/common/PageTitle.vue';
 
 const { t } = useI18nText()
+const requestUrl = useRequestURL()
 
 // Main data
 const { items, fetching, error } = useFixturesList();
@@ -45,9 +46,21 @@ const groupedItems = computed(() => {
     return groups.sort((a, b) => a.key.localeCompare(b.key))
 })
 
-// Page title
+const pageTitle = computed(() => t('matches.calendar_matches'))
+const seoDescription = computed(() => 'Календар матчів ФК Чернiгiв: найближчі ігри, дати, час і суперники.')
+const canonicalUrl = computed(() => new URL('/matches/fixtures', requestUrl.origin).toString())
+
 useHead({
-    title: t('matches.calendar_matches')
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

@@ -5,6 +5,7 @@ import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonPlayerCard from '~/components/skeletons/SkeletonPlayerCard.vue'
 
 const { t } = useI18nText()
+const requestUrl = useRequestURL()
 
 // Main data
 const { items, fetching, error } = useSquadList()
@@ -18,9 +19,21 @@ const splitName = (title: string) => {
     }
 }
 
-// Page title
+const pageTitle = computed(() => t('team.squad_title'))
+const seoDescription = computed(() => 'Основний склад ФК Чернiгiв: гравці команди, позиції та профілі футболістів.')
+const canonicalUrl = computed(() => new URL('/team/squad', requestUrl.origin).toString())
+
 useHead({
-    title: t('team.squad_title'),
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

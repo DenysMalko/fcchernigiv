@@ -8,15 +8,40 @@ import PageContent from '~/components/common/PageContent.vue'
 import SkeletonUnitCard from '~/components/skeletons/SkeletonUnitCard.vue'
 
 const route = useRoute()
+const requestUrl = useRequestURL()
 const slug = computed(() => String(route.params.slug || ''))
 
 // Main data
-const { item, fetching, error } = useSquadBySlug(slug)
+const { item, fetching, error, ready } = useSquadBySlug(slug)
+if (import.meta.server) {
+    await ready
+}
 
 // Page title
 const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
+const plainText = (value?: string | null) =>
+    (value ?? '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+const seoDescription = computed(() => {
+    const fromContent = plainText(item.value?.content)
+    if (fromContent) return fromContent.slice(0, 180)
+    return 'Профіль гравця ФК Чернiгiв'
+})
+const canonicalUrl = computed(() => new URL(`/team/squad/${slug.value}`, requestUrl.origin).toString())
 useHead({
-    title: pageTitle
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription,
+    ogImage: () => item.value?.featuredImage?.node?.sourceUrl || undefined
 });
 </script>
 

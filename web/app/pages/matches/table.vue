@@ -10,6 +10,7 @@ import PageContent from '~/components/common/PageContent.vue'
 import SkeletonTable from '~/components/skeletons/SkeletonTable.vue'
 
 const { t } = useI18nText()
+const requestUrl = useRequestURL()
 
 const tournament = ref('')
 const season = ref('')
@@ -17,9 +18,21 @@ const season = ref('')
 // Main data
 const { item, fetching, error } = useTableView(tournament, season)
 
-// Page title
+const pageTitle = computed(() => t('matches.table_matches'))
+const seoDescription = computed(() => 'Турнірна таблиця за участю ФК Чернiгiв: актуальні позиції, очки та статистика.')
+const canonicalUrl = computed(() => new URL('/matches/table', requestUrl.origin).toString())
+
 useHead({
-    title: t('matches.table_matches')
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

@@ -18,10 +18,12 @@ export function useStaffList() {
     });
 
     const items = computed(() => result.data.value?.staffsUnit?.nodes ?? [])
+    const ready = result.then(() => undefined)
 
     return {
         items,
         fetching: result.fetching,
-        error: result.error
+        error: result.error,
+        ready
     }
 }

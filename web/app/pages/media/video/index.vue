@@ -6,6 +6,7 @@ import PageTitle from '~/components/common/PageTitle.vue';
 import SkeletonVideoCard from '~/components/skeletons/SkeletonVideoCard.vue';
 
 const { t } = useI18nText()
+const requestUrl = useRequestURL()
 
 // Common logic
 const appConfig = useAppConfig();
@@ -85,9 +86,21 @@ function onKey(e: KeyboardEvent) {
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
-// Page title
+const pageTitle = computed(() => t('media.video'))
+const seoDescription = computed(() => 'Відео ФК Чернiгiв: огляди матчів, інтерв’ю та відеоматеріали клубу.')
+const canonicalUrl = computed(() => new URL('/media/video', requestUrl.origin).toString())
+
 useHead({
-    title: t('media.video')
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

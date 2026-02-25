@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
-import { ref, nextTick, watch } from 'vue'
+import { computed, ref, nextTick, watch } from 'vue'
 import { useNewsList } from '~/composables/useNewsList'
 import { useDateFormat } from '#imports'
 import PageTitle from '~/components/common/PageTitle.vue'
@@ -10,6 +10,7 @@ const { t } = useI18nText()
 
 const appConfig = useAppConfig();
 const newsId = appConfig.wp.categories.news;
+const requestUrl = useRequestURL()
 
 // Main Data
 const { items, fetching, error, hasNextPage, loadMore, ready } = useNewsList([newsId])
@@ -36,9 +37,21 @@ watch(fetching, async (isFetching) => {
     }
 })
 
-// Page title
+const pageTitle = computed(() => t('news.title'))
+const seoDescription = computed(() => 'Останні новини ФК Чернiгiв: анонси, результати, події клубу та офіційні повідомлення.')
+const canonicalUrl = computed(() => new URL('/news', requestUrl.origin).toString())
+
 useHead({
-    title: t('news.title')
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

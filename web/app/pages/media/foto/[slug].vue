@@ -8,10 +8,14 @@ import SkeletonGallery from '~/components/skeletons/SkeletonGallery.vue'
 
 // Common logic
 const route = useRoute()
+const requestUrl = useRequestURL()
 const slug = computed(() => String(route.params.slug || ''))
 
 // Main data
-const { item, fetching, error } = useFotoBySlug(slug)
+const { item, fetching, error, ready } = useFotoBySlug(slug)
+if (import.meta.server) {
+    await ready
+}
 
 // Get gallery
 const galleryImages = computed(() => {
@@ -70,8 +74,29 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 // Page title
 const pageTitle = computed(() => item.value?.title || 'FC Chernihiv')
+const plainText = (value?: string | null) =>
+    (value ?? '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+const seoDescription = computed(() => {
+    const fromContent = plainText(item.value?.content)
+    if (fromContent) return fromContent.slice(0, 180)
+    return 'Фотогалерея ФК Чернiгiв'
+})
+const canonicalUrl = computed(() => new URL(`/media/foto/${slug.value}`, requestUrl.origin).toString())
 useHead({
-    title: pageTitle
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription,
+    ogImage: () => item.value?.featuredImage?.node?.sourceUrl || undefined
 });
 </script>
 

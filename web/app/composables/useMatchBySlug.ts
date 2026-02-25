@@ -8,6 +8,7 @@ export type MatchData = {
     slug: string
     title: string
     content: string
+    featuredImage?: { node?: { sourceUrl: string; altText?: string } } | null
     match?: {
         matchFinished?: boolean | null
         matchHomeAway: string[]
@@ -29,6 +30,7 @@ export function useMatchBySlug(slug: Ref<string>) {
 
     const item = computed(() => result.data.value?.matchUnitBy ?? null)
     const refetch = () => result.executeQuery({ requestPolicy: 'network-only' })
+    const ready = result.then(() => undefined)
 
-    return { item, fetching: result.fetching, error: result.error, refetch }
+    return { item, fetching: result.fetching, error: result.error, refetch, ready }
 }

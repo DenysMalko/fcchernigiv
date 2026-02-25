@@ -10,6 +10,7 @@ import PageTitle from '~/components/common/PageTitle.vue';
 import SkeletonCalendar from '~/components/skeletons/SkeletonCalendar.vue';
 
 const { t } = useI18nText()
+const requestUrl = useRequestURL()
 
 const tournament = ref('')
 const season = ref('')
@@ -50,9 +51,21 @@ const groupedItems = computed(() => {
     return groups.sort((a, b) => b.key.localeCompare(a.key))
 })
 
-// Page title
+const pageTitle = computed(() => t('matches.results_matches'))
+const seoDescription = computed(() => 'Результати матчів ФК Чернiгiв: рахунки, дати та ключова інформація про зіграні матчі.')
+const canonicalUrl = computed(() => new URL('/matches/results', requestUrl.origin).toString())
+
 useHead({
-    title: t('matches.results_matches')
+    title: pageTitle,
+    link: [
+        { rel: 'canonical', href: canonicalUrl }
+    ]
+});
+useSeoMeta({
+    title: pageTitle,
+    description: seoDescription,
+    ogTitle: pageTitle,
+    ogDescription: seoDescription
 });
 </script>
 

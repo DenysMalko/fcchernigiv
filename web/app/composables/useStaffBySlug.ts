@@ -23,10 +23,12 @@ export function useStaffBySlug(slug: Ref<string>) {
     });
 
     const item = computed(() => result.data.value?.staffUnitBy)
+    const ready = result.then(() => undefined)
 
     return {
         item,
         fetching: result.fetching,
-        error: result.error
+        error: result.error,
+        ready
     }
 }
