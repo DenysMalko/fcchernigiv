@@ -54,16 +54,6 @@ import ThemeToggle from '~/components/common/ThemeToggle.vue';
                 <!-- RIGHT cluster -->
                 <div class="ml-auto flex items-center gap-2 lg:pr-2">
                     <Menu />
-                    <!-- Partners -->
-                    <div
-                        class="partners hidden xl:inline-flex items-center gap-3 px-4 border-x border-black flex-none whitespace-nowrap">
-                        <!-- StarLife logo -->
-                        <img src="assets/images/logos/logo_star_life_black.svg" alt="Star Life"
-                            class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0" />
-                        <!-- Collar logo -->
-                        <img src="assets/images/logos/logo_collar_black.svg" alt="Collar"
-                            class="h-8 md:h-10 w-auto max-w-full object-contain shrink-0" />
-                    </div>
                     <!-- Theme Switcher -->
                     <div class="color-switcher hidden sm:block">
                         <ThemeToggle />
