@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
 import { computed, watch } from 'vue'
-import { useRoute } from 'vue-router'
 import { usePageByUri } from '~/composables/usePageByUri'
 import PageHero from '~/components/common/PageHero.vue'
 import PageContent from '~/components/common/PageContent.vue'
 import SkeletonPageHero from '~/components/skeletons/SkeletonPageHero.vue'
+import titleFallback from '@/assets/images/title.jpg'
 
-const route = useRoute()
 const requestUrl = useRequestURL()
-const slug = computed(() => String(route.params.slug || ''))
-const uri = computed(() => (slug.value ? `/team/${slug.value}/` : ''))
+const uri = computed(() => '/team/junior/')
 
 // Main data
 const { item, fetching, error, ready } = usePageByUri(uri)
@@ -21,7 +19,7 @@ if (import.meta.server) {
 // Page hero
 const heroBg = computed(() => {
     const url = item.value?.featuredImage?.node?.sourceUrl
-    return url ? `url(${url})` : `url(/assets/images/title.jpg)`
+    return url ? `url(${url})` : `url(${titleFallback})`
 })
 
 const plainText = (value?: string | null) =>

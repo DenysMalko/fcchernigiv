@@ -6,6 +6,7 @@ import { useDateFormat } from '#imports';
 import { useFotoList } from '~/composables/useFotoList'
 import PageTitle from '~/components/common/PageTitle.vue';
 import SkeletonFotoCard from '~/components/skeletons/SkeletonFotoCard.vue';
+import logoGrey from '@/assets/images/logos/logo_grey.svg'
 
 const { t } = useI18nText()
 
@@ -71,12 +72,15 @@ useSeoMeta({
                     class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] mb-4 pb-4 md:pb-6 lg:pb-8"
                     href="/media/foto/gallery-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
-                        <NuxtImg
+                        <NuxtImg v-if="post.featuredImage?.node?.sourceUrl"
                             class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
                             :src="post.featuredImage?.node?.sourceUrl"
                             :alt="post.featuredImage?.node?.altText || post.title"
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy"
                             decoding="async" />
+                        <img v-else
+                            class="size-full absolute top-0 start-0 object-contain md:object-none group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
+                            :src="logoGrey" alt="відео">
                     </div>
 
                     <div class="mt-4 md:mt-6 lg:mt-8">

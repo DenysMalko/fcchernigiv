@@ -5,6 +5,7 @@ import { useNewsList } from '~/composables/useNewsList'
 import { useDateFormat } from '#imports'
 import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonNewsCard from '~/components/skeletons/SkeletonNewsCard.vue'
+import logoGrey from '@/assets/images/logos/logo_grey.svg'
 
 const { t } = useI18nText()
 
@@ -83,8 +84,12 @@ useSeoMeta({
                 <NuxtLink v-for="post in items" :key="post.id" :to="`/news/${post.slug}`"
                     class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] pb-4 md:pb-6 lg:pb-8">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
-                        <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
+                        <img v-if="post.featuredImage?.node?.sourceUrl"
+                            class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
                             :src="post.featuredImage?.node?.sourceUrl" :alt="post.featuredImage?.node?.altText" />
+                        <img v-else
+                            class="size-full absolute top-0 start-0 object-contain md:object-none group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
+                            :src="logoGrey" :alt="post?.title">
                     </div>
 
                     <div class="mt-7">

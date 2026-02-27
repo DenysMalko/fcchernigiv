@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
 import { useHomeBanner } from '~/composables/useHomeBanner'
+import titleFallback from '@/assets/images/title.jpg'
 
 const { t } = useI18nText()
 
@@ -13,6 +14,8 @@ const { items, fetching, error } = useHomeBanner([homeBannerId], 1);
 const plainExcerpt = computed(() =>
     (items.value?.excerpt ?? '').replace(/<[^>]*>/g, '').trim()
 )
+const bannerImageSrc = computed(() => items.value?.featuredImage?.node?.sourceUrl || titleFallback)
+const bannerImageAlt = computed(() => items.value?.featuredImage?.node?.altText || items.value?.title || 'ФК Чернiгiв')
 </script>
 
 <template>
@@ -39,9 +42,7 @@ const plainExcerpt = computed(() =>
             <!-- Grid -->
             <div v-else class="md:grid md:grid-cols-2 md:items-center md:gap-12 xl:gap-32">
                 <div>
-                    <NuxtImg :src="items?.featuredImage?.node?.sourceUrl"
-                        :alt="items?.featuredImage?.node?.altText || items?.title"
-                        sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async" />
+                    <img :src="bannerImageSrc" :alt="bannerImageAlt" loading="lazy" decoding="async" />
                 </div>
                 <!-- End Col -->
 

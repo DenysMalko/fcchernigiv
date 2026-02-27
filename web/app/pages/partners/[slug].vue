@@ -6,6 +6,7 @@ import { usePageByUri } from '~/composables/usePageByUri'
 import PageHero from '~/components/common/PageHero.vue'
 import PageContent from '~/components/common/PageContent.vue'
 import SkeletonPageHero from '~/components/skeletons/SkeletonPageHero.vue'
+import titleFallback from '@/assets/images/title.jpg'
 
 const route = useRoute()
 const requestUrl = useRequestURL()
@@ -21,7 +22,7 @@ if (import.meta.server) {
 // Page hero
 const heroBg = computed(() => {
     const url = item.value?.featuredImage?.node?.sourceUrl
-    return url ? `url(${url})` : `url(/assets/images/title.jpg)`
+    return url ? `url(${url})` : `url(${titleFallback})`
 })
 
 const plainText = (value?: string | null) =>
@@ -70,7 +71,8 @@ useSeoMeta({
     </div>
 
     <!-- STATE: error -->
-    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'" :details="error?.message || ''" />
+    <ErrorState v-else-if="error" title="Сталася помилка" :message="error?.message || 'Спробуйте ще раз.'"
+        :details="error?.message || ''" />
 
     <!-- STATE: success -->
     <div v-else>

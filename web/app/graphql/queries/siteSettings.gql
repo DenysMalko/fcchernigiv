@@ -5,8 +5,9 @@ const SITE_SETTINGS = gql`
         page(id: "site-settings", idType: URI) {
             siteSettings {
                 copyrights
-                socialLinkInstagrm
+                socialLinkInstagram
                 socialLinkFacebook
+                socialLinkYoutube
             }
         }
     }

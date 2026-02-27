@@ -5,8 +5,9 @@ import SITE_SETTINGS from '@/graphql/queries/siteSettings.gql'
 
 export type SiteSettings = {
     copyrights: string,
-    socialLinkInstagrm: string,
+    socialLinkInstagram: string,
     socialLinkFacebook: string,
+    socialLinkYoutube: string
 }
 
 export function useSiteSettings() {

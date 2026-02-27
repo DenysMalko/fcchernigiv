@@ -18,9 +18,9 @@ onMounted(() => {
 
 const copyrightsText = computed(() => siteSettings.value?.copyrights ?? defaultCopyrights)
 const footerMenuStable = computed(() => (isMounted.value ? footerMenu.value : []))
-const instagramUrl = computed(() => (isMounted.value ? siteSettings.value?.socialLinkInstagrm || '#' : '#'))
-const youtubeUrl = computed(() => (isMounted.value ? siteSettings.value?.socialLinkInstagrm || '#' : '#'))
+const instagramUrl = computed(() => (isMounted.value ? siteSettings.value?.socialLinkInstagram || '#' : '#'))
 const facebookUrl = computed(() => (isMounted.value ? siteSettings.value?.socialLinkFacebook || '#' : '#'))
+const youtubeUrl = computed(() => (isMounted.value ? siteSettings.value?.socialLinkYoutube || '#' : '#'))
 </script>
 
 <template>

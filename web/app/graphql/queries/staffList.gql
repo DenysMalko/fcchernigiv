@@ -2,7 +2,9 @@ import { gql } from 'graphql-tag'
 
 const StaffList = gql`
     query StaffList {
-        staffsUnit {
+        staffsUnit(
+            first: 30
+        ) {
             nodes {
                 id
                 title
