@@ -15,9 +15,11 @@ web/.vercel/
 web/.cache/
 
 # WordPress content (храним только своё)
-# docker/wp-content/uploads/**
+docker/wp-content/uploads/**
 docker/wp-content/upgrade/**
 docker/wp-content/cache/**
+import/
+web/app/assets/files/
 
 docker/wp-content/plugins/*
 !docker/wp-content/plugins/fc-*/**

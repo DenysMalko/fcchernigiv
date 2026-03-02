@@ -6,6 +6,7 @@ const MatchesBySeasonTournament = gql`
         $season: String!,
     ) {
         matchesUnit(
+            first: 50,
             where: {
                 taxQuery: {
                     relation: AND,

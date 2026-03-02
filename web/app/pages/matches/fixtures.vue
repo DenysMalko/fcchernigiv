@@ -98,7 +98,7 @@ useSeoMeta({
                     </div>
 
                     <!-- Row -->
-                    <NuxtLink v-for="item in group.items" :key="item.id" :to="`matches/${item?.slug}`"
+                    <NuxtLink v-for="item in group.items" :key="item.id" :to="`${item?.slug}`"
                         class="block hover:shadow-lg hover:shadow-yellow-500/30 dark:hover:shadow-black-500/30 transition">
                         <div
                             class="grid grid-cols-2 xl:flex xl:flex-row gap-4 bg-[var(--header-bg)] p-4 md:p-6 lg:p-8 text-black mb-4 flex-row">
@@ -120,7 +120,9 @@ useSeoMeta({
                                 <span
                                     class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 p-1 text-xl">
                                     <span class="inline-block transform skew-3">
-                                        {{ item?.match?.matchTime?.slice(0, 5) }}
+                                        <span v-if="item?.match?.matchTime">{{ item?.match?.matchTime?.slice(0, 5)
+                                            }}</span>
+                                        <span v-else>-:-</span>
                                     </span>
                                 </span>
                                 <span

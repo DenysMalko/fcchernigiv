@@ -4,6 +4,7 @@ const SeasonList = gql`
     query SeasonList
     {
         seasons(
+            first: 6,
             where: {
                 order: DESC
             }

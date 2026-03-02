@@ -4,6 +4,7 @@ const TournamentList = gql`
     query TournamentList
     {
         tournaments(
+            first: 3,
             where: {
                 orderby: DESCRIPTION, 
                 order: ASC

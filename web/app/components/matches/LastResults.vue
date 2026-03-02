@@ -50,19 +50,19 @@ const { items, fetching, error } = useLastResults()
                     `match-box--results match-box--${item?.match?.matchHomeAway?.[0] ?? 'home'}`
                 ]">
                     <div
-                        class="bg-[var(--black)] text-[var(--btn-color-alt)] px-2 basis-2/12 -order-3 transform -skew-3 text-sm">
+                        class="bg-[var(--black)] text-[var(--btn-color-alt)] px-2 basis-2/12 -order-3 transform -skew-3 text-sm self-center">
                         <span class="inline-block transform skew-3">
                             {{ useDateFormat(item?.match?.matchDate, 'DD.MM.YYYY') }}
                         </span>
                     </div>
-                    <div class="basis-5/12 px-2 fc">{{ t('global.fc_chernigiv') }}</div>
+                    <div class="basis-5/12 px-2 fc self-center leading-none">{{ t('global.fc_chernigiv') }}</div>
                     <div
-                        class="bg-[var(--black)] text-[var(--btn-color-alt)] basis-2/12 text-center transform -skew-3 text-sm">
+                        class="bg-[var(--black)] text-[var(--btn-color-alt)] basis-2/12 text-center transform -skew-3 text-sm self-center">
                         <span class="inline-block transform skew-3">
                             {{ item?.match?.matchScore }}
                         </span>
                     </div>
-                    <div class="basis-5/12 px-2 op">{{ item?.match?.matchOponent }}</div>
+                    <div class="basis-5/12 px-2 op self-center leading-none">{{ item?.match?.matchOponent }}</div>
                 </NuxtLink>
             </div>
         </div>

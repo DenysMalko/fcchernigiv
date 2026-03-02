@@ -114,6 +114,15 @@
     @apply size-px whitespace-nowrap px-6 py-3 text-sm text-[var(--primary)];
 }
 
+.article table tbody .highlighted td {
+    background-color: var(--btn-color);
+    color: var(--black);
+}
+
+.article table tbody td .position {
+    min-width: 20px
+}
+
 /* Dimentions */
 .article .min-w-40 {
     @apply min-w-40;

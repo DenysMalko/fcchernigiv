@@ -157,7 +157,7 @@ useSeoMeta({
                                         <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                                             class="mx-auto w-auto h-[24px] md:h-[48px]" />
                                         <span class="text-xs md:text-base inline-block">{{ t('global.fc_chernigiv')
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                     <!-- Score -->
                                     <div
@@ -174,9 +174,9 @@ useSeoMeta({
                                             :alt="item?.match?.matchOponentLogo?.node?.altText" />
                                         <img v-else src="assets/images/logos/shield.svg"
                                             :alt="item?.match?.matchOponent"
-                                            class="mx-auto w-auto h-[48px] md:h-[96px]" />
+                                            class="mx-auto w-auto h-[24px] md:h-[48px]" />
                                         <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                            }}</span>
+                                        }}</span>
                                     </div>
                                 </div>
                             </div>

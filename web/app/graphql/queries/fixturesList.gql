@@ -3,7 +3,7 @@ import { gql } from 'graphql-tag'
 const FixturesList = gql`
     query FixturesList{
         matchesUnit(
-            first: 10
+            first: 30
             where: {
                 metaQuery: {
                     metaArray: {

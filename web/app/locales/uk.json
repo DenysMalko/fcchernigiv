@@ -16,7 +16,8 @@
         "retry": "Повторити",
         "match_center": "Матч-Центр",
         "error_title": "Матч не завантажився",
-        "error_generic": "Спробуй ще раз."
+        "error_generic": "Спробуй ще раз.",
+        "details": "Деталі матчу"
     },
     "news": {
         "title": "Новини",

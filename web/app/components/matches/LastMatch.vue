@@ -31,8 +31,9 @@ const { item, fetching, error } = useLastMatch()
                     <div>
                         <h5 class="bg-[var(--black)] text-[var(--btn-color-alt)] text-xs uppercase px-3 py-1 -skew-3">
                             <span class="skew-3 inline-block">
-                                {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' }) }} - {{
-                                    item?.match?.matchTime?.slice(0, 5) }}
+                                {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', { locales: 'uk' }) }} -
+                                <span v-if="item?.match?.matchTime">{{ item?.match?.matchTime?.slice(0, 5) }}</span>
+                                <span v-else>-:-</span>
                             </span>
                         </h5>
                     </div>
@@ -49,7 +50,8 @@ const { item, fetching, error } = useLastMatch()
                 <div class="w-1/3 text-center fc">
                     <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                    <span class="text-xs md:text-base inline-block">{{ t('global.fc_chernigiv') }}</span>
+                    <span class="text-xs md:text-base inline-block leading-none mt-2">{{ t('global.fc_chernigiv')
+                        }}</span>
                 </div>
                 <!-- Score -->
                 <div
@@ -67,7 +69,7 @@ const { item, fetching, error } = useLastMatch()
                         loading="lazy" decoding="async" />
                     <img v-else src="assets/images/logos/shield.svg" :alt="item?.match?.matchOponent"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
-                    <span class="text-xs md:text-base block">{{ item?.match?.matchOponent }}</span>
+                    <span class="text-xs md:text-base block leading-none mt-2">{{ item?.match?.matchOponent }}</span>
                 </div>
             </div>
         </div>

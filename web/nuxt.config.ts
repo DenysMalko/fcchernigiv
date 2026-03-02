@@ -2,7 +2,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 const graphqlHost = (() => {
   try {
-    return new URL(process.env.GRAPHQL_URL || 'http://localhost:8090/graphql').hostname
+    return new URL(process.env.GRAPHQL_URL || 'https://cms.fc.chernihiv.ua/graphql').hostname
   } catch {
     return 'localhost'
   }
@@ -30,11 +30,11 @@ export default defineNuxtConfig({
   css: ['@/assets/css/main.css', '@/assets/css/custom.css'],
   runtimeConfig: {
     public: {
-      graphql: process.env.GRAPHQL_URL || 'http://localhost:8090/graphql',
+      graphql: process.env.GRAPHQL_URL || 'https://cms.fc.chernihiv.ua/graphql',
     },
   },
   urql: {
-    endpoint: process.env.GRAPHQL_URL || 'http://localhost:8090/graphql'
+    endpoint: process.env.GRAPHQL_URL || 'https://cms.fc.chernihiv.ua/graphql'
   },
   image: {
     domains: [graphqlHost],

@@ -60,7 +60,7 @@ export function useNewsList(categoryIn: number[] = [2]) {
 
             if (!firstPageLoaded.value && items.value.length > 0) {
                 firstPageLoaded.value = true
-                pageSize.value = 6
+                pageSize.value = 9
             }
         },
         { immediate: true, flush: 'sync' }

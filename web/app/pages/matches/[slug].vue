@@ -81,7 +81,8 @@ useSeoMeta({
                     class="group mb-4 md:mb-6 lg:mb-8 flex flex-col h-full bg-[var(--header-bg)] border border-[var(--border)] hover:border-transparent focus:outline-hidden focus:border-transparent focus:shadow-lg transition duration-300 p-4 md:p-6 lg:p-8 dark:hover:border-transparent">
                     <div class="mb-4 w-full">
                         <h3 class="flex justify-between font-semibold text-black">
-                            <span class="flex items-center text-sm sm:text-sm md:text-xl">Деталі матчу</span>
+                            <span class="flex items-center text-sm sm:text-sm md:text-xl">{{ t('matches.details')
+                            }}</span>
                             <span class="flex items-center">
                                 <Icon name="material-symbols:calendar-month-sharp" size="24"
                                     class="w-10 h-10 text-black mr-1" />
@@ -92,7 +93,10 @@ useSeoMeta({
                                             {{ useDateFormat(item?.match?.matchDate, 'ddd - DD.MM.YYYY', {
                                                 locales: 'uk'
                                             })
-                                            }} - {{ item?.match?.matchTime?.slice(0, 5) }}
+                                            }} -
+                                            <span v-if="item?.match?.matchTime">{{ item?.match?.matchTime?.slice(0, 5)
+                                                }}</span>
+                                            <span v-else>-:-</span>
                                         </span>
 
                                     </h5>
@@ -116,7 +120,8 @@ useSeoMeta({
                             <div
                                 class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 w-1/3 text-2xl md:text-6xl font-bold text-center content-center">
                                 <span class="inline-block transform skew-3">
-                                    {{ item?.match?.matchScore }}
+                                    <span v-if="item?.match?.matchScore">{{ item?.match?.matchScore }}</span>
+                                    <span v-else>-</span>
                                 </span>
                             </div>
                             <!-- Oponent -->
