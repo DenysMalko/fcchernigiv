@@ -3,7 +3,7 @@ name: Build & Deploy (Nuxt SSG via HTTP upload)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 2 * * *"
   repository_dispatch:
     types: [wp_content_updated]
 
