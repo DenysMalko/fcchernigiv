@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useQuery } from '@urql/vue'
-import SquadList from '@/graphql/queries/SquadList.gql'
+import SquadList from '@/graphql/queries/squadList.gql'
 
 export type SquadCard = {
     id: string
