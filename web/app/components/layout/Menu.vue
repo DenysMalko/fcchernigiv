@@ -8,17 +8,34 @@ const firstSlug = computed(() => {
 })
 
 const isActive = (slug: string) => firstSlug.value === slug
+
+const closeMobileMenu = () => {
+    if (typeof window === 'undefined' || window.innerWidth >= 640) return
+
+    const menuToggler: HTMLElement = document.querySelector('.hs-collapse-toggle') as HTMLElement;;
+    menuToggler?.click();
+}
+
+const onMenuClickCapture = (event: Event) => {
+    const target = event.target as HTMLElement | null
+    if (!target) return
+
+    const link = target.closest('a[href]')
+    if (!link) return
+
+    closeMobileMenu()
+}
 </script>
 
 <template>
     <div id="hs-navbar-basic-usage"
         class="px-2 sm:px-0 hidden hs-collapse overflow-hidden transition-all duration-300 basis-full sm:basis-auto sm:block sm:grow-0"
-        aria-labelledby="hs-navbar-basic-usage-collapse">
+        aria-labelledby="hs-navbar-basic-usage-collapse" @click.capture="onMenuClickCapture">
         <div class="flex flex-col gap-y-3 sm:gap-y-0 my-5 sm:flex-row sm:items-center sm:justify-end sm:my-0 lg:ps-4">
             <NuxtLink to="/news" :class="{ active: isActive('news') }"
                 class="text-base sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75"
                 :aria-current="isActive('news') ? 'page' : undefined" data-slug="news">
-                <span class="menu-item px-1"><span>Новини</span></span>
+                <span class="menu-item px-2"><span>Новини</span></span>
             </NuxtLink>
 
             <div data-slug="team"

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
-const { data: siteSponsors, fetching, error } = useSiteSponsors();
+const { data: siteSponsors, fetching, error, ready } = useSiteSponsors();
+if (import.meta.server) {
+    await ready
+}
 
 </script>
 

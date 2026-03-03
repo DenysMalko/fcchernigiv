@@ -123,6 +123,18 @@
     min-width: 20px
 }
 
+.article table tbody td .w_24 {
+    width: 24px;
+}
+
+@media (width >=48rem) {
+
+    .article table thead th.md_table-cell,
+    .article table tbody td.md_table-cell {
+        display: table-cell !important;
+    }
+}
+
 /* Dimentions */
 .article .min-w-40 {
     @apply min-w-40;
@@ -189,4 +201,12 @@
 
 .active .menu-item>span {
     @apply transform skew-3 inline-block;
+}
+
+.hs-dropdown-open\:opacity-100 {
+    opacity: 1 !important;
+}
+
+.hs-dropdown .-translate-y-2 {
+    translate: initial !important;
 }

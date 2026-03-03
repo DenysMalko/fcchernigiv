@@ -51,7 +51,7 @@ const { item, fetching, error } = useLastMatch()
                     <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
                     <span class="text-xs md:text-base inline-block leading-none mt-2">{{ t('global.fc_chernigiv')
-                        }}</span>
+                    }}</span>
                 </div>
                 <!-- Score -->
                 <div
@@ -62,11 +62,10 @@ const { item, fetching, error } = useLastMatch()
                 </div>
                 <!-- Oponent -->
                 <div class="w-1/3 text-center op">
-                    <NuxtImg v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
+                    <img v-if="item?.match?.matchOponentLogo?.node?.sourceUrl"
                         class="mx-auto w-auto h-[48px] md:h-[96px]"
                         :src="item?.match?.matchOponentLogo?.node?.sourceUrl"
-                        :alt="item?.match?.matchOponentLogo?.node?.altText || item?.match?.matchOponent" sizes="96px"
-                        loading="lazy" decoding="async" />
+                        :alt="item?.match?.matchOponentLogo?.node?.altText || item?.match?.matchOponent" sizes="96px" />
                     <img v-else src="assets/images/logos/shield.svg" :alt="item?.match?.matchOponent"
                         class="mx-auto w-auto h-[48px] md:h-[96px]" />
                     <span class="text-xs md:text-base block leading-none mt-2">{{ item?.match?.matchOponent }}</span>

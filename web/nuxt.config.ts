@@ -59,15 +59,25 @@ export default defineNuxtConfig({
     classSuffix: '',
     storageKey: 'theme'
   },
+  nitro: {
+    prerender: {
+      routes: ['/', '/news', '/news/**', '/club/**', '/school', '/partners', '/partners/**', '/team/junior', '/media/**'],
+      failOnError: false,
+    },
+  },
   routeRules: {
-    // '/news': { swr: 120 },
-    // '/news/**': { swr: 600 },
-    // '/club/**': { swr: 600 },
-    // '/school': { swr: 600 },
-    // '/school/**': { swr: 600 },
-    // '/partners': { swr: 600 },
-    // '/partners/**': { swr: 600 },
-    // '/team/junior': { swr: 600 },
-    // '/media/**': { swr: 600 }
-  }
+    '/': { ssr: false }
+  },
+  // routeRules: {
+  //   '/news': { swr: 120 },
+  //   '/news/**': { swr: 600 },
+  //   '/club/**': { swr: 600 },
+  //   '/school': { swr: 600 },
+  //   '/school/**': { swr: 600 },
+  //   '/partners': { swr: 600 },
+  //   '/partners/**': { swr: 600 },
+  //   '/team/junior': { swr: 600 },
+  //   '/media/**': { swr: 600 }
+  // },
+  ssr: true
 })
