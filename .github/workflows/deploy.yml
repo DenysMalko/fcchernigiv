@@ -14,34 +14,23 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        shell: bash
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 1) Ставим pnpm (добавляет в PATH)
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-          run_install: false
-
-      # 2) Ставим Node и включаем кеш pnpm
+      # 1) Node без pnpm cache
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: pnpm
-          cache-dependency-path: web/pnpm-lock.yaml
 
-      # 3) Проверка, что pnpm доступен
+      # 2) Устанавливаем pnpm глобально (самый надёжный вариант)
+      - name: Install pnpm
+        run: npm i -g pnpm@9
+
       - name: Check pnpm
-        run: |
-          which pnpm
-          pnpm -v
+        run: pnpm -v
 
       - name: Install deps
         run: pnpm install --frozen-lockfile
