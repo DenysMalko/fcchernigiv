@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Then this script unzips and swaps webroot.
  */
 
-const DEPLOY_TOKEN = 'PASTE_YOUR_LONG_RANDOM_TOKEN_HERE'; // <-- поменяй
+const DEPLOY_TOKEN = 'OURbmRKSHR4wrpqEQhueRItERbvEGtKKQM0hwDoUzzzA3t3UpAWxDaLZMkhL00Zd';
 const DEPLOY_DIR   = __DIR__ . '/_deploy';
 const ZIP_NAME     = 'dist.zip';
 

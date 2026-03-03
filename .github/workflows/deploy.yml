@@ -60,8 +60,23 @@ jobs:
           ls -la "$DEPLOY_DIR"
 
       - name: Upload & Deploy via HTTP (deploy.php)
+        env:
+          DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
+          set -euo pipefail
+
+          if [ -z "${DEPLOY_URL:-}" ]; then
+            echo "DEPLOY_URL secret is empty or not set"
+            exit 1
+          fi
+
+          if [ -z "${DEPLOY_TOKEN:-}" ]; then
+            echo "DEPLOY_TOKEN secret is empty or not set"
+            exit 1
+          fi
+
           curl -sS --fail \
-            -X POST "${{ secrets.DEPLOY_URL }}" \
-            -H "X-Deploy-Token: ${{ secrets.DEPLOY_TOKEN }}" \
+            -X POST "$DEPLOY_URL" \
+            -H "X-Deploy-Token: $DEPLOY_TOKEN" \
             -F "file=@web/.deploy/dist.zip"
