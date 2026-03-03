@@ -19,18 +19,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Node
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+          run_install: false
+
+      - name: Check toolchain
         run: |
           which node
           node -v
-          which corepack || true
-          corepack --version || true
-
-      # Включаем pnpm через corepack (без setup-node)
-      - name: Enable pnpm via corepack
-        run: |
-          corepack enable
-          corepack prepare pnpm@9.15.0 --activate
+          which pnpm
           pnpm -v
 
       - name: Install deps
