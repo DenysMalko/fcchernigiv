@@ -19,18 +19,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 1) Node без pnpm cache
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - name: Check Node
+        run: |
+          which node
+          node -v
+          which corepack || true
+          corepack --version || true
 
-      # 2) Устанавливаем pnpm глобально (самый надёжный вариант)
-      - name: Install pnpm
-        run: npm i -g pnpm@9
-
-      - name: Check pnpm
-        run: pnpm -v
+      # Включаем pnpm через corepack (без setup-node)
+      - name: Enable pnpm via corepack
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.0 --activate
+          pnpm -v
 
       - name: Install deps
         run: pnpm install --frozen-lockfile
