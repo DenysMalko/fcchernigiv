@@ -1,4 +1,4 @@
-name: Build & Deploy (Nuxt SSG to FTP)
+name: Build & Deploy (Nuxt SSG ZIP to FTP + deploy.php)
 
 on:
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
           node-version: 22.21.1
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
-      
+
       - name: Check toolchain
         run: |
           which node
@@ -46,19 +46,30 @@ jobs:
         run: pnpm generate
         working-directory: web
 
-      - name: Verify dist exists
+      - name: Create dist.zip (contents of dist/)
         run: |
-          test -d dist
-          test -f dist/index.html
-          ls -la dist | head
+          rm -rf .deploy
+          mkdir -p .deploy
+          cd dist
+          zip -r ../.deploy/dist.zip . -x "**/.DS_Store"
+          cd ..
+          ls -la .deploy
         working-directory: web
 
-      - name: Deploy to FTP
+      # Загружаем ОДИН zip-файл в /_deploy/ на сервере
+      - name: Upload dist.zip via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: web/dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: web/.deploy/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}/_deploy/
           dangerous-clean-slate: false
+
+      # Дёргаем deploy.php, чтобы распаковать и заменить файлы сайта
+      - name: Trigger server-side deploy (unzip + swap)
+        run: |
+          curl -sS -X POST "${{ secrets.DEPLOY_URL }}" \
+            -H "X-Deploy-Token: ${{ secrets.DEPLOY_TOKEN }}" \
+            --fail

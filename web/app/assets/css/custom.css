@@ -203,10 +203,13 @@
     @apply transform skew-3 inline-block;
 }
 
-.hs-dropdown-open\:opacity-100 {
-    opacity: 1 !important;
-}
+@media (width < 48rem) {
+    .hs-dropdown-open\:opacity-100 {
+        opacity: 1 !important;
+    }
 
-.hs-dropdown .-translate-y-2 {
-    translate: initial !important;
+
+    .hs-dropdown .-translate-y-2 {
+        translate: initial !important;
+    }
 }
