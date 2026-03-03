@@ -66,12 +66,13 @@ jobs:
           ls -la "$DEPLOY_DIR"
 
       # Загружаем ОДИН zip-файл в /_deploy/ на сервере
-      - name: Upload dist.zip via FTP
+      - name: Upload dist.zip via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
           local-dir: web/.deploy/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}/_deploy/
           dangerous-clean-slate: false
