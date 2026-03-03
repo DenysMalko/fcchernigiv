@@ -1,0 +1,29 @@
+import { gql } from 'graphql-tag'
+
+const SquadBySlug = gql`
+    query SquadBySlug($slug: String!) {
+        squadUnitBy(
+            slug: $slug
+        ) {
+            id
+            title
+            slug
+            content
+            featuredImage {
+                node {
+                    altText
+                    sourceUrl
+                }
+            }
+            player {
+                playerBirthday
+                playerInClub
+                playerNumber
+                playerPlace
+                playerPosition
+            }
+        }
+    }
+`
+
+export default SquadBySlug;

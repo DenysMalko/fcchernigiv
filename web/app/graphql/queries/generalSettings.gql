@@ -1,0 +1,12 @@
+import { gql } from 'graphql-tag'
+
+const GENERAL_SETTINGS = gql`
+    query GeneralSettings {
+        generalSettings {
+            title
+            email
+        }
+    }
+`
+
+export default GENERAL_SETTINGS;

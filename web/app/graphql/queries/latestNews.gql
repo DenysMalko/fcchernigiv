@@ -1,0 +1,37 @@
+import { gql } from 'graphql-tag'
+
+const LatestNews = gql`
+    query LatestNews(
+        $categoryIn: [ID]!, 
+        $categoryNotIn: [ID]!,
+        $first: Int = 3
+    ) {
+        posts(
+            first: $first
+            where: { 
+                categoryIn: $categoryIn,
+                categoryNotIn: $categoryNotIn,
+                orderby: { 
+                    field: DATE, 
+                    order: DESC 
+                } 
+            }
+        ) {
+            nodes {
+                id
+                slug
+                title
+                date
+                excerpt
+                featuredImage {
+                    node {
+                        sourceUrl
+                        altText
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default LatestNews

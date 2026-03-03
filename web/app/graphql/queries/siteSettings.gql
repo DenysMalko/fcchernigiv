@@ -1,0 +1,16 @@
+import { gql } from 'graphql-tag'
+
+const SITE_SETTINGS = gql`
+    query SiteSettings {
+        page(id: "site-settings", idType: URI) {
+            siteSettings {
+                copyrights
+                socialLinkInstagram
+                socialLinkFacebook
+                socialLinkYoutube
+            }
+        }
+    }
+`
+
+export default SITE_SETTINGS;

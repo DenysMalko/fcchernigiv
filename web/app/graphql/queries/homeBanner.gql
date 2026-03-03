@@ -1,0 +1,33 @@
+import { gql } from 'graphql-tag'
+
+const HomeBanner = gql`
+    query HomeBanner(
+        $categoryIn: [ID]!,
+        $first: Int = 1
+    ) {
+        posts(
+            first: $first
+            where: {
+                categoryIn: $categoryIn,
+            }
+        ) {
+            edges {
+                node {
+                    id
+                    title
+                    content
+                    excerpt
+                    slug
+                    featuredImage {
+                        node {
+                            sourceUrl
+                            altText
+                        }
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default HomeBanner

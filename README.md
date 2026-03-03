@@ -1,6 +1,6 @@
 # fcchernigiv
 
-1. How to install
+1. Install WP with docker (backend)
     cd docker
     docker compose -p fcchernigiv up -d
 
@@ -22,3 +22,20 @@
     # Установим и активируем дефолтную тему
     docker compose run --rm wpcli theme install twentytwentyfive --activate || \
     docker compose run --rm wpcli theme install twentytwentyfour --activate
+
+2. Install headless (vue + nuxt)
+    cd fcchernigiv
+    npx nuxi@latest init web
+    
+    cd web
+    pnpm i
+    pnpm i -D @nuxtjs/tailwindcss
+    pnpm i graphql @urql/vue nuxt-urql @vueuse/nuxt
+    pnpm i -D @nuxt/image
+    pnpm add -D typescript vue-tsc @types/node
+    pnpm add @bicou/nuxt-urql @urql/vue graphql
+
+3. How to run localy
+    run docker (start container)
+    cd web
+    npm run dev

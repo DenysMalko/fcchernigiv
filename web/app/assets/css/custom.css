@@ -1,0 +1,212 @@
+@reference "tailwindcss";
+
+/* Article */
+
+/* Headings */
+.article h1.wp-block-heading {
+    @apply text-5xl font-bold mb-2 md:text-6xl md:mb-4;
+}
+
+.article h2.wp-block-heading {
+    @apply text-4xl font-bold mb-2 md:text-5xl md:mb-4;
+}
+
+.article h3.wp-block-heading {
+    @apply text-3xl font-bold mb-2 md:text-4xl md:mb-4;
+}
+
+.article h4.wp-block-heading {
+    @apply text-2xl font-bold mb-2 md:text-3xl md:mb-4;
+}
+
+.article h5.wp-block-heading {
+    @apply text-xl font-bold mb-2 md:text-2xl md:mb-4;
+}
+
+.article h6.wp-block-heading {
+    @apply text-xl font-bold mb-2 md:text-xl md:mb-4;
+}
+
+/* Paragraph */
+.article p {
+    @apply mb-2 md:mb-4;
+}
+
+.article p.has-medium-font-size {
+    @apply text-sm sm:text-base lg:text-lg;
+}
+
+.article p.has-small-font-size {
+    @apply text-xs sm:text-sm;
+}
+
+/* List */
+.article .wp-block-list {
+    @apply list-disc list-inside my-4;
+}
+
+/* Images */
+.article .wp-block-image {
+    @apply mb-2 md:mb-4;
+}
+
+.article .wp-block-image.alignfull img {
+    width: 100%;
+}
+
+.article .wp-block-image.aligncenter img {
+    margin: 0 auto;
+}
+
+.article .size-full .img {
+    @apply w-full;
+}
+
+.article .wp-element-caption {
+    @apply text-xs my-2 text-center;
+}
+
+/* Aligment */
+.article .has-text-align-center {
+    text-align: center;
+}
+
+.article .has-text-align-left {
+    text-align: left;
+}
+
+.article .has-text-align-right {
+    text-align: right;
+}
+
+/* Grid */
+.article .wp-block-group-is-layout-grid {
+    @apply grid grid-cols-2 md:grid-cols-3 gap-6 align-top items-start;
+}
+
+/* Flex */
+.article .wp-block-group-is-layout-flex {
+    @apply flex gap-6;
+}
+
+.article .is-content-justification-center {
+    justify-content: center
+}
+
+/* Table */
+.article table {
+    @apply min-w-full divide-y divide-[var(--border)];
+}
+
+.article table thead {
+    @apply bg-[var(--header-bg)] text-xs font-semibold uppercase text-black;
+}
+
+.article table thead th {
+    @apply px-6 py-3 text-start;
+}
+
+.article table tbody {
+    @apply divide-y divide-[var(--primary)];
+}
+
+.article table tbody td {
+    @apply size-px whitespace-nowrap px-6 py-3 text-sm text-[var(--primary)];
+}
+
+.article table tbody .highlighted td {
+    background-color: var(--btn-color);
+    color: var(--black);
+}
+
+.article table tbody td .position {
+    min-width: 20px
+}
+
+.article table tbody td .w_24 {
+    width: 24px;
+}
+
+@media (width >=48rem) {
+
+    .article table thead th.md_table-cell,
+    .article table tbody td.md_table-cell {
+        display: table-cell !important;
+    }
+}
+
+/* Dimentions */
+.article .min-w-40 {
+    @apply min-w-40;
+}
+
+.article .group-last:after {
+    content: " ";
+    display: block;
+    background-color: red;
+}
+
+/* Matches */
+.match-box--away .op,
+.match-box--home .fc {
+    order: -2;
+}
+
+.match-box--away .fc,
+.match-box--home .op {
+    order: 2;
+}
+
+.match-box--results.match-box--away .fc {
+    text-align: left;
+}
+
+.match-box--results.match-box--away .op {
+    text-align: right;
+}
+
+.match-box--results.match-box--home .fc {
+    text-align: right;
+}
+
+.match-box--results.match-box--home .op {
+    text-align: left;
+}
+
+.match-center .match-box__read-more {
+    display: none;
+}
+
+/* News page */
+.news-page {
+    overflow-anchor: none;
+}
+
+/* Video page */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity .15s ease, transform .15s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+    transform: translateY(4px);
+}
+
+/* Main menu */
+.active .menu-item {
+    @apply transform -skew-3 bg-[var(--black)] inline-block text-[var(--btn-color-alt)] w-auto
+}
+
+.active .menu-item>span {
+    @apply transform skew-3 inline-block;
+}
+
+.hs-dropdown-open\:opacity-100 {
+    opacity: 1 !important;
+}
+
+.hs-dropdown .-translate-y-2 {
+    translate: initial !important;
+}

@@ -1,0 +1,70 @@
+import { gql } from 'graphql-tag'
+
+const MatchesBySeasonTournament = gql`
+    query MatchesBySeasonTournament(
+        $tournament: String!,
+        $season: String!,
+    ) {
+        matchesUnit(
+            first: 50,
+            where: {
+                taxQuery: {
+                    relation: AND,
+                    taxArray: [
+                        {
+                            taxonomy: TOURNAMENT, 
+                            terms: [$tournament], 
+                            operator: IN, 
+                            field: SLUG
+                        },
+                        {
+                            taxonomy: SEASON, 
+                            terms: [$season], 
+                            operator: IN, 
+                            field: SLUG
+                        }
+                    ]
+                },
+                metaQuery: {
+                    metaArray: {
+                        compare: EQUAL_TO, 
+                        key: "match_finished", 
+                        value: "1"
+                    }
+                }, 
+                orderby: {
+                    field: DATE, 
+                    order: DESC
+                }
+            }
+        ) {
+            nodes {
+                id
+                slug
+                title
+                match {
+                    matchFinished
+                    matchHomeAway
+                    matchOponent
+                    matchPlace
+                    matchScore
+                    matchDate
+                    matchTime
+                    matchOponentLogo {
+                        node {
+                            altText
+                            sourceUrl
+                        }
+                    }
+                }
+                tournaments {
+                    nodes {
+                        name
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default MatchesBySeasonTournament;

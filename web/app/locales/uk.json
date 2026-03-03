@@ -1,0 +1,42 @@
+{
+    "global": {
+        "fc_chernigiv": "ФК Чернігів",
+        "more_details": "Детальніше"
+    },
+    "matches": {
+        "last_match": "Останній матч",
+        "next_match": "Наступний матч",
+        "all_results": "Всi результати",
+        "table": "Таблиця",
+        "table_matches": "Турнірна таблиця",
+        "calendar": "Календар",
+        "calendar_matches": "Календар матчів",
+        "results": "Результати",
+        "results_matches": "Результати матчів",
+        "retry": "Повторити",
+        "match_center": "Матч-Центр",
+        "error_title": "Матч не завантажився",
+        "error_generic": "Спробуй ще раз.",
+        "details": "Деталі матчу"
+    },
+    "news": {
+        "title": "Новини",
+        "read_news": "Читати новину",
+        "last_news": "Останнi новини"
+    },
+    "team": {
+        "staff_title": "Керiвництво",
+        "squad_title": "Склад команди"
+    },
+    "media": {
+        "foto": "Фото",
+        "video": "Відео",
+        "foto_details": "Фотозвiт"
+    },
+    "school": {
+        "title": "ДЮСШ ФК Чернігів"
+    },
+    "partners": {
+        "title": "Партнерам"
+    }
+}

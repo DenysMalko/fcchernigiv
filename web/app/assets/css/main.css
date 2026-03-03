@@ -1,0 +1,69 @@
+@import "preline/variants.css";
+@import "tailwindcss";
+
+@font-face {
+    font-family: "BalemonoVariable";
+    src: url("/fonts/BalemonoVariable-Regular.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+}
+
+@theme {
+    --color-yellow: #ffd100;
+    --default-font-family: "BalemonoVariable", ui-sans-serif, system-ui, -apple-system, " Segoe UI",
+        Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@custom-variant dark (&:where(html[data-theme="dark"] *));
+@custom-variant dark (&:where(html.dark *));
+
+/* Светлая тема — значения по умолчанию */
+:root {
+    --bg: #000;
+    --fg: #ffd100;
+
+    --primary: #ffd100;
+    --secondary: #000;
+    --alternate: #717171;
+    --muted: #0f172a;
+    --card: #111827;
+    --border: #ffd100;
+    --header-bg: #ffd100;
+    --btn-color: #ffd100;
+    --btn-color-alt: #fff;
+    --skeleton: #717171;
+    --black: #000;
+    --yellow: #ffd100;
+}
+
+/* Тёмная тема — переопределяем токены */
+html[data-theme="dark"],
+html.dark {
+    --bg: #ffffff;
+    --fg: #000;
+
+    --primary: #000;
+    --secondary: #717171;
+    --alternate: #ffd100;
+    --muted: #f3f4f6;
+    --card: #ffffff;
+    --border: #71717b;
+    --header-bg: #717171;
+    --btn-color: #717171;
+    --btn-color-alt: #ffd100;
+    --skeleton: #717171;
+    --black: #000;
+    --yellow: #ffd100;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--fg);
+}
+
+:root {
+    color-scheme: light dark;
+}

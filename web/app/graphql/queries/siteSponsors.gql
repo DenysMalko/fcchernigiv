@@ -1,0 +1,12 @@
+import { gql } from 'graphql-tag'
+
+const SITE_SPONSORS = gql`
+    query SiteSponsors {
+        page(id: "site-sponsors", idType: URI) {
+            content
+            date
+        }
+    }
+`
+
+export default SITE_SPONSORS;

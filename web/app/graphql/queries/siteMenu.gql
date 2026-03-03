@@ -1,0 +1,24 @@
+import { gql } from 'graphql-tag'
+
+const SITE_MENU = gql`
+    query SiteMenu(
+        $menuSlug: String
+    ) {
+        menus(where: {slug: $menuSlug}) {
+            edges {
+                node {
+                    menuItems {
+                        edges {
+                            node {
+                                label
+                                uri
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+`
+
+export default SITE_MENU;

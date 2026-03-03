@@ -1,0 +1,21 @@
+import { gql } from 'graphql-tag'
+
+const PageByUri = gql`
+  query PageByUri($uri: ID!) {
+    page(id: $uri, idType: URI) {
+      id
+      slug
+      title
+      date
+      content
+      featuredImage {
+        node {
+          sourceUrl
+          altText
+        }
+      }
+    }
+  }
+`
+
+export default PageByUri

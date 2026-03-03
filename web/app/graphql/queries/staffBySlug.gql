@@ -1,0 +1,28 @@
+import { gql } from 'graphql-tag'
+
+const StaffBySlug = gql`
+    query StaffBySlug($slug: String!) {
+        staffUnitBy(
+            slug: $slug
+        ) {
+            id
+            title
+            slug
+            content
+            featuredImage {
+                node {
+                    altText
+                    sourceUrl
+                }
+            }
+            staff {
+                staffBirthday
+                staffInClub
+                staffPlace
+                staffPosition
+            }
+        }
+    }
+`
+
+export default StaffBySlug;
