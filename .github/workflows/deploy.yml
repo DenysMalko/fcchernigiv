@@ -41,13 +41,23 @@ jobs:
 
       - name: Create dist.zip (contents of dist/)
         run: |
-          rm -rf .deploy
-          mkdir -p .deploy
-          cd dist
-          zip -r ../.deploy/dist.zip . -x "**/.DS_Store"
-          cd ..
-          ls -la .deploy
-        working-directory: web
+          set -euo pipefail
+
+          DIST_DIR="$GITHUB_WORKSPACE/web/dist"
+          DEPLOY_DIR="$GITHUB_WORKSPACE/web/.deploy"
+          ZIP_PATH="$DEPLOY_DIR/dist.zip"
+
+          test -d "$DIST_DIR"
+          test -f "$DIST_DIR/index.html"
+          command -v zip
+
+          rm -rf "$DEPLOY_DIR"
+          mkdir -p "$DEPLOY_DIR"
+
+          cd "$DIST_DIR"
+          zip -r "$ZIP_PATH" . -x "**/.DS_Store"
+
+          ls -la "$DEPLOY_DIR"
 
       - name: Upload & Deploy via HTTP (deploy.php)
         run: |
