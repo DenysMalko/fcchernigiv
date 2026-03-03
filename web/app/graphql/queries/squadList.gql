@@ -1,0 +1,30 @@
+import { gql } from 'graphql-tag'
+
+const SquadList = gql`
+    query SquadList {
+        squadsUnit(
+            first: 30
+        ) {
+            nodes {
+                id
+                title
+                slug
+                featuredImage {
+                    node {
+                        sourceUrl
+                        altText
+                    }
+                }
+                player {
+                    playerBirthday
+                    playerInClub
+                    playerNumber
+                    playerPlace
+                    playerPosition
+                }
+            }
+        }
+    }
+`
+
+export default SquadList;
