@@ -2,38 +2,36 @@
 declare(strict_types=1);
 
 /**
- * Simple ZIP deploy for shared hosting.
- * Upload dist.zip to /_deploy/dist.zip (via FTP), then POST to this script.
- *
- * Security:
- *  - Only accepts POST
- *  - Requires X-Deploy-Token header (constant-time compare)
+ * HTTP ZIP deploy for shared hosting.
+ * GitHub Actions uploads dist.zip via multipart/form-data (field name: "file")
+ * Then this script unzips and swaps webroot.
  */
 
-const DEPLOY_TOKEN = 'gYTJVrcaUgt9GUhgzwdTTdk10UAptEOibJjze5vsFDFUSsSUYs3dMMT0aj9aXZrP';
+const DEPLOY_TOKEN = 'PASTE_YOUR_LONG_RANDOM_TOKEN_HERE'; // <-- поменяй
 const DEPLOY_DIR   = __DIR__ . '/_deploy';
 const ZIP_NAME     = 'dist.zip';
 
 const KEEP_PATHS = [
-  '_deploy',         // keep deploy dir
-  'deploy.php',      // keep this script
-  '.htaccess',       // keep htaccess if you have it
-  'robots.txt',      // optional
-  'sitemap.xml',     // optional
+  '_deploy',
+  'deploy.php',
+  '.htaccess',
+  'robots.txt',
+  'sitemap.xml',
 ];
 
-function fail(int $code, string $message): void {
+function jsonOut(int $code, array $payload): void {
   http_response_code($code);
   header('Content-Type: application/json; charset=utf-8');
-  echo json_encode(['ok' => false, 'error' => $message], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+  echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
   exit;
 }
 
+function fail(int $code, string $message): void {
+  jsonOut($code, ['ok' => false, 'error' => $message]);
+}
+
 function ok(array $data = []): void {
-  http_response_code(200);
-  header('Content-Type: application/json; charset=utf-8');
-  echo json_encode(['ok' => true] + $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-  exit;
+  jsonOut(200, ['ok' => true] + $data);
 }
 
 function timingSafeEquals(string $a, string $b): bool {
@@ -85,7 +83,6 @@ function shouldKeep(string $basename): bool {
   return in_array($basename, KEEP_PATHS, true);
 }
 
-// ---- main ----
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
   fail(405, 'Method Not Allowed');
 }
@@ -95,52 +92,67 @@ if (!timingSafeEquals($token, DEPLOY_TOKEN)) {
   fail(401, 'Unauthorized');
 }
 
+if (!extension_loaded('zip')) {
+  fail(500, 'PHP zip extension is not enabled on server');
+}
+
 if (!is_dir(DEPLOY_DIR) && !mkdir(DEPLOY_DIR, 0755, true)) {
   fail(500, 'Cannot create _deploy directory');
 }
 
-$zipPath = DEPLOY_DIR . '/' . ZIP_NAME;
-if (!is_file($zipPath)) {
-  fail(400, "ZIP not found at {$zipPath}. Upload it first via FTP.");
+// Expect multipart upload: field name "file"
+if (empty($_FILES['file']) || !is_array($_FILES['file'])) {
+  fail(400, 'No file uploaded. Use multipart field name "file".');
 }
 
+$f = $_FILES['file'];
+if (($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+  fail(400, 'Upload error code: ' . (string)($f['error'] ?? 'unknown'));
+}
+
+$tmpName = (string)$f['tmp_name'];
+$zipPath = DEPLOY_DIR . '/' . ZIP_NAME;
+
+// Move uploaded file into deploy dir
+if (!move_uploaded_file($tmpName, $zipPath)) {
+  fail(500, 'Failed to move uploaded file');
+}
+
+// Extract
 $tmpDir = DEPLOY_DIR . '/tmp_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4));
 if (!mkdir($tmpDir, 0755, true)) {
+  @unlink($zipPath);
   fail(500, 'Cannot create temp dir');
 }
 
 $zip = new ZipArchive();
 if ($zip->open($zipPath) !== true) {
   rrmdir($tmpDir);
+  @unlink($zipPath);
   fail(400, 'Cannot open ZIP (corrupted?)');
 }
 
 if (!$zip->extractTo($tmpDir)) {
   $zip->close();
   rrmdir($tmpDir);
+  @unlink($zipPath);
   fail(500, 'Failed to extract ZIP');
 }
 $zip->close();
 
-/**
- * dist.zip should contain the CONTENTS of dist/:
- *  - index.html
- *  - _nuxt/
- *  - assets/ ...
- */
-$srcRoot = $tmpDir;
-
-// Safety check: must contain index.html
-if (!is_file($srcRoot . '/index.html')) {
+// ZIP must contain dist contents at root
+if (!is_file($tmpDir . '/index.html')) {
   rrmdir($tmpDir);
-  fail(400, 'Extracted ZIP does not contain index.html at root. Ensure you zipped dist/ contents, not dist folder itself.');
+  @unlink($zipPath);
+  fail(400, 'ZIP root must contain index.html. Zip the CONTENTS of dist/, not the dist folder.');
 }
 
-// Clean target webroot except KEEP_PATHS
+// Clean webroot except KEEP_PATHS
 $target = __DIR__;
 $items = scandir($target);
 if ($items === false) {
   rrmdir($tmpDir);
+  @unlink($zipPath);
   fail(500, 'Cannot scan target dir');
 }
 
@@ -153,11 +165,11 @@ foreach ($items as $item) {
   else @unlink($path);
 }
 
-// Copy new build to webroot
-copyDir($srcRoot, $target);
+// Copy new build in place
+copyDir($tmpDir, $target);
 
 // Cleanup
-@unlink($zipPath);
 rrmdir($tmpDir);
+@unlink($zipPath);
 
 ok(['message' => 'Deployed successfully']);

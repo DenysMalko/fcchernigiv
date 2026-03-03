@@ -1,4 +1,4 @@
-name: Build & Deploy (Nuxt SSG ZIP to FTP + deploy.php)
+name: Build & Deploy (Nuxt SSG via HTTP upload)
 
 on:
   workflow_dispatch:
@@ -31,13 +31,6 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
 
-      - name: Check toolchain
-        run: |
-          which node
-          node -v
-          which pnpm
-          pnpm -v
-
       - name: Install deps
         run: pnpm install --frozen-lockfile
         working-directory: web
@@ -48,38 +41,17 @@ jobs:
 
       - name: Create dist.zip (contents of dist/)
         run: |
-          set -euo pipefail
-          DIST_DIR="$GITHUB_WORKSPACE/web/dist"
-          DEPLOY_DIR="$GITHUB_WORKSPACE/web/.deploy"
-          ZIP_PATH="$DEPLOY_DIR/dist.zip"
+          rm -rf .deploy
+          mkdir -p .deploy
+          cd dist
+          zip -r ../.deploy/dist.zip . -x "**/.DS_Store"
+          cd ..
+          ls -la .deploy
+        working-directory: web
 
-          test -d "$DIST_DIR"
-          test -f "$DIST_DIR/index.html"
-          command -v zip
-
-          rm -rf "$DEPLOY_DIR"
-          mkdir -p "$DEPLOY_DIR"
-
-          cd "$DIST_DIR"
-          zip -r "$ZIP_PATH" . -x "**/.DS_Store"
-
-          ls -la "$DEPLOY_DIR"
-
-      # Загружаем ОДИН zip-файл в /_deploy/ на сервере
-      - name: Upload dist.zip via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: web/.deploy/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}/_deploy/
-          dangerous-clean-slate: false
-
-      # Дёргаем deploy.php, чтобы распаковать и заменить файлы сайта
-      - name: Trigger server-side deploy (unzip + swap)
+      - name: Upload & Deploy via HTTP (deploy.php)
         run: |
-          curl -sS -X POST "${{ secrets.DEPLOY_URL }}" \
+          curl -sS --fail \
+            -X POST "${{ secrets.DEPLOY_URL }}" \
             -H "X-Deploy-Token: ${{ secrets.DEPLOY_TOKEN }}" \
-            --fail
+            -F "file=@web/.deploy/dist.zip"
