@@ -1,14 +1,9 @@
 name: Build & Deploy (Nuxt SSG to FTP)
 
 on:
-  # ручной запуск
   workflow_dispatch:
-
-  # по расписанию (каждые 30 минут)
   schedule:
     - cron: "*/30 * * * *"
-
-  # запуск по webhook из WP (repository_dispatch)
   repository_dispatch:
     types: [wp_content_updated]
 
@@ -19,11 +14,22 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 1) Ставим pnpm (добавляет в PATH)
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+          run_install: false
+
+      # 2) Ставим Node и включаем кеш pnpm
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -31,21 +37,15 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+      # 3) Проверка, что pnpm доступен
+      - name: Check pnpm
+        run: |
+          which pnpm
+          pnpm -v
 
       - name: Install deps
         run: pnpm install --frozen-lockfile
         working-directory: web
-
-      # Если у тебя есть env-переменные (WP GraphQL URL и т.п.) —
-      # добавь их в GitHub Secrets и раскомментируй:
-      # - name: Create .env
-      #   run: |
-      #     echo "NUXT_PUBLIC_WP_GRAPHQL=${{ secrets.NUXT_PUBLIC_WP_GRAPHQL }}" >> .env
-      #   working-directory: web
 
       - name: Generate SSG
         run: pnpm generate
@@ -55,7 +55,6 @@ jobs:
         run: |
           test -d dist
           test -f dist/index.html
-          echo "Dist preview:"
           ls -la dist | head
         working-directory: web
 
@@ -67,6 +66,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: web/dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          # ВНИМАНИЕ: true удалит ВСЁ в server-dir перед загрузкой.
-          # Оставь false, если в этой папке есть wp/cms или любые ручные файлы.
           dangerous-clean-slate: false
