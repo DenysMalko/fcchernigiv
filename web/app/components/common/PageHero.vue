@@ -15,7 +15,7 @@ withDefaults(
 <template>
     <div class="relative">
         <div class="
-            h-80 md:h-[60dvh]
+            h-80 md:h-[80dvh]
             flex
             flex-col
             bg-cover

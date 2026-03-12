@@ -1,7 +1,7 @@
 <template>
     <div role="status" class="group shadow-xs animate-pulse flex flex-col">
         <div role="status"
-            class="h-80 md:h-[60dvh] flex items-center justify-center bg-[var(--skeleton)] rounded-base animate-pulse">
+            class="h-80 md:h-[80dvh] flex items-center justify-center bg-[var(--skeleton)] rounded-base animate-pulse">
             <img class="my-4 max-w-24" src="assets/images/logos/logo_black.svg" alt="завантаження">
             <span class="sr-only">завантаження...</span>
         </div>
