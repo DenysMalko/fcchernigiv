@@ -22,10 +22,10 @@ function toggle() {
             class="inline-flex items-center gap-2 pr-0 pl-3 sm:px-5 py-2 text-[var(--fg)] transition cursor-pointer"
             aria-label="Toggle color theme">
             <span class="inline-flex" v-if="isDark">
-                <Icon name="ri:sun-fill" class="w-6 h-6 text-black" />
+                <Icon name="ri:sun-fill" class="w-6 h-6 text-[var(--header-bg)]" />
             </span>
             <span class="inline-flex" v-else>
-                <Icon name="ri:moon-fill" class="w-6 h-6 text-black" />
+                <Icon name="ri:moon-fill" class="w-6 h-6 text-[var(--header-bg)]" />
             </span>
         </button>
     </ClientOnly>
