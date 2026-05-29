@@ -1,13 +1,24 @@
 <script setup lang="ts">
 import Menu from '~/components/layout/Menu.vue';
 import ThemeToggle from '~/components/common/ThemeToggle.vue';
+
+const { t } = useI18nText()
 </script>
 
 <template>
     <div id="header-sentinel" aria-hidden="true" class="h-px"></div>
 
     <header id="site-header"
-        class="flex flex-wrap sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--header-bg)]">
+        class="flex flex-wrap flex-col sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--header-bg)]">
+        <div class="bg-black text-[var(--header-bg)] py-2 uppercase">
+            <div class="max-w-[96rem] w-full mx-auto px-4 md:px-6 lg:px-8 flex justify-between items-center">
+                <span class="py-2 sm:p-2">футбольний клуб чернігів</span>
+                <!-- Theme Switcher -->
+                <div class="color-switcher hidden sm:block">
+                    <ThemeToggle />
+                </div>
+            </div>
+        </div>
         <nav
             class="max-w-[96rem] w-full mx-auto px-4 md:px-6 lg:px-8 [.is-sticky_&]:sm:py-0 transition-[padding] duration-300 ease-out">
             <div class="relative sm:flex sm:items-center sm:[&:has(.hs-dropdown:hover)]:shadow-xl transition-[box-shadow] duration-300 ease-out
@@ -52,12 +63,8 @@ import ThemeToggle from '~/components/common/ThemeToggle.vue';
                 </div>
 
                 <!-- RIGHT cluster -->
-                <div class="ml-auto flex items-center gap-2 lg:pr-2">
+                <div class="ml-auto flex items-center gap-2">
                     <Menu />
-                    <!-- Theme Switcher -->
-                    <div class="color-switcher hidden sm:block">
-                        <ThemeToggle />
-                    </div>
                 </div>
             </div>
         </nav>
