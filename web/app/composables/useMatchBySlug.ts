@@ -15,6 +15,7 @@ export type MatchData = {
         matchOponent?: string
         matchPlace?: string
         matchScore?: string
+        matchPenalties?: string
         matchDate?: string
         matchTime?: string
         matchOponentLogo?: { node?: { sourceUrl: string; altText?: string } } | null
@@ -25,7 +26,7 @@ export type MatchData = {
 export function useMatchBySlug(slug: Ref<string>) {
     const result = useQuery<{ matchUnitBy: MatchData | null }>({
         query: MatchBySlug,
-        variables: computed(() => ({ slug: slug.value }))
+        variables: computed(() => ({ uri: `/match/${slug.value}/` }))
     })
 
     const item = computed(() => result.data.value?.matchUnitBy ?? null)

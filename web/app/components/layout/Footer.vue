@@ -6,7 +6,7 @@ import { computed, onMounted, ref } from 'vue';
 const { data: siteSettings, ready: siteSettingsReady } = useSiteSettings();
 const { items: footerMenu, ready: footerMenuReady } = useMenu('Footer Menu');
 const isMounted = ref(false)
-const defaultCopyrights = 'ФК Чернiгiв © 2008 - 2025. Всі права захищені.'
+const defaultCopyrights = 'ФК Чернiгiв © 2008 - 2026. Всі права захищені.'
 
 if (import.meta.server) {
     await Promise.all([siteSettingsReady, footerMenuReady])

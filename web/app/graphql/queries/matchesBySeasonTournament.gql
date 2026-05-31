@@ -48,6 +48,7 @@ const MatchesBySeasonTournament = gql`
                     matchOponent
                     matchPlace
                     matchScore
+                    matchPenalties
                     matchDate
                     matchTime
                     matchOponentLogo {

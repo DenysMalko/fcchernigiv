@@ -33,13 +33,13 @@ const onMenuClickCapture = (event: Event) => {
         aria-labelledby="hs-navbar-basic-usage-collapse" @click.capture="onMenuClickCapture">
         <div class="flex flex-col gap-y-3 sm:gap-y-0 my-5 sm:flex-row sm:items-center sm:justify-end sm:my-0 lg:ps-4">
             <NuxtLink to="/news" :class="{ active: isActive('news') }"
-                class="text-base sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75"
+                class="text-base sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75"
                 :aria-current="isActive('news') ? 'page' : undefined" data-slug="news">
                 <span class="menu-item px-2"><span>Новини</span></span>
             </NuxtLink>
 
             <div data-slug="team"
-                :class="['hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('team') }]">
+                :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('team') }]">
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
@@ -80,7 +80,7 @@ const onMenuClickCapture = (event: Event) => {
             </div>
 
             <div data-slug="club"
-                :class="['hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('club') }]">
+                :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('club') }]">
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
@@ -136,7 +136,7 @@ const onMenuClickCapture = (event: Event) => {
             </div>
 
             <div data-slug="matches"
-                :class="['hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('matches') }]">
+                :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('matches') }]">
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
@@ -177,7 +177,7 @@ const onMenuClickCapture = (event: Event) => {
             </div>
 
             <div data-slug="school"
-                :class="['hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('school') }]">
+                :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('school') }]">
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
@@ -284,7 +284,7 @@ const onMenuClickCapture = (event: Event) => {
             </div>
 
             <div data-slug="media"
-                :class="['hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('media') }]">
+                :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('media') }]">
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
@@ -342,7 +342,7 @@ const onMenuClickCapture = (event: Event) => {
             </div>
 
             <div data-slug="partners"
-                :class="['hs-dropdown sm:px-3 sm:py-10 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('partners') }]">
+                :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('partners') }]">
                 <button id="hs-mega-menu" type="button"
                     class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">

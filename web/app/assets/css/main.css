@@ -1,5 +1,6 @@
 @import "preline/variants.css";
 @import "tailwindcss";
+@source inline("flex items-center gap-x-2 gap-x-3 hidden md:table-cell text-sm w-[24px]");
 
 @font-face {
     font-family: "BalemonoVariable";

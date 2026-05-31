@@ -54,11 +54,17 @@ const { item, fetching, error } = useLastMatch()
                     }}</span>
                 </div>
                 <!-- Score -->
-                <div
-                    class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 w-1/3 text-2xl md:text-6xl font-bold text-center content-center">
-                    <span class="inline-block transform skew-3">
+                <div class="w-1/3 text-center content-center">
+                    <div
+                        class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 inline-block text-2xl md:text-6xl font-bold">
                         {{ item?.match?.matchScore }}
-                    </span>
+                    </div>
+                    <div v-if="item?.match?.matchPenalties" class="flex flex-col">
+                        <span class="text-sm">По пенальті:</span>
+                        <span class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 mx-auto px-2">
+                            {{ item?.match?.matchPenalties }}
+                        </span>
+                    </div>
                 </div>
                 <!-- Oponent -->
                 <div class="w-1/3 text-center op">
