@@ -157,14 +157,24 @@ useSeoMeta({
                                         <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
                                             class="mx-auto w-auto h-[24px] md:h-[48px]" />
                                         <span class="text-xs md:text-base inline-block">{{ t('global.fc_chernigiv')
-                                            }}</span>
+                                        }}</span>
                                     </div>
                                     <!-- Score -->
                                     <div
-                                        class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 w-1/3 text-2xl md:text-6xl font-bold text-center flex align-middle justify-center items-center">
-                                        <span class="inline-block transform skew-3">
-                                            {{ item?.match?.matchScore }}
-                                        </span>
+                                        class="w-1/3 text-center flex flex-col align-middle justify-center items-center">
+                                        <div
+                                            class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 text-2xl md:text-6xl font-bold">
+                                            <span class="inline-block transform skew-3">
+                                                {{ item?.match?.matchScore }}
+                                            </span>
+                                        </div>
+                                        <div v-if="item?.match?.matchPenalties" class="flex flex-col ">
+                                            <span class="text-sm">По пенальті:</span>
+                                            <span
+                                                class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3">
+                                                {{ item?.match?.matchPenalties }}
+                                            </span>
+                                        </div>
                                     </div>
                                     <!-- Oponent -->
                                     <div class="w-1/3 text-center op">
@@ -176,7 +186,7 @@ useSeoMeta({
                                             :alt="item?.match?.matchOponent"
                                             class="mx-auto w-auto h-[24px] md:h-[48px]" />
                                         <span class="text-xs md:text-base block">{{ item?.match?.matchOponent
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                 </div>
                             </div>

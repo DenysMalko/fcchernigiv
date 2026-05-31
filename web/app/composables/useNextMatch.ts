@@ -12,6 +12,7 @@ export type MatchData = {
         matchOponent?: string
         matchPlace?: string
         matchScore?: string
+        matchPenalties?: string
         matchDate?: string
         matchTime?: string
         matchOponentLogo?: { node?: { sourceUrl: string; altText?: string } } | null

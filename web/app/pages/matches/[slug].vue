@@ -117,12 +117,18 @@ useSeoMeta({
                                 <span class="text-xs md:text-base inline-block">{{ t('global.fc_chernigiv') }}</span>
                             </div>
                             <!-- Score -->
-                            <div
-                                class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 w-1/3 text-2xl md:text-6xl font-bold text-center content-center">
-                                <span class="inline-block transform skew-3">
-                                    <span v-if="item?.match?.matchScore">{{ item?.match?.matchScore }}</span>
-                                    <span v-else>-</span>
-                                </span>
+                            <div class="w-1/3 text-center content-center">
+                                <div
+                                    class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 inline-block text-2xl md:text-6xl font-bold py-6 px-4">
+                                    {{ item?.match?.matchScore }}
+                                </div>
+                                <div v-if="item?.match?.matchPenalties" class="flex flex-col">
+                                    <span class="text-sm">По пенальті:</span>
+                                    <span
+                                        class="bg-[var(--black)] text-[var(--btn-color-alt)] transform -skew-3 mx-auto px-2">
+                                        {{ item?.match?.matchPenalties }}
+                                    </span>
+                                </div>
                             </div>
                             <!-- Oponent -->
                             <div class="w-1/3 text-center op">

@@ -32,7 +32,7 @@ const { t } = useI18nText()
                         <NuxtLink to="/" class="flex-none font-bold text-lg text-[var(--primary)] py-2 sm:p-2"
                             aria-label="FC Chernigiv">
                             <img src="assets/images/logos/logo_black.svg" alt="FC Chernigiv"
-                                class="w-[48px] lg:w-[96px] h-auto [.is-sticky_&]:sm:w-[42px] transition-[width] duration-300 ease-out" />
+                                class="w-[48px] lg:w-[72px] h-auto [.is-sticky_&]:sm:w-[42px] transition-[width] duration-300 ease-out" />
                         </NuxtLink>
                         <div class="sm:hidden flex">
                             <button type="button"
@@ -55,9 +55,6 @@ const { t } = useI18nText()
                                     <path d="m6 6 12 12" />
                                 </svg>
                             </button>
-                            <div class="sm:hidden">
-                                <ThemeToggle />
-                            </div>
                         </div>
                     </div>
                 </div>

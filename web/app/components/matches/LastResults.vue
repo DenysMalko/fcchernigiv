@@ -60,6 +60,7 @@ const { items, fetching, error } = useLastResults()
                         class="bg-[var(--black)] text-[var(--btn-color-alt)] basis-2/12 text-center transform -skew-3 text-sm self-center">
                         <span class="inline-block transform skew-3">
                             {{ item?.match?.matchScore }}
+                            <span v-if="item?.match?.matchPenalties">*</span>
                         </span>
                     </div>
                     <div class="basis-5/12 px-2 op self-center leading-none">{{ item?.match?.matchOponent }}</div>

@@ -1,9 +1,9 @@
 import { gql } from 'graphql-tag'
 
 const MatchBySlug = gql`
-    query MatchBySlug($slug: String!) {
+    query MatchBySlug($uri: String!) {
         matchUnitBy(
-            slug: $slug
+            uri: $uri
         ) {
             id
             slug
@@ -22,6 +22,7 @@ const MatchBySlug = gql`
                 matchOponent
                 matchPlace
                 matchScore
+                matchPenalties
                 matchDate
                 matchTime
                 matchOponentLogo {
