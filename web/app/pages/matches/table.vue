@@ -43,7 +43,6 @@ useSeoMeta({
             <!-- Title -->
             <PageTitle :title="t('matches.table_matches')" wrapper-class="mx-auto text-left mb-0" />
             <!-- End Title -->
-
             <div class="max-w-5xl px-0 pt-6 lg:pt-10 pb-12 sm:px-6 lg:px-8 mx-auto text-[var(--primary)]">
 
                 <!-- Tabs -->
