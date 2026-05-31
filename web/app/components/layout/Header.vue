@@ -12,7 +12,7 @@ const { t } = useI18nText()
         class="flex flex-wrap flex-col sm:justify-start sm:flex-nowrap z-50 w-full text-sm py-0 border-b border-[var(--border)] bg-[var(--header-bg)]">
         <div class="bg-black text-[var(--header-bg)] py-2 uppercase">
             <div class="max-w-[96rem] w-full mx-auto px-4 md:px-6 lg:px-8 flex justify-between items-center">
-                <span class="py-2 sm:p-2">футбольний клуб чернігів</span>
+                <span class="py-2 sm:p-2">Футбольний Клуб Чернігів</span>
                 <!-- Theme Switcher -->
                 <div class="color-switcher hidden sm:block">
                     <ThemeToggle />
