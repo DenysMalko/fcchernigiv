@@ -29,10 +29,18 @@ const NewsList = gql`
                     title
                     date
                     excerpt
+                    news {
+                        newsMini {
+                            node {
+                                sourceUrl
+                                altText
+                            }
+                        }
+                    }
                     featuredImage {
                         node {
-                        sourceUrl
-                        altText
+                            sourceUrl
+                            altText
                         }
                     }
                 }

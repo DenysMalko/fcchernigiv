@@ -77,12 +77,12 @@ watch(
                                         : {}">
                             <div
                                 class="z-[1] max-w-[96rem] w-full mx-auto mt-auto w-2/3 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
-                                <div class="bg-[var(--header-bg)] p-4 sm:p-6 lg:p-8">
+                                <div class="bg-[var(--header-bg)] p-2 sm:p-3 lg:p-4 inline-block">
                                     <span v-for="tag in (post.tags?.nodes || [])" :key="tag.name"
                                         class="block text-black text-xs md:text-base">
                                         {{ tag.name }}
                                     </span>
-                                    <span class="block text-black text-sm text-2xl md:text-3xl">{{ post.title }}</span>
+                                    <span class="block text-black text-sm text-lg md:text-xl">{{ post.title }}</span>
                                     <div class="mt-2 sm:mt-4">
                                         <NuxtLink :to="`/news/${post.slug}`"
                                             class="bg-[var(--black)] text-[var(--btn-color-alt)] py-2 px-8 inline-flex items-center gap-x-2 text-sm font-medium border border-transparent hover:opacity-75 focus:outline-hidden focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none">

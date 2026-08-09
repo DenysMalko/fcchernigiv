@@ -32,10 +32,6 @@ useSeoMeta({
     <LatestNews />
     <!-- END Latest News -->
 
-    <!-- Donate -->
-    <HomeBanner />
-    <!-- END Donate -->
-
     <!-- Match center -->
     <MatchCenter />
     <!-- END Match Center -->

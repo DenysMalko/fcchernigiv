@@ -46,10 +46,10 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                         <!-- Card -->
                         <NuxtLink :to="`/news/${post.slug}`" class="focus:outline-hidden">
                             <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">
-                                <img v-if="post.featuredImage?.node?.sourceUrl"
+                                <img v-if="post.news?.newsMini?.node?.sourceUrl || post.featuredImage?.node?.sourceUrl"
                                     class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
-                                    :src="post.featuredImage?.node?.sourceUrl"
-                                    :alt="post.featuredImage?.node?.altText || post.title" />
+                                    :src="post.news?.newsMini?.node?.sourceUrl || post.featuredImage?.node?.sourceUrl"
+                                    :alt="post.news?.newsMini?.node?.altText || post.featuredImage?.node?.altText || post.title" />
                                 <img v-else
                                     class="size-full absolute top-0 start-0 object-contain md:object-none group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
                                     :src="logoGrey" :alt="post?.title">
