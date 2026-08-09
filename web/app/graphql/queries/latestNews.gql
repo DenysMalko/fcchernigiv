@@ -23,6 +23,14 @@ const LatestNews = gql`
                 title
                 date
                 excerpt
+                news {
+                    newsMini {
+                        node {
+                            sourceUrl
+                            altText
+                        }
+                    }
+                }
                 featuredImage {
                     node {
                         sourceUrl

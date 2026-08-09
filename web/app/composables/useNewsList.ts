@@ -9,6 +9,9 @@ export type NewsCard = {
     title: string
     date: string
     excerpt: string
+    news?: {
+        newsMini?: { node?: { sourceUrl: string; altText?: string } } | null
+    } | null
     featuredImage?: { node?: { sourceUrl: string; altText?: string } } | null
 }
 

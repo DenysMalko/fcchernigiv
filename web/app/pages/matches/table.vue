@@ -51,7 +51,7 @@ useSeoMeta({
 
                 <div class="flex justify-between mb-4">
                     <!-- Season Toggle -->
-                    <TournamentToggle v-model="tournament" />
+                    <TournamentToggle v-model="tournament" class="hidden" />
                     <!-- End Season Toggle -->
 
                     <!-- Season Toggle -->

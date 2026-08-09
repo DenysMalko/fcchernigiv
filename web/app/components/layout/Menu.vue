@@ -56,7 +56,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -97,7 +97,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -153,7 +153,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -194,7 +194,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-4">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -301,7 +301,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-2">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -359,7 +359,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-2">
                         <div class="flex flex-col">
                             <NuxtLink

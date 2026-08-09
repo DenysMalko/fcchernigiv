@@ -10,7 +10,7 @@ const { t } = useI18nText()
 <template>
     <section id="match-center" class="match-center">
         <div
-            class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 md:p-6 lg:p-8 lg:py-18">
+            class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 md:p-6 lg:p-8 lg:pb-18">
             <div class="w-full text-left">
                 <!-- Title -->
                 <PageTitle :title="t('matches.match_center')" />
