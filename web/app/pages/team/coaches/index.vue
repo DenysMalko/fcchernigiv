@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
-import { useStaffList } from '~/composables/useStaffList'
+import { useCoachList } from '~/composables/useCoachList'
 import PageTitle from '~/components/common/PageTitle.vue'
 import SkeletonPlayerCard from '~/components/skeletons/SkeletonPlayerCard.vue'
 
@@ -8,7 +8,7 @@ const { t } = useI18nText()
 const requestUrl = useRequestURL()
 
 // Main data
-const { items, fetching, error, ready } = useStaffList()
+const { items, fetching, error, ready } = useCoachList()
 if (import.meta.server) {
     await ready
 }
@@ -22,9 +22,9 @@ const splitName = (title: string) => {
     }
 }
 
-const pageTitle = computed(() => t('team.staff_title'))
-const seoDescription = computed(() => 'Тренерський та адміністративний штаб ФК Чернiгiв: склад, ролі та профілі.')
-const canonicalUrl = computed(() => new URL('/team/staff', requestUrl.origin).toString())
+const pageTitle = computed(() => t('team.coaches_title'))
+const seoDescription = computed(() => 'Тренери ФК Чернiгiв')
+const canonicalUrl = computed(() => new URL('/team/coaches', requestUrl.origin).toString())
 
 useHead({
     title: pageTitle,
@@ -46,7 +46,7 @@ useSeoMeta({
             class="max-w-[96rem] w-full mx-auto text-center flex justify-center gap-4 sm:gap-8 p-4 sm:p-0 sm:py-6 md:px-6 lg:px-8 lg:py-10">
             <div class="w-full text-left">
                 <!-- Title -->
-                <PageTitle :title="t('team.staff_title')" />
+                <PageTitle :title="t('team.coaches_title')" />
                 <!-- End Title -->
 
                 <!-- STATE: loading -->
@@ -65,7 +65,7 @@ useSeoMeta({
                 <!-- Grid -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                     <!-- Card -->
-                    <NuxtLink v-for="post in items" :to="`/team/staff/${post.slug}`"
+                    <NuxtLink v-for="post in items" :to="`/team/coaches/${post.slug}`"
                         class="group flex flex-col focus:outline-hidden">
                         <div class="relative pt-[133%] overflow-hidden group">
                             <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"
@@ -81,7 +81,7 @@ useSeoMeta({
                                 <div class="flex mt-4 justify-between items-center">
                                     <p
                                         class="inline-flex items-center gap-x-1 text-sm text-black decoration-2 group-hover:opacity-75 group-focus:underline font-medium">
-                                        {{ post.staff.staffPosition }}
+                                        {{ post.coach.coachPosition }}
                                     </p>
                                 </div>
                             </div>

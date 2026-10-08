@@ -26,7 +26,8 @@
     },
     "team": {
         "staff_title": "Керiвництво",
-        "squad_title": "Склад команди"
+        "squad_title": "Склад команди",
+        "coaches_title": "Тренерський склад"
     },
     "media": {
         "foto": "Фото",

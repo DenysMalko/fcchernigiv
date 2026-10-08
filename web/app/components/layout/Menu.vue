@@ -61,13 +61,13 @@ const onMenuClickCapture = (event: Event) => {
                         <div class="flex flex-col">
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                to="/team/staff">
-                                Керiвництво
+                                to="/team/squad">
+                                Склад
                             </NuxtLink>
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                to="/team/squad">
-                                Склад
+                                to="/team/coaches">
+                                Тренерський склад
                             </NuxtLink>
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
@@ -100,6 +100,11 @@ const onMenuClickCapture = (event: Event) => {
                 before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
+                            <NuxtLink
+                                class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
+                                to="/club/staff">
+                                Менеджмент
+                            </NuxtLink>
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
                                 to="/club/donate">

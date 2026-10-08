@@ -1,0 +1,28 @@
+import { gql } from 'graphql-tag'
+
+const CoachBySlug = gql`
+    query CoachBySlug($slug: String!) {
+        coachUnitBy(
+            slug: $slug
+        ) {
+            id
+            title
+            slug
+            content
+            featuredImage {
+                node {
+                    altText
+                    sourceUrl
+                }
+            }
+            coach {
+                coachBirthday
+                coachInClub
+                coachPlace
+                coachPosition
+            }
+        }
+    }
+`
+
+export default CoachBySlug;

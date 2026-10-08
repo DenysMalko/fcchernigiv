@@ -39,3 +39,8 @@
     run docker (start container)
     cd web
     npm run dev
+    open http://localhost:3000/
+
+4.     
+
+
