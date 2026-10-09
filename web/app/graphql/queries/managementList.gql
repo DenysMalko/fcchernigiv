@@ -1,0 +1,26 @@
+import { gql } from 'graphql-tag'
+
+const ManagementList = gql`
+    query ManagementList {
+        managersUnit(
+            first: 30
+        ) {
+            nodes {
+                id
+                title
+                slug
+                featuredImage {
+                    node {
+                        sourceUrl
+                        altText
+                    }
+                }
+                manager {
+                    managerPosition
+                }
+            }
+        }
+    }
+`
+
+export default ManagementList;

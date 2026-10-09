@@ -25,7 +25,8 @@
         "last_news": "Останнi новини"
     },
     "team": {
-        "staff_title": "Керiвництво",
+        "manager_title": "Менеджмент",
+        "staff_title": "Персонал",
         "squad_title": "Склад команди",
         "coaches_title": "Тренерський склад"
     },

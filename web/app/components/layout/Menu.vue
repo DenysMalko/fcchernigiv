@@ -71,6 +71,11 @@ const onMenuClickCapture = (event: Event) => {
                             </NuxtLink>
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
+                                to="/team/staff">
+                                Персонал
+                            </NuxtLink>
+                            <NuxtLink
+                                class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
                                 to="/team/junior">
                                 ФК Чернiгiв U-19
                             </NuxtLink>
@@ -102,7 +107,7 @@ const onMenuClickCapture = (event: Event) => {
                         <div class="flex flex-col">
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
-                                to="/club/staff">
+                                to="/club/management">
                                 Менеджмент
                             </NuxtLink>
                             <NuxtLink

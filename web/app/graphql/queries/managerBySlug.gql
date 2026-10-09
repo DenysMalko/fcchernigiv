@@ -1,0 +1,28 @@
+import { gql } from 'graphql-tag'
+
+const ManagerBySlug = gql`
+    query ManagerBySlug($slug: String!) {
+        managerUnitBy(
+            slug: $slug
+        ) {
+            id
+            title
+            slug
+            content
+            featuredImage {
+                node {
+                    altText
+                    sourceUrl
+                }
+            }
+            manager {
+                managerBirthday
+                managerInClub
+                managerPlace
+                managerPosition
+            }
+        }
+    }
+`
+
+export default ManagerBySlug;

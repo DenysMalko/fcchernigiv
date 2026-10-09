@@ -23,8 +23,8 @@ const splitName = (title: string) => {
 }
 
 const pageTitle = computed(() => t('team.staff_title'))
-const seoDescription = computed(() => 'Тренерський штаб ФК Чернiгiв: склад, ролі та профілі.')
-const canonicalUrl = computed(() => new URL('/club/staff', requestUrl.origin).toString())
+const seoDescription = computed(() => 'Персонал ФК Чернiгiв')
+const canonicalUrl = computed(() => new URL('/team/staff', requestUrl.origin).toString())
 
 useHead({
     title: pageTitle,
