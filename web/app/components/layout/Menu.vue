@@ -62,7 +62,7 @@ const onMenuClickCapture = (event: Event) => {
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
                                 to="/team/squad">
-                                Склад
+                                Гравці
                             </NuxtLink>
                             <NuxtLink
                                 class="flex items-center gap-x-3.5 py-2 px-3 text-sm text-black hover:opacity-75 focus:outline-hidden focus:opacity-75"
