@@ -14,14 +14,13 @@ const { items, fetching, error } = useHeroCarousel([heroId], 3)
 
 // Carousel 
 const initCarousel = () => {
-    if (!process.client) return
+    if (!import.meta.client) return
 
     const tryInit = () => {
-        const anyWindow = window as any
-
-        if (anyWindow.HSStaticMethods?.autoInit) {
+        const methods = window.HSStaticMethods
+        if (methods?.autoInit) {
             nextTick(() => {
-                anyWindow.HSStaticMethods.autoInit()
+                methods.autoInit()
             })
         } else {
             setTimeout(tryInit, 100)

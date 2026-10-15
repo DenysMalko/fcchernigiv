@@ -29,7 +29,7 @@ const { items, fetching, error } = useLatestNews([newsId], [heroId], 3)
                 <!-- STATE: Loading -->
                 <div v-if="fetching">
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
-                        <div v-for="value in 3" role="status" class="group flex flex-col shadow-xs animate-pulse">
+                        <div v-for="value in 3" :key="value" role="status" class="group flex flex-col shadow-xs animate-pulse">
                             <SkeletonNewsCard />
                         </div>
                     </div>

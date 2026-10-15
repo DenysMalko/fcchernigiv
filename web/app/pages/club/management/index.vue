@@ -12,9 +12,6 @@ const { items, fetching, error, ready } = useManagementList()
 if (import.meta.server) {
     await ready
 }
-console.log('MANAGEMENTS');
-console.log(items);
-
 // Split name
 const splitName = (title: string) => {
     const parts = title.trim().split(/\s+/)
@@ -53,7 +50,7 @@ useSeoMeta({
 
                 <!-- STATE: loading -->
                 <div v-if="fetching" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
-                    <div v-for="value in 3" role="status"
+                    <div v-for="value in 3" :key="value" role="status"
                         class="group flex flex-col focus:outline-hidden bg-[var(--skeleton)] rounded-base animate-pulse relative items-center">
                         <SkeletonPlayerCard />
                     </div>
@@ -67,7 +64,7 @@ useSeoMeta({
                 <!-- Grid -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
                     <!-- Card -->
-                    <NuxtLink v-for="post in items" :to="`/club/management/${post.slug}`"
+                    <NuxtLink v-for="post in items" :key="post.id" :to="`/club/management/${post.slug}`"
                         class="group flex flex-col focus:outline-hidden">
                         <div class="relative pt-[133%] overflow-hidden group">
                             <img class="size-full absolute top-0 start-0 object-cover group-hover:scale-105 group-focus:scale-105 transition-transform duration-500 ease-in-out"

@@ -1,5 +1,5 @@
 export default defineNuxtPlugin((nuxtApp) => {
-    if (process.server) return
+    if (import.meta.server) return
 
     const initStickyHeader = () => {
         const header = document.getElementById('site-header')

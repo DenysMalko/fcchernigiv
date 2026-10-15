@@ -8,7 +8,7 @@ type Props = {
     retryLabel?: string
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
     title: 'От халепа! Щось пiшло не так як хотiлося :(',
     message: 'Спробуйте ще раз.',
     retryLabel: 'Повторити',

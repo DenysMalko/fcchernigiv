@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import HeroCarousel from '~/components/home/HeroCarousel.vue';
 import LatestNews from '~/components/home/LatestNews.vue';
-import HomeBanner from '~/components/home/HomeBanner.vue';
 import MatchCenter from '~/components/matches/MatchCenter.vue';
 
 const requestUrl = useRequestURL()
@@ -24,15 +23,17 @@ useSeoMeta({
 </script>
 
 <template>
-    <!-- Hero Carousel -->
-    <HeroCarousel />
-    <!-- END Hero Carousel -->
+    <div>
+        <!-- Hero Carousel -->
+        <HeroCarousel />
+        <!-- END Hero Carousel -->
 
-    <!-- Latest News -->
-    <LatestNews />
-    <!-- END Latest News -->
+        <!-- Latest News -->
+        <LatestNews />
+        <!-- END Latest News -->
 
-    <!-- Match center -->
-    <MatchCenter />
-    <!-- END Match Center -->
+        <!-- Match center -->
+        <MatchCenter />
+        <!-- END Match Center -->
+    </div>
 </template>

@@ -2,7 +2,6 @@
 import Menu from '~/components/layout/Menu.vue';
 import ThemeToggle from '~/components/common/ThemeToggle.vue';
 
-const { t } = useI18nText()
 </script>
 
 <template>

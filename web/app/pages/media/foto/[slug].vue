@@ -22,7 +22,7 @@ const galleryImages = computed(() => {
     const html = item.value?.content
     if (!html) return []
 
-    if (process.server) return []
+    if (import.meta.server) return []
 
     const parser = new DOMParser()
     const doc = parser.parseFromString(html, 'text/html')

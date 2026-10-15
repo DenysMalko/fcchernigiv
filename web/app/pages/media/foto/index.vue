@@ -54,7 +54,7 @@ useSeoMeta({
 
             <!-- STATE: loading -->
             <div v-if="fetching" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div v-for="value in 3" role="status"
+                <div v-for="value in 3" :key="value" role="status"
                     class="group flex flex-col shadow-xs animate-pulse border-b border-[var(--skeleton)]">
                     <SkeletonFotoCard />
                 </div>
@@ -68,7 +68,7 @@ useSeoMeta({
             <!-- Grid -->
             <div v-else class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Card -->
-                <NuxtLink v-for="post in items" :to="`foto/${post.slug}`"
+                <NuxtLink v-for="post in items" :key="post.id" :to="`foto/${post.slug}`"
                     class="group flex flex-col focus:outline-hidden border-b border-[var(--primary)] mb-4 pb-4 md:pb-6 lg:pb-8"
                     href="/media/foto/gallery-1">
                     <div class="relative pt-[50%] sm:pt-[70%] overflow-hidden">

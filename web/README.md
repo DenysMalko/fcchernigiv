@@ -1,75 +1,46 @@
-# Nuxt Minimal Starter
+# FC Chernihiv frontend
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Nuxt 4 frontend for the FC Chernihiv website. Content is loaded from WordPress
+through WPGraphQL.
+
+Use Node.js 22.21.1. Vite 7 is not compatible with Node.js 18.
 
 ## Setup
 
-Make sure to install dependencies:
-
 ```bash
-# npm
-npm install
-
-# pnpm
+cp .env.example .env.local
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+Set `GRAPHQL_URL` in `.env.local` if WordPress is not available at the default
+local address.
 
-Start the development server on `http://localhost:3000`:
+## Development
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+The application is available at <http://localhost:3000>.
 
-Build the application for production:
+## Validation
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+pnpm check
 ```
 
-Locally preview production build:
+This runs Nuxt TypeScript checking and ESLint. To validate static generation
+against the configured GraphQL endpoint, run:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+pnpm generate
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Main directories
+
+- `app/pages`: routes and page-level SEO.
+- `app/components`: reusable UI.
+- `app/composables`: GraphQL execution and reusable state.
+- `app/graphql/queries`: GraphQL operations.
+- `app/server/api`: Nuxt server endpoints.
+- `app/types`: shared TypeScript declarations.

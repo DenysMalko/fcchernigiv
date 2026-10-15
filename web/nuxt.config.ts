@@ -10,6 +10,7 @@ const graphqlHost = (() => {
 
 export default defineNuxtConfig({
   modules: [
+    '@nuxt/eslint',
     '@nuxt/image',
     '@nuxt/icon',
     '@bicou/nuxt-urql',

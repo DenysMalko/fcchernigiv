@@ -4,8 +4,11 @@ import en from '~/locales/en.json'
 type Messages = typeof uk
 const MESSAGES = { uk, en } as const
 
-function getByPath(obj: any, path: string) {
-    return path.split('.').reduce((acc, key) => acc?.[key], obj)
+function getByPath(obj: unknown, path: string): unknown {
+    return path.split('.').reduce<unknown>((acc, key) => {
+        if (typeof acc !== 'object' || acc === null) return undefined
+        return (acc as Record<string, unknown>)[key]
+    }, obj)
 }
 
 export function useI18nText() {

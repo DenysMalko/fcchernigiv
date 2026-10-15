@@ -29,7 +29,7 @@ const itemsWithVideo = computed(() =>
 )
 
 function extractYouTubeEmbedFromHtml(html?: string | null): string | undefined {
-    if (!html || process.server) return undefined
+    if (!html || import.meta.server) return undefined
 
     const doc = new DOMParser().parseFromString(html, 'text/html')
 
@@ -95,7 +95,7 @@ useSeoMeta({
 
             <!-- STATE: loading -->
             <div v-if="fetching" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div v-for="value in 3" role="status"
+                <div v-for="value in 3" :key="value" role="status"
                     class="group flex flex-col shadow-xs animate-pulse border-b border-[var(--skeleton)]">
                     <SkeletonVideoCard />
                 </div>

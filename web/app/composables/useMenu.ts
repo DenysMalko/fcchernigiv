@@ -23,7 +23,7 @@ export type SiteMenu = {
 }
 
 export function useMenu(
-    menuSlug: String
+    menuSlug: string
 ) {
     const result = useQuery<SiteMenu>({
         query: SITE_MENU,

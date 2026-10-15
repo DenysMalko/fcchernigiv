@@ -4,6 +4,12 @@ import { ref, watch, nextTick, onBeforeUnmount, computed } from 'vue'
 import { useTournamentList } from '~/composables/useTournamentList'
 import SkeletonToggle from '../skeletons/SkeletonToggle.vue';
 
+type PrelineWindow = Window & {
+    HSSelect?: {
+        getInstance: (element: HTMLSelectElement | null, isInstance?: boolean) => { destroy?: () => void } | null
+    }
+}
+
 // Props
 const props = defineProps<{
     modelValue?: string | null
@@ -29,9 +35,9 @@ function ensureSelectedValue() {
 function reinitPrelineSelect() {
     if (!selectEl.value) return
 
-    const inst = (window as any).HSSelect?.getInstance(selectEl.value, true)
+    const inst = (window as PrelineWindow).HSSelect?.getInstance(selectEl.value, true)
     if (inst?.destroy) inst.destroy();
-    (window as any).HSStaticMethods?.autoInit()
+    window.HSStaticMethods?.autoInit()
 }
 
 watch(
@@ -61,7 +67,7 @@ watch(
 )
 
 onBeforeUnmount(() => {
-    const inst = (window as any).HSSelect?.getInstance(selectEl.value, true)
+    const inst = (window as PrelineWindow).HSSelect?.getInstance(selectEl.value, true)
     if (inst?.destroy) inst.destroy()
 })
 </script>

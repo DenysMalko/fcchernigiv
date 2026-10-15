@@ -1,4 +1,3 @@
-import type { Ref } from 'vue'
 import { computed, ref, watch } from 'vue'
 import { useQuery } from '@urql/vue'
 import NewsList from '@/graphql/queries/newsList.gql'

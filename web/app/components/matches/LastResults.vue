@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
-import { computed } from 'vue'
 import { useLastResults } from '~/composables/useLastResults'
 
 const { t } = useI18nText()
@@ -45,7 +44,7 @@ const { items, fetching, error } = useLastResults()
 
         <div class="aspect-w-16 aspect-h-11 mt-2">
             <div class="table-auto w-full text-sm md:text-base text-black">
-                <NuxtLink v-for="item in items" :to="`matches/${item?.slug}`" :class="[
+                <NuxtLink v-for="item in items" :key="item.id" :to="`matches/${item?.slug}`" :class="[
                     'flex flex-row w-full border-t content-center py-2 hover:opacity-75',
                     `match-box--results match-box--${item?.match?.matchHomeAway?.[0] ?? 'home'}`
                 ]">
