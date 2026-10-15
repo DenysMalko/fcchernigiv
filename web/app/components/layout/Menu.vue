@@ -29,25 +29,24 @@ const onMenuClickCapture = (event: Event) => {
 
 <template>
     <div id="hs-navbar-basic-usage"
-        class="px-2 sm:px-0 hidden hs-collapse overflow-hidden transition-all duration-300 basis-full sm:basis-auto sm:block sm:grow-0"
+        class="px-2 sm:px-0 hidden hs-collapse overflow-hidden transition-all basis-full sm:basis-auto sm:block sm:grow-0"
         aria-labelledby="hs-navbar-basic-usage-collapse" @click.capture="onMenuClickCapture">
         <div class="flex flex-col gap-y-3 sm:gap-y-0 my-5 sm:flex-row sm:items-center sm:justify-end sm:my-0 lg:ps-4">
             <NuxtLink to="/news" :class="{ active: isActive('news') }"
-                class="text-base sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75"
+                class="text-base sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 font-medium text-black transition-[padding,opacity] ease-out hover:opacity-75"
                 :aria-current="isActive('news') ? 'page' : undefined" data-slug="news">
                 <span class="menu-item px-2"><span>Новини</span></span>
             </NuxtLink>
 
             <div data-slug="team"
                 :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('team') }]">
-                <button id="hs-mega-menu" type="button"
-                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
+                <button id="menu-team-toggle" type="button"
+                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                     <span>Команда</span>
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu
-                sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                <div class="submenu-panel rounded-none hs-dropdown-menu
                 hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                 opacity-0 -translate-y-2
                 w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
@@ -56,7 +55,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="menu-team-toggle">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -86,14 +85,13 @@ const onMenuClickCapture = (event: Event) => {
 
             <div data-slug="club"
                 :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('club') }]">
-                <button id="hs-mega-menu" type="button"
-                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
+                <button id="menu-club-toggle" type="button"
+                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                     <span>Клуб</span>
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu
-                sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                <div class="submenu-panel rounded-none hs-dropdown-menu
                 hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                 opacity-0 -translate-y-2
                 w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
@@ -102,7 +100,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="menu-club-toggle">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -147,14 +145,13 @@ const onMenuClickCapture = (event: Event) => {
 
             <div data-slug="matches"
                 :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('matches') }]">
-                <button id="hs-mega-menu" type="button"
-                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
+                <button id="menu-matches-toggle" type="button"
+                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                     <span>Сезон</span>
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu
-                sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                <div class="submenu-panel rounded-none hs-dropdown-menu
                 hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                 opacity-0 -translate-y-2
                 w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
@@ -163,7 +160,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="menu-matches-toggle">
                     <div class="sm:grid sm:grid-cols-3">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -188,14 +185,13 @@ const onMenuClickCapture = (event: Event) => {
 
             <div data-slug="school"
                 :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('school') }]">
-                <button id="hs-mega-menu" type="button"
-                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
+                <button id="menu-school-toggle" type="button"
+                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                     <span>ДЮСШ</span>
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu
-                sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                <div class="submenu-panel rounded-none hs-dropdown-menu
                 hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                 opacity-0 -translate-y-2
                 w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
@@ -204,7 +200,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="menu-school-toggle">
                     <div class="sm:grid sm:grid-cols-4">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -295,14 +291,13 @@ const onMenuClickCapture = (event: Event) => {
 
             <div data-slug="media"
                 :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('media') }]">
-                <button id="hs-mega-menu" type="button"
-                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
+                <button id="menu-media-toggle" type="button"
+                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                     <span>Уболiвальникам</span>
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu
-                sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                <div class="submenu-panel rounded-none hs-dropdown-menu
                 hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                 opacity-0 -translate-y-2
                 w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
@@ -311,7 +306,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="menu-media-toggle">
                     <div class="sm:grid sm:grid-cols-2">
                         <div class="flex flex-col">
                             <NuxtLink
@@ -353,14 +348,13 @@ const onMenuClickCapture = (event: Event) => {
 
             <div data-slug="partners"
                 :class="['hs-dropdown sm:px-3 sm:py-8 [.is-sticky_&]:sm:py-4 [--strategy:static] sm:[--strategy:absolute] [--adaptive:none] sm:[--trigger:hover] [--auto-close:false] [--is-collapse:true] sm:[--is-collapse:false] cursor-pointer', { active: isActive('partners') }]">
-                <button id="hs-mega-menu" type="button"
-                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] duration-300 ease-out hover:opacity-75 font-medium focus:outline-hidden"
+                <button id="menu-partners-toggle" type="button"
+                    class="menu-item px-2 text-base cursor-pointer hs-dropdown-toggle flex items-center w-full text-black transition-[padding,opacity] ease-out hover:opacity-75 font-medium focus:outline-hidden"
                     aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
                     <span>Партнерам</span>
                 </button>
 
-                <div class="rounded-none hs-dropdown-menu
-                sm:transition-[opacity,transform] sm:duration-150 sm:ease-out
+                <div class="submenu-panel rounded-none hs-dropdown-menu
                 hs-dropdown-open:opacity-100 hs-dropdown-open:translate-y-0
                 opacity-0 -translate-y-2
                 w-full hidden z-10 sm:mt-2 top-full start-0 min-w-60
@@ -369,7 +363,7 @@ const onMenuClickCapture = (event: Event) => {
                 shadow-xl 
                 shadow-yellow-800/20
                 dark:shadow-zinc-800/20 
-                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="hs-mega-menu">
+                before:absolute sm:before:-top-3 sm:before:inset-x-0 sm:before:h-3 sm:before:content-['']" role="menu" aria-orientation="vertical" aria-labelledby="menu-partners-toggle">
                     <div class="sm:grid sm:grid-cols-2">
                         <div class="flex flex-col">
                             <NuxtLink

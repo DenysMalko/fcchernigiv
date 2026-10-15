@@ -1,47 +1,45 @@
 export default defineNuxtPlugin((nuxtApp) => {
-    if (import.meta.server) return
+    let cleanup: (() => void) | undefined
+    let initFrame: number | undefined
 
     const initStickyHeader = () => {
+        cleanup?.()
+        cleanup = undefined
+
         const header = document.getElementById('site-header')
-        const sentinel = document.getElementById('header-sentinel') as HTMLDivElement | null
+        const sentinel = document.getElementById('header-sentinel')
         if (!header || !sentinel) return
 
+        const stickyClasses = ['is-sticky', 'fixed', 'top-0', 'left-0', 'right-0']
+        const hysteresis = 8
         let isSticky = false
-        let baseH = 0
-        const HYSTERESIS = 8
+        let baseHeight = 0
+        let updateFrame: number | undefined
 
-        const measureBase = () => {
-            // меряем ТОЛЬКО в обычном (не sticky) состоянии
+        const resetStyles = () => {
+            header.classList.remove(...stickyClasses)
+            header.style.height = ''
+            sentinel.style.height = '0px'
+        }
+
+        const measureBaseHeight = () => {
             if (!isSticky) {
-                // getBoundingClientRect точнее при динамических паддингах
-                baseH = Math.round(header.getBoundingClientRect().height)
+                baseHeight = Math.round(header.getBoundingClientRect().height)
             }
         }
 
-        const lockHeight = (h: number) => {
-            header.style.height = `${h}px`
-        }
-        const unlockHeight = () => {
-            header.style.height = ''
-        }
-
         const applySticky = () => {
-            if (isSticky) return
+            if (isSticky || baseHeight === 0) return
             isSticky = true
 
-            // 1) зафиксировать текущую высоту «большой» шапки
-            lockHeight(baseH)
-
-            // 2) поставить прокладку (sentinel)
-            sentinel.style.height = `${baseH}px`
-
-            // 3) сделать шапку фиксированной
+            header.style.height = `${baseHeight}px`
+            sentinel.style.height = `${baseHeight}px`
             header.classList.add('fixed', 'top-0', 'left-0', 'right-0')
 
-            // 4) на следующий кадр включить компактные классы и отпустить высоту
             requestAnimationFrame(() => {
+                if (!isSticky) return
                 header.classList.add('is-sticky')
-                unlockHeight()
+                header.style.height = ''
             })
         }
 
@@ -49,53 +47,71 @@ export default defineNuxtPlugin((nuxtApp) => {
             if (!isSticky) return
             isSticky = false
 
-            // 1) зафиксировать текущую (компактную) высоту перед снятием фиксации
-            const compactH = Math.round(header.getBoundingClientRect().height)
-            lockHeight(compactH)
-
-            // 2) убрать компактные классы
-            header.classList.remove('is-sticky')
-
-            // 3) снять фикс-позиционирование
-            header.classList.remove('fixed', 'top-0', 'left-0', 'right-0')
-
-            // 4) убрать прокладку
+            header.style.height = `${Math.round(header.getBoundingClientRect().height)}px`
+            header.classList.remove(...stickyClasses)
             sentinel.style.height = '0px'
 
-            // 5) на следующий кадр отпустить высоту — вернёмся к «большой»
             requestAnimationFrame(() => {
-                unlockHeight()
+                if (isSticky) return
+                header.style.height = ''
+                measureBaseHeight()
             })
         }
 
-        const shouldStick = () => {
-            const top = sentinel.getBoundingClientRect().top
-            return top <= -HYSTERESIS
-        }
-
         const update = () => {
-            measureBase()
-            if (shouldStick()) applySticky()
-            else removeSticky()
+            updateFrame = undefined
+            measureBaseHeight()
+
+            if (sentinel.getBoundingClientRect().top <= -hysteresis) {
+                applySticky()
+            } else {
+                removeSticky()
+            }
         }
 
-        // старт: гарантируем «НЕ sticky»
-        header.classList.remove('is-sticky', 'fixed', 'top-0', 'left-0', 'right-0')
-        sentinel.style.height = '0px'
-        requestAnimationFrame(() => {
-            measureBase()
-            update()
+        const scheduleUpdate = () => {
+            if (updateFrame !== undefined) return
+            updateFrame = requestAnimationFrame(update)
+        }
+
+        const resizeObserver = new ResizeObserver(() => {
+            if (!isSticky) measureBaseHeight()
+            scheduleUpdate()
         })
 
-        const onScroll = () => update()
-        const onResize = () => {
-            if (!isSticky) measureBase()
-            update()
-        }
+        resetStyles()
+        measureBaseHeight()
+        scheduleUpdate()
 
-        window.addEventListener('scroll', onScroll, { passive: true })
-        window.addEventListener('resize', onResize, { passive: true })
+        resizeObserver.observe(header)
+        window.addEventListener('scroll', scheduleUpdate, { passive: true })
+        window.addEventListener('resize', scheduleUpdate, { passive: true })
+
+        cleanup = () => {
+            if (updateFrame !== undefined) cancelAnimationFrame(updateFrame)
+            resizeObserver.disconnect()
+            window.removeEventListener('scroll', scheduleUpdate)
+            window.removeEventListener('resize', scheduleUpdate)
+            resetStyles()
+        }
     }
 
-    nuxtApp.hook('app:mounted', initStickyHeader)
+    const scheduleInit = () => {
+        if (initFrame !== undefined) cancelAnimationFrame(initFrame)
+
+        initFrame = requestAnimationFrame(() => {
+            initFrame = requestAnimationFrame(() => {
+                initFrame = undefined
+                initStickyHeader()
+            })
+        })
+    }
+
+    nuxtApp.hook('app:mounted', scheduleInit)
+    nuxtApp.hook('page:finish', scheduleInit)
+
+    import.meta.hot?.dispose(() => {
+        if (initFrame !== undefined) cancelAnimationFrame(initFrame)
+        cleanup?.()
+    })
 })

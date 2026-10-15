@@ -203,6 +203,28 @@
     @apply transform skew-3 inline-block;
 }
 
+/* Keep desktop mega menus stable while moving between adjacent triggers.
+   Preline still controls click/collapse behavior on touch and mobile layouts. */
+@media (width >= 40rem) and (hover: hover) {
+    .hs-dropdown>.submenu-panel {
+        transition: none !important;
+    }
+
+    .hs-dropdown:hover>.submenu-panel,
+    .hs-dropdown:focus-within>.submenu-panel {
+        display: block !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        pointer-events: auto;
+    }
+
+    .hs-dropdown:not(:hover):not(:focus-within)>.submenu-panel {
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none;
+    }
+}
+
 @media (width < 48rem) {
     .hs-dropdown-open\:opacity-100 {
         opacity: 1 !important;
