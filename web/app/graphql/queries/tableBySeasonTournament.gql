@@ -2,21 +2,13 @@ import { gql } from 'graphql-tag'
 
 const TableBySeasonTournament = gql`
     query TableBySeasonTournament(
-            $tournament: String!,
             $season: String!,
         ) {
         tablesUnit(
             last: 1,
             where: {
                 taxQuery: {
-                    relation: AND,
                     taxArray: [
-                        {
-                            taxonomy: TOURNAMENT, 
-                            terms: [$tournament], 
-                            operator: IN, 
-                            field: SLUG
-                        },
                         {
                             taxonomy: SEASON, 
                             terms: [$season], 

@@ -7,11 +7,11 @@ export type TableData = {
     content: string
 }
 
-export function useTableView(tournament: Ref<string>, season: Ref<string>) {
+export function useTableView(season: Ref<string>) {
     const result = useQuery<{ tablesUnit: { nodes: TableData[] } }>({
         query: TableBySeasonTournament,
-        variables: computed(() => ({ tournament: tournament.value, season: season.value })),
-        pause: computed(() => !tournament.value || !season.value)
+        variables: computed(() => ({ season: season.value })),
+        pause: computed(() => !season.value)
     });
 
     const item = computed(() => result.data.value?.tablesUnit?.nodes[0] || null);

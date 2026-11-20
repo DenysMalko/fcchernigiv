@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import ErrorState from '~/components/common/ErrorState.vue'
 import { ref } from 'vue'
-import TournamentToggle from '~/components/common/TournamentToggle.vue'
 import SeasonToggle from '~/components/common/SeasonToggle.vue'
 import Tabs from '~/components/matches/Tabs.vue'
 import { useTableView } from '~/composables/useTableView'
@@ -12,11 +11,10 @@ import SkeletonTable from '~/components/skeletons/SkeletonTable.vue'
 const { t } = useI18nText()
 const requestUrl = useRequestURL()
 
-const tournament = ref('')
 const season = ref('')
 
 // Main data
-const { item, fetching, error } = useTableView(tournament, season)
+const { item, fetching, error } = useTableView(season)
 
 const pageTitle = computed(() => t('matches.table_matches'))
 const seoDescription = computed(() => 'Турнірна таблиця за участю ФК Чернiгiв: актуальні позиції, очки та статистика.')
@@ -49,11 +47,7 @@ useSeoMeta({
                 <Tabs />
                 <!-- End Tabs -->
 
-                <div class="flex justify-between mb-4">
-                    <!-- Season Toggle -->
-                    <TournamentToggle v-model="tournament" class="hidden" />
-                    <!-- End Season Toggle -->
-
+                <div class="flex justify-end mb-4">
                     <!-- Season Toggle -->
                     <SeasonToggle v-model="season" />
                     <!-- End Season Toggle -->
